@@ -380,7 +380,10 @@ body.concert .ptitle{font:400 1.7rem var(--metal);letter-spacing:.07em;text-tran
 .catnews b{color:var(--text)}
 .kibble{position:fixed;left:0;top:0;width:12px;height:10px;border-radius:45%;background:#8b5a2b;box-shadow:inset -2px -2px 0 rgba(0,0,0,.28);z-index:60;pointer-events:none}
 .kibble.pis{width:28px;height:10px;border-radius:5px;background:#f0c062;box-shadow:inset 0 -2px 0 #cf9638,inset 0 2px 0 #fff0c4}
-body.catmode .actor,body.gamemode .actor{display:none}
+body.catmode .actor,body.gamemode .actor,body.concert .actor{display:none}
+#stageArea{position:relative}
+.stsay{position:absolute;left:50%;top:26px;transform:translateX(-50%);max-width:70%;background:rgba(255,255,255,.92);color:#1b1b1f;border-radius:14px;padding:6px 12px;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:2;animation:bcIn .25s}
+.stsay b{color:#c0392b;margin-right:6px;font-size:.75rem;letter-spacing:.06em}
 .gstage{max-width:780px;margin:4px auto 0}
 .gstage svg.gsvg{width:100%;height:auto;display:block;overflow:visible}
 .gstage text{font-family:'Segoe UI',system-ui,sans-serif}
@@ -398,6 +401,74 @@ body.catmode .actor,body.gamemode .actor{display:none}
 @keyframes jarpop{50%{transform:scale(1.18)}}
 .stolen{pointer-events:none;z-index:45}
 body.demomode .toast{top:44px}
+.bigcat{position:fixed;inset:0;z-index:110;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,rgba(20,24,34,.55),rgba(20,24,34,.15) 70%);animation:bcIn .35s ease-out}
+.bigcat svg{height:min(62vh,560px);width:auto;animation:bcPop .5s cubic-bezier(.3,1.5,.5,1),bcPurr .18s .5s infinite alternate}
+.bigcat b{font-size:clamp(2rem,6vw,4rem);color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5);letter-spacing:.06em;margin-top:-10px}
+.bigcat.out{animation:bcOut .45s forwards}
+@keyframes bcIn{from{opacity:0}}@keyframes bcOut{to{opacity:0}}
+@keyframes bcPop{from{transform:scale(.3) translateY(40%)}}
+@keyframes bcPurr{from{transform:translateY(0) scale(1)}to{transform:translateY(-1px) scale(1.012,.992)}}
+#stageArea{margin:2px auto 0;max-width:740px}
+.stg svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 10px 40px rgba(120,30,0,.35)}
+.stg text{font-family:'Segoe UI',system-ui,sans-serif}
+.stg .beam{transform-box:view-box;animation:sway 3.2s ease-in-out infinite alternate;opacity:.55;transition:opacity .15s}
+.stg .beam.b2{animation-duration:2.6s;animation-direction:alternate-reverse}.stg .beam.b3{animation-duration:3.8s}.stg .beam.b4{animation-duration:2.9s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.stg.flash .beam{opacity:.95}
+.stg.miss .beam{opacity:.15}
+.stg .solo{opacity:0;transition:opacity .3s}
+.stg.lead .solo{opacity:.85}
+.stg .hitme{transform-box:fill-box;transform-origin:50% 50%}
+.stg .bd.hit{animation:dhit .14s}
+@keyframes dhit{40%{transform:scale(1.07)}}
+.stg .sn.hit{animation:shit .12s}
+@keyframes shit{40%{transform:translateY(2px) scaleY(.9)}}
+.stg .cym{transform-box:fill-box;transform-origin:50% 50%}
+.stg .cym.hit{animation:chit .35s}
+@keyframes chit{25%{transform:rotate(-9deg)}60%{transform:rotate(5deg)}}
+.stg .stick{transform-box:fill-box;transform-origin:0% 100%}
+.stg .stick.hit{animation:sthit .13s}
+@keyframes sthit{50%{transform:rotate(26deg)}}
+.stg .stick.r{transform-origin:100% 100%}.stg .stick.r.hit{animation-name:sthitr}
+@keyframes sthitr{50%{transform:rotate(-26deg)}}
+.stg .gtr{transform-box:fill-box;transform-origin:30% 70%}
+.stg .gtr.strum{animation:strum .12s}
+@keyframes strum{50%{transform:rotate(-5deg)}}
+.stg .rammw .head,.stg .steinw .head{transform-box:fill-box;transform-origin:50% 90%}
+.stg.chorus .rammw .head{animation:hbang .5s ease-in-out infinite}
+@keyframes hbang{50%{transform:rotate(14deg) translateY(4px)}}
+.stg .steinw.bob .head{animation:bob .2s}
+@keyframes bob{50%{transform:translateY(3px) rotate(-4deg)}}
+.stg .crowd{transition:transform .08s}
+.stg .crowd.jump{transform:translateY(-6px)}
+.stg .arms{opacity:0;transition:opacity .3s}
+.stg.chorus .arms{opacity:1}
+.stg .pyro{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.stg .pyro.fire{animation:pyro 1.1s ease-out}
+@keyframes pyro{0%{opacity:1;transform:scaleY(.2)}20%{opacity:1;transform:scaleY(1.15)}70%{opacity:.9;transform:scaleY(.9)}100%{opacity:0;transform:scaleY(.4)}}
+.stg .gem{transition:transform .14s linear,opacity .2s}
+.stg .gem.new{opacity:0}
+.stg .gem.gone{opacity:0;transition:opacity .18s,transform .18s}
+.stg .fret{transition:fill .1s}
+.stg .fret.on{fill:#fff}
+.stg .fret.bad{fill:#ff3b1f}
+.firewall{position:fixed;left:0;right:0;bottom:0;height:42vh;z-index:105;pointer-events:none;animation:bcIn .3s}
+.firewall.out{animation:bcOut .6s forwards}
+.firewall i{position:absolute;bottom:-14%;width:16%;height:125%;border-radius:50% 50% 38% 38%;
+  background:radial-gradient(ellipse at 50% 88%,rgba(255,240,160,.95),rgba(255,145,30,.85) 32%,rgba(215,40,10,.45) 62%,transparent 72%);
+  filter:blur(8px);mix-blend-mode:screen;transform-origin:50% 100%;animation:flame .5s ease-in-out infinite alternate}
+.disco{position:fixed;inset:0;z-index:104;pointer-events:none;mix-blend-mode:overlay;opacity:.45;
+  background:conic-gradient(from 0deg,#ff2d55,#ffcc00,#34c759,#0a84ff,#bf5af2,#ff2d55);animation:discoSpin 1.2s linear infinite}
+@keyframes discoSpin{to{filter:hue-rotate(360deg)}}
+.fallpisk{position:fixed;top:-20px;width:26px;height:9px;border-radius:5px;background:#f0c062;border:1px solid #c98f35;z-index:103;pointer-events:none}
+.wordpop{position:fixed;z-index:60;pointer-events:none;font-weight:800;color:#ff7a1a;text-shadow:0 2px 6px rgba(0,0,0,.25);animation:wpop 1s ease-out forwards}
+@keyframes wpop{from{transform:translate(-50%,0) scale(.6);opacity:0}20%{opacity:1;transform:translate(-50%,-14px) scale(1.15)}to{transform:translate(-50%,-46px) scale(1);opacity:0}}
+.logo.spin{animation:lspin 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes lspin{to{transform:rotate(720deg)}}
+.stg .rammw.dive{animation:dive 1.6s ease-in-out}
+@keyframes dive{30%{transform:translate(110px,-30px) rotate(-20deg)}60%{transform:translate(160px,60px) rotate(-90deg)}100%{transform:translate(96px,34px)}}
+.stg .lighter{opacity:0}
+.stg.lighters .lighter{opacity:1;animation:flick .2s infinite alternate}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .demobar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;background:#f5a524;color:#3a2600;font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:0 0 12px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;gap:10px;align-items:center}
 body.demomode .demobar{display:flex}
@@ -591,6 +662,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
         <div class="panel glass" id="badgePanel">
           <h2>Odznaky <span class="small muted" id="badgeCount"></span></h2>
           <div class="badges" id="badgeGrid"></div>
+          <div class="small muted" id="eggCount" style="margin-top:8px"></div>
         </div>
         <div class="panel glass" id="newsPanel" hidden>
           <h2>Čtení z webu</h2>
@@ -703,6 +775,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
       <div class="warn" id="capsWarn" hidden>Je zapnutý Caps Lock. Vypni ho klávesou Caps Lock vlevo na klávesnici.</div>
       <div class="warn" id="layoutWarn" hidden>Vypadá to, že je přepnutá anglická klávesnice (místo Z se píše Y nebo místo písmen s háčky čísla). Přepni na češtinu klávesami levý Alt + Shift nebo Win + mezerník.</div>
       <div class="hint" id="hint"></div>
+      <div id="stageArea" hidden><div class="stg" id="stg"></div><div class="stsay" id="stSay" hidden></div></div>
       <div id="catArea" hidden>
         <div class="catstage">
           <div class="slot lie" id="stAxel"></div>
@@ -780,6 +853,8 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
     <ol class="steps" id="instSteps"></ol>
   </div>
 </div>
+<div class="bigcat" id="bigCat" hidden></div>
+<div class="disco" id="disco" hidden></div>
 <div class="demobar" id="demoBar">DEMO · vše odemčené, nic se neukládá ani nepočítá <button id="demoExit">Ukončit demo</button></div>
 <div class="splash" id="splash" hidden>
   <div class="card glass">
@@ -1299,12 +1374,28 @@ const Snd = (() => {
   };
 })();
 const Music = (() => {
-  let timer = 0, nextT = 0, step = 0, riffI = 0, onBeat = null, bus = null;
-  const BPM = 104, RIFF = [40, 40, 43, 40, 45, 40, 46, 45, 40, 40, 43, 47, 45, 43, 40, 38];
+  let timer = 0, nextT = 0, step = 0, bar = 0, onEvt = null, bus = null, dly = null, st = null, audible = false;
+  let riffI = 0, drop = 0, combo = 0, leadI = 0;
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  /* styly: kick/snare/hat = kroky v taktu (16 šestnáctin), prog = posuny od tóniny po taktech */
+  const STYLES = {
+    stomp: {bpm: 112, key: 40, kick: [0, 4, 8, 12], kickC: [0, 4, 8, 10, 12, 14], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], bass: [0, 2, 4, 6, 8, 10, 12, 14],
+      verse: [0, 0, -4, -2], chorus: [0, -4, 3, -2], arp: true, lead: [12, 15, 17, 15, 12, 10, 12, 7]},
+    gallop: {bpm: 148, key: 38, kick: [0, 8], kickC: [0, 3, 6, 8, 11, 14], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], bass: [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15],
+      verse: [0, 0, 1, 0], chorus: [0, 5, 3, 1], arp: false, lead: [12, 13, 15, 12, 17, 15, 13, 12]},
+    march: {bpm: 92, key: 40, kick: [0, 3, 10], kickC: [0, 3, 6, 10, 11], snare: [8], hat: [0, 4, 8, 12], bass: [0, 3, 6, 10, 11],
+      verse: [0, 0, 3, -2], chorus: [0, 3, 5, 3], arp: true, lead: [19, 17, 15, 17, 15, 12, 10, 12]},
+    double: {bpm: 126, key: 40, kick: [0, 6, 8, 14], kickC: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], bass: [0, 2, 4, 6, 8, 10, 12, 14],
+      verse: [0, 0, -2, -4], chorus: [0, -4, -2, 3], arp: false, lead: [12, 15, 19, 17, 15, 12, 15, 10]}
+  };
+  const STYLE_LIST = ['stomp', 'gallop', 'march', 'double'];
   function setup() {
     const ctx = Snd.ensure(); if (!ctx) return null;
-    if (!bus) { bus = ctx.createGain(); bus.gain.value = .85; bus.connect(Snd.out); }
+    if (!bus) {
+      bus = ctx.createGain(); bus.gain.value = .8; bus.connect(Snd.out);
+      dly = ctx.createDelay(); dly.delayTime.value = .27; const fb = ctx.createGain(); fb.gain.value = .32; const dg = ctx.createGain(); dg.gain.value = .35;
+      dly.connect(fb).connect(dly); dly.connect(dg).connect(bus);
+    }
     return ctx;
   }
   function curve(k) {
@@ -1312,51 +1403,118 @@ const Music = (() => {
     for (let i = 0; i < n; i++) { const x = i * 2 / n - 1; c[i] = (3 + k) * x * 20 * Math.PI / 180 / (Math.PI + k * Math.abs(x)); }
     return c;
   }
-  function kick(t) {
+  const CURVE = curve(80), CURVE2 = curve(160);
+  const sec = () => { const b = bar - 2; return b < 0 ? 'intro' : (Math.floor(b / 4) % 2 ? 'chorus' : 'verse'); };
+  const root = () => st.key + (sec() === 'chorus' ? st.chorus : st.verse)[Math.max(0, bar - 2) % 4];
+  const emit = (type, t) => { if (onEvt) setTimeout(() => { if (onEvt) onEvt(type, sec()); }, Math.max(0, (t - Snd.ctx.currentTime) * 1000)); };
+  function kick(t, v = .95) {
     const ctx = Snd.ctx, o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .14);
-    g.gain.setValueAtTime(.95, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(44, t + .13);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + .28);
+    o.connect(g).connect(bus); o.start(t); o.stop(t + .3);
+    Snd.noise(t, .015, 'highpass', 3000, .25 * v);
+  }
+  function snare(t, v = .55) {
+    const ctx = Snd.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(160, t + .08);
+    g.gain.setValueAtTime(v * .6, t); g.gain.exponentialRampToValueAtTime(.001, t + .12);
+    o.connect(g).connect(bus); o.start(t); o.stop(t + .14);
+    Snd.noise(t, .2, 'bandpass', 1900, v, .7);
+  }
+  function tom(t, f) {
+    const ctx = Snd.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .55, t + .25);
+    g.gain.setValueAtTime(.7, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
     o.connect(g).connect(bus); o.start(t); o.stop(t + .32);
   }
-  function chord(root, t, dur, vol) {
+  const hat = (t, open) => Snd.noise(t, open ? .25 : .04, 'highpass', 8000, open ? .12 : .09);
+  const crash = t => Snd.noise(t, 1.6, 'highpass', 4500, .22);
+  function chord(r, t, dur, vol, fifthOnly) {
     const ctx = Snd.ctx, g = ctx.createGain(), sh = ctx.createWaveShaper(), lp = ctx.createBiquadFilter();
-    sh.curve = curve(80); lp.type = 'lowpass'; lp.frequency.value = dur > .2 ? 3200 : 1700;
+    sh.curve = CURVE; lp.type = 'lowpass'; lp.frequency.value = dur > .2 ? 3200 : 1600;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-    [0, 7, 12].forEach((iv, i) => {
-      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(root + iv); o.detune.value = i * 4 - 4;
+    (fifthOnly ? [0, 7] : [0, 7, 12]).forEach((iv, i) => {
+      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(r + iv); o.detune.value = i * 5 - 5;
       o.connect(sh); o.start(t); o.stop(t + dur + .02);
     });
     sh.connect(lp).connect(g).connect(bus);
   }
+  function bass(r, t, dur) {
+    const ctx = Snd.ctx, o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = hz(r - 12); lp.type = 'lowpass'; lp.frequency.value = 420;
+    g.gain.setValueAtTime(.32, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(lp).connect(g).connect(bus); o.start(t); o.stop(t + dur + .02);
+  }
+  function arp(r, t, i) {
+    const ctx = Snd.ctx, o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'square'; o.frequency.value = hz(r + 24 + [0, 7, 12, 7][i % 4]);
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(500, t + .12);
+    g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.001, t + .13);
+    o.connect(lp).connect(g).connect(bus); g.connect(dly); o.start(t); o.stop(t + .15);
+  }
+  function leadNote(r, t, dur) {
+    const ctx = Snd.ctx, o = ctx.createOscillator(), o2 = ctx.createOscillator(), sh = ctx.createWaveShaper(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+    o.type = 'sawtooth'; o2.type = 'square'; o.frequency.value = hz(r); o2.frequency.value = hz(r) * 1.003;
+    lfo.frequency.value = 6; lg.gain.value = 7; lfo.connect(lg); lg.connect(o.detune); lg.connect(o2.detune);
+    sh.curve = CURVE2; lp.type = 'lowpass'; lp.frequency.value = 3400;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.09, t + .02); g.gain.setValueAtTime(.09, t + dur * .7); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(sh); o2.connect(sh); sh.connect(lp).connect(g).connect(bus); g.connect(dly);
+    [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + dur + .03); });
+  }
   function sched() {
     const ctx = Snd.ctx;
     while (nextT < ctx.currentTime + .12) {
-      const s = step % 16;
-      if ([0, 3, 8, 10, 11].includes(s)) { kick(nextT); if (onBeat) setTimeout(onBeat, Math.max(0, (nextT - ctx.currentTime) * 1000)); }
-      if (s === 4 || s === 12) Snd.noise(nextT, .16, 'bandpass', 1800, .5);
-      Snd.noise(nextT, .04, 'highpass', 8000, s % 2 ? .07 : .12);
-      nextT += 60 / BPM / 2; step++;
+      const s = step % 16, sc = sec(), ch = sc === 'chorus', last = (bar - 1) % 4 === 0 && bar > 2 || bar === 1, r = root(), t = nextT;
+      const fill = last && s >= 12;
+      if (audible) {
+        if (s === 0 && (bar === 0 || (bar - 2) % 4 === 0)) { crash(t); emit('crash', t); }
+        if (fill) { tom(t, [220, 180, 140, 100][s - 12]); emit('tom', t); }
+        else {
+          if ((ch ? st.kickC : st.kick).includes(s) && !(sc === 'intro' && bar === 0 && s > 8)) { kick(t, ch && st.kickC.length > 8 ? .6 : .95); emit('kick', t); }
+          if (st.snare.includes(s) && bar > 0) { snare(t); emit('snare', t); }
+          if (st.hat.includes(s)) { hat(t, ch && s % 4 === 2); emit('hat', t); }
+        }
+        if (drop <= 0 && bar > 0) {
+          if (st.bass.includes(s)) bass(r, t, 60 / st.bpm / 4 * 1.6);
+          if (st.arp && ch && s % 2 === 0) arp(r, t, s / 2);
+          if (combo >= 12 && s % 2 === 0) { const n = st.lead[(leadI++) % st.lead.length]; if (n != null) leadNote(st.key + n + (ch ? 12 : 0), t, 60 / st.bpm / 2 * .95); }
+        }
+      } else {
+        if (st.kick.includes(s)) emit('kick', t);
+        if (st.snare.includes(s)) emit('snare', t);
+        if (s === 0 && (bar - 2) % 4 === 0) emit('crash', t);
+      }
+      if (s === 0) emit('bar', t);
+      if (drop > 0) drop--;
+      nextT += 60 / st.bpm / 4; step++;
+      if (step % 16 === 0) bar++;
     }
   }
+  const canPlay = () => data.settings.music && !data.settings.mute && data.settings.vol > 0;
   return {
-    get playing() { return !!timer; },
-    start(cb) {
-      if (!data.settings.music || data.settings.mute || !data.settings.vol) return;
+    get playing() { return !!timer && audible; },
+    get running() { return !!timer; },
+    get section() { return timer ? sec() : ''; },
+    styleFor(m) { return m.special ? 'stomp' : m.idx != null && m.custom == null ? STYLE_LIST[m.idx % 4] : rnd(STYLE_LIST); },
+    start(cb, styleName = 'stomp') {
       const ctx = setup(); if (!ctx) return;
-      onBeat = cb; step = 0; riffI = 0; nextT = ctx.currentTime + .08;
+      audible = canPlay();
+      st = STYLES[styleName] || STYLES.stomp;
+      onEvt = cb; step = 0; bar = 0; riffI = 0; drop = 0; combo = 0; leadI = 0; nextT = ctx.currentTime + .08;
       clearInterval(timer); timer = setInterval(sched, 25);
     },
-    stop() { clearInterval(timer); timer = 0; onBeat = null; },
-    hit() { if (timer) chord(RIFF[riffI++ % RIFF.length], Snd.ctx.currentTime, .11, .2); },
-    accent() { if (timer) { chord(RIFF[riffI % RIFF.length] + 12, Snd.ctx.currentTime, .4, .16); Snd.noise(Snd.ctx.currentTime, .5, 'highpass', 5000, .18); } },
-    scratch() { if (timer) { Snd.noise(Snd.ctx.currentTime, .18, 'bandpass', 600, .5); chord(41, Snd.ctx.currentTime, .12, .12); } },
-    finale() { if (timer) { const t = Snd.ctx.currentTime; chord(40, t, 1.4, .22); Snd.noise(t, 1.2, 'highpass', 4000, .25); kick(t); } },
+    stop() { clearInterval(timer); timer = 0; onEvt = null; },
+    combo(n) { if (combo < 12 && n >= 12 && onEvt) onEvt('lead', sec()); combo = n; },
+    hit() { if (this.playing) { const r = root(), pm = sec() !== 'chorus'; chord(r + (riffI++ % 4 === 3 ? 7 : 0), Snd.ctx.currentTime, pm ? .1 : .16, pm ? .17 : .15, pm); } },
+    accent() { if (this.playing) { const t = Snd.ctx.currentTime; chord(root() + 12, t, .45, .14); hat(t, true); } },
+    scratch() { combo = 0; drop = 8; if (this.playing) { const t = Snd.ctx.currentTime; Snd.noise(t, .18, 'bandpass', 600, .5); chord(root() + 1, t, .12, .12); } },
+    finale() { if (this.playing) { const t = Snd.ctx.currentTime; chord(st.key, t, 1.6, .22); crash(t); kick(t); [0, .12, .24, .36].forEach((d, i) => tom(t + d, 220 - i * 35)); } },
     jingle() {
       if (!data.settings.welcome || data.settings.mute || !data.settings.vol) return;
       const ctx = setup(); if (!ctx) return;
       const t = ctx.currentTime + .05;
       kick(t); chord(40, t, .22, .2); chord(40, t + .3, .18, .2); kick(t + .6); chord(43, t + .6, .22, .2);
-      kick(t + .9); chord(45, t + .9, 1.4, .24); Snd.noise(t + .9, 1.3, 'highpass', 4500, .25);
+      kick(t + .9); chord(45, t + .9, 1.4, .24); crash(t + .9);
     }
   };
 })();
@@ -1961,7 +2119,7 @@ const Cats = (() => {
     const r = el.casper.getBoundingClientRect();
     if (Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < 110 && Math.random() < .6) scoot(false);
   }
-  return {scene, end, onMouse, get active() { return active; }};
+  return {scene, end, onMouse, say, get active() { return active; }};
 })();
 
 let mouse = null, eyeRaf = 0;
@@ -2450,6 +2608,8 @@ const BADGES = [
   {id: 'weekend', n: 'Víkendovka', d: 'Procvičit i o víkendu', i: 'V'},
   {id: 'early', n: 'Ranní ptáče', d: 'Psát před sedmou ráno', i: '7'},
   {id: 'owl', n: 'Noční sova', d: 'Psát po desáté večer', i: '22'},
+  {id: 'egg5', n: 'Lovkyně překvapení', d: 'Najít 5 skrytých překvapení', i: 'E5'},
+  {id: 'egg15', n: 'Detektivka z Vysočiny', d: 'Najít 15 skrytých překvapení', i: 'E15'},
   {id: 'xmas', n: 'Vánoční přídavek', d: 'Odehrát vánoční koncert', i: '*'}
 ];
 const Badges = (() => {
@@ -2459,11 +2619,13 @@ const Badges = (() => {
   function toast(b) {
     const t = $('#toast');
     t.innerHTML = `${medal(b, true)}<div><small>Nový odznak</small><b>${esc(b.n)}</b><span>${esc(b.d)}</span></div>`;
-    t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+    t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); t._until = Date.now() + 3300;
     clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 3200);
   }
   function flush() {
     if (busy || !queue.length) return;
+    const tw = Math.max(0, ($('#toast')._until || 0) - Date.now());
+    if (tw) { busy = true; setTimeout(() => { busy = false; flush(); }, tw); return; }
     busy = true;
     const id = queue.shift(), b = BADGES.find(x => x.id === id);
     if (!b) { busy = false; return flush(); }
@@ -2491,6 +2653,9 @@ const Badges = (() => {
     if ((data.stats.pisk || 0) >= 50) give('pisk50');
     if ((data.stats.articles || 0) >= 5) give('reader');
     if ((data.stats.breaks || 0) >= 1) give('break');
+    const eg = Object.keys(data.stats.eggs || {}).length;
+    if (eg >= 5) give('egg5');
+    if (eg >= 15) give('egg15');
     if (UNITS[0].nodes.every(nodeDone)) give('row1');
     if (UNITS[3].nodes.every(nodeDone)) give('caps');
     if (queue.length) { save(); flush(); }
@@ -2498,6 +2663,8 @@ const Badges = (() => {
   function render() {
     const got = BADGES.filter(b => data.badges[b.id]).length;
     $('#badgeCount').textContent = `${got} z ${BADGES.length}`;
+    const eg = Object.keys(data.stats.eggs || {}).length;
+    $('#eggCount').textContent = eg ? `Nalezená překvapení: ${eg} z ${Object.keys(EGGS).length}` : 'V aplikaci je schovaná spousta překvapení. Zkus klikat, psát tajná slova…';
     $('#badgeGrid').innerHTML = BADGES.map(b => `<div class="badge ${data.badges[b.id] ? 'on' : ''}" title="${esc(b.d)}">${medal(b, !!data.badges[b.id])}${esc(b.n)}</div>`).join('');
   }
   return {check, render};
@@ -2656,6 +2823,7 @@ const Game = (() => {
       const c = $('#gCas'); c.setAttribute('transform', `translate(${LX(i) - 46} 70)`); c.style.opacity = 1; void c.getBoundingClientRect();
       c.setAttribute('transform', `translate(${LX(i) - 46} -6)`); l.classList.add('flat');
       Snd.meow(1.35); $('#gFound').textContent = `Nalezeno: ${g.found}×`;
+      setTimeout(() => bigCat('casper', rnd(['Mrrrrr…', 'Prrrr…', 'Mrrr. Tak jo, máš mě.'])), 350);
       news(rnd(['<b>Casper nalezen!</b> Tváří se, že tam vůbec nebyl.', '<b>Mám tě!</b> Casper je uražený a jde se schovat znovu.', '<b>Našla jsi ho!</b> Casper prý jen kontroloval kvalitu peřiny.']));
       setTimeout(() => {
         if (!g || g.kind !== 'duvet') return;
@@ -2699,6 +2867,309 @@ const Game = (() => {
     stop() { clearInterval(timer); },
     result() { return g ? {kind: g.kind, saved: g.saved || 0, eaten: g.eaten || 0, wins: g.wins || 0, losses: g.losses || 0, found: g.found || 0} : null; }
   };
+})();
+
+/* ---------- pódium (koncertní levely) ---------- */
+const Stage = (() => {
+  const LANES = ['LP', 'LR', 'LM', 'LI', 'T', 'RI', 'RM', 'RR', 'RP'];
+  const Y0 = 176, Y1 = 44, BX0 = 256, BX1 = 504, TX0 = 340, TX1 = 420, AHEAD = 7;
+  let root = null, gems = new Map(), lastSec = '';
+  const fingerOf = c => { const st = stepsFor(c); return st ? KEYS[st[st.length - 1].key].finger : 'T'; };
+  const laneOf = c => Math.max(0, LANES.indexOf(fingerOf(c)));
+  function at(lane, k) {
+    const t = 1 - Math.pow(1 - Math.min(k, AHEAD) / AHEAD, 1.7);
+    const y = Y0 - t * (Y0 - Y1), x0 = BX0 + (TX0 - BX0) * t, x1 = BX1 + (TX1 - BX1) * t;
+    const w = (x1 - x0) / 9;
+    return {x: x0 + w * (lane + .5), y, s: w / ((BX1 - BX0) / 9)};
+  }
+  const sized = (svgStr, w, h) => svgStr.replace('<svg ', `<svg width="${w}" height="${h}" `);
+  function build() {
+    let lanes = '', frets = '';
+    for (let i = 0; i <= 9; i++) { const xb = BX0 + (BX1 - BX0) * i / 9, xt = TX0 + (TX1 - TX0) * i / 9; lanes += `<line x1="${xb}" y1="${Y0 + 12}" x2="${xt}" y2="${Y1}" stroke="rgba(255,200,150,${i === 0 || i === 9 ? .5 : .14})" stroke-width="${i === 0 || i === 9 ? 2 : 1}"/>`; }
+    LANES.forEach((f, i) => { const p = at(i, 0); frets += `<circle class="fret" data-f="${f}" cx="${p.x}" cy="${Y0}" r="10" fill="hsl(${HUE[f]} 70% 22%)" stroke="hsl(${HUE[f]} 80% 60%)" stroke-width="2.2"/>`; });
+    let crowd = '';
+    for (let i = 0; i < 26; i++) { const x = 14 + i * 29.5 + (i % 2) * 5, y = 194 - (i % 3) * 3; crowd += `<circle cx="${x}" cy="${y}" r="10"/><path class="arms" d="M${x - 8} ${y} L${x - 15} ${y - 24} M${x + 8} ${y} L${x + 14} ${y - 22}" stroke="#08040a" stroke-width="5" stroke-linecap="round"/>`; }
+    const beam = (x, c, cls) => `<polygon class="beam ${cls}" style="transform-origin:${x}px 16px" points="${x},16 ${x - 70},200 ${x + 70},200" fill="url(#bm${c})"/><rect x="${x - 9}" y="12" width="18" height="12" rx="3" fill="#222"/>`;
+    const amp = x => `<g><rect x="${x}" y="84" width="72" height="14" rx="3" fill="#1c1c1f" stroke="#444"/><circle cx="${x + 10}" cy="91" r="2.4" fill="#c9a24a"/><circle cx="${x + 20}" cy="91" r="2.4" fill="#c9a24a"/><circle cx="${x + 30}" cy="91" r="2.4" fill="#c9a24a"/>
+      <rect x="${x}" y="100" width="72" height="42" rx="3" fill="url(#grill)" stroke="#444"/><rect x="${x}" y="144" width="72" height="42" rx="3" fill="url(#grill)" stroke="#444"/></g>`;
+    const pyro = x => `<g class="pyro" data-x="${x}"><path d="M${x} 84 C${x - 16} 60 ${x - 6} 40 ${x} 6 C${x + 6} 40 ${x + 16} 60 ${x} 84Z" fill="#ff6a13"/><path d="M${x} 84 C${x - 8} 66 ${x - 3} 50 ${x} 30 C${x + 3} 50 ${x + 8} 66 ${x} 84Z" fill="#ffd35c"/></g>`;
+    root.innerHTML = `<svg viewBox="0 0 760 200">
+      <defs>
+        <linearGradient id="stbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0608"/><stop offset=".7" stop-color="#22100a"/><stop offset="1" stop-color="#3a1607"/></linearGradient>
+        <linearGradient id="bmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></linearGradient>
+        <linearGradient id="bmR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff4a2a" stop-opacity="0"/></linearGradient>
+        <linearGradient id="bmW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140806" stop-opacity=".2"/><stop offset="1" stop-color="#2b120a" stop-opacity=".95"/></linearGradient>
+        <pattern id="grill" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#141416"/><circle cx="3" cy="3" r="1.1" fill="#2d2d31"/></pattern>
+        <clipPath id="stclip"><rect width="760" height="200" rx="18"/></clipPath>
+      </defs>
+      <g clip-path="url(#stclip)">
+      <rect width="760" height="200" fill="url(#stbg)"/>
+      <rect x="0" y="168" width="760" height="32" fill="#2a1209"/>
+      ${beam(110, 'A', 'b1')}${beam(250, 'R', 'b2')}${beam(510, 'R', 'b3')}${beam(650, 'A', 'b4')}
+      <polygon class="solo" points="170,16 105,200 245,200" fill="url(#bmW)"/>
+      <path d="M20 8h720M20 18h720" stroke="#55555c" stroke-width="2.5"/><path d="M20 8 ${Array.from({length: 36}, (_, i) => `L${30 + i * 20} ${i % 2 ? 8 : 18}`).join(' ')}" stroke="#55555c" stroke-width="1.5" fill="none"/>
+      ${amp(10)}${amp(678)}
+      ${pyro(46)}${pyro(714)}
+      <polygon points="${BX0},${Y0 + 12} ${BX1},${Y0 + 12} ${TX1},${Y1} ${TX0},${Y1}" fill="url(#hw)"/>
+      ${lanes}
+      <line x1="${BX0 + 4}" y1="${Y0}" x2="${BX1 - 4}" y2="${Y0}" stroke="rgba(255,220,180,.5)" stroke-width="2"/>
+      ${frets}<g id="stGems"></g>
+      <g class="rammw" transform="translate(96 34)">${sized(mascotSVG(false), 116, 151)}</g>
+      <g class="gtr hitme" id="stGtr"><path d="M196 146 L262 92" stroke="#3b2414" stroke-width="7" stroke-linecap="round"/><path d="M258 88 l14-10 6 5-12 11Z" fill="#1b1b1f"/>
+        <path d="M168 142 C160 128 176 122 186 130 L192 124 C200 118 212 128 204 138 L198 144 C206 154 196 168 184 162 C172 168 156 160 168 142Z" fill="#c0392b" stroke="#6d1c12" stroke-width="2"/>
+        <rect x="180" y="141" width="12" height="4" rx="1" fill="#ddd" transform="rotate(-40 186 143)"/><circle cx="178" cy="152" r="2" fill="#ddd"/><circle cx="185" cy="155" r="2" fill="#ddd"/></g>
+      <g class="steinw" id="stStein" transform="translate(548 18)">${sized(mascotSVG(true), 104, 135)}</g>
+      <g>
+        <line x1="528" y1="128" x2="528" y2="186" stroke="#888" stroke-width="2"/><line x1="660" y1="96" x2="668" y2="186" stroke="#888" stroke-width="2"/>
+        <g class="cym" id="stHat"><ellipse cx="528" cy="126" rx="22" ry="4" fill="#d9b44a"/><ellipse cx="528" cy="131" rx="22" ry="4" fill="#b8932f"/></g>
+        <ellipse class="cym" id="stCrash" cx="660" cy="94" rx="27" ry="5" fill="#e0bd55" stroke="#9c7a20" transform="rotate(-14 660 94)"/>
+        <g class="hitme" id="stTom1"><rect x="560" y="112" width="30" height="16" rx="4" fill="#7d1f16"/><ellipse cx="575" cy="112" rx="15" ry="5" fill="#eee"/></g>
+        <g class="hitme" id="stTom2"><rect x="610" y="112" width="30" height="16" rx="4" fill="#7d1f16"/><ellipse cx="625" cy="112" rx="15" ry="5" fill="#eee"/></g>
+        <g class="sn hitme" id="stSn"><rect x="530" y="146" width="40" height="16" rx="3" fill="#c9ccd2"/><ellipse cx="550" cy="146" rx="20" ry="6" fill="#f2f2f2" stroke="#999"/></g>
+        <g class="bd hitme" id="stBd"><circle cx="602" cy="160" r="30" fill="#7d1f16"/><circle cx="602" cy="160" r="25" fill="#efe9df"/><text x="602" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#1b1b1f" letter-spacing="1">STEIN</text></g>
+        <line class="stick" id="stStL" x1="572" y1="128" x2="556" y2="110" stroke="#c9a06a" stroke-width="3.5" stroke-linecap="round"/>
+        <line class="stick r" id="stStR" x1="628" y1="128" x2="644" y2="110" stroke="#c9a06a" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <g class="crowd" id="stCrowd" fill="#08040a">${crowd}</g>
+      <g fill="#ffd35c">${Array.from({length: 12}, (_, i) => `<ellipse class="lighter" cx="${40 + i * 62}" cy="${160 - (i % 3) * 6}" rx="2.6" ry="5" style="animation-delay:${(i * .07).toFixed(2)}s"/>`).join('')}</g>
+      <text class="solo" x="170" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" letter-spacing="2">SÓLO!</text>
+      </g></svg>`;
+    gems = new Map();
+  }
+  const pulse = (el, cls = 'hit', ms = 160) => { if (!el) return; el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); clearTimeout(el._p); el._p = setTimeout(() => el.classList.remove(cls), ms); };
+  const q = id => root && root.querySelector('#' + id);
+  let stickSide = 0;
+  return {
+    setup() {
+      root = $('#stg'); build(); lastSec = ''; root.classList.remove('lead', 'lighters', 'chorus'); this.draw();
+      const bd = q('stBd'); bd.style.cursor = 'pointer';
+      let taps = 0, tt = 0;
+      bd.addEventListener('click', () => {
+        pulse(bd); clearTimeout(tt); tt = setTimeout(() => { taps = 0; }, 1500);
+        if (++taps === 3) { taps = 0; Eggs.drumSolo(); }
+        setTimeout(focusTrap, 50);
+      });
+    },
+    evt(type, sec) {
+      if (!root || !ex) return;
+      const svgEl = root.firstElementChild;
+      if (sec !== lastSec) { lastSec = sec; root.classList.toggle('chorus', sec === 'chorus'); if (sec === 'chorus') this.pyro(); }
+      if (type === 'kick') { pulse(q('stBd')); if (sec === 'chorus') pulse(q('stCrowd'), 'jump', 110); }
+      else if (type === 'snare') { pulse(q('stSn')); pulse(q(stickSide++ % 2 ? 'stStR' : 'stStL'), 'hit', 140); pulse(q('stStein'), 'bob', 200); }
+      else if (type === 'hat') pulse(q('stHat'), 'hit', 300);
+      else if (type === 'crash') { pulse(q('stCrash'), 'hit', 350); pulse(q('stStR'), 'hit', 140); pulse(root, 'flash', 220); }
+      else if (type === 'tom') { pulse(q(stickSide % 2 ? 'stTom2' : 'stTom1')); pulse(q(stickSide++ % 2 ? 'stStR' : 'stStL'), 'hit', 140); }
+      else if (type === 'lead') { root.classList.add('lead'); this.pyro(); this.say('Ramm', rnd(['Sólo! Celé pódium je tvoje.', 'Dvanáct v řadě – kytara dostala křídla!', 'Tohle je sólo. Ani Stein nemá slov.'])); }
+    },
+    say(who, txt, ms = 4000) {
+      const b = $('#stSay'); b.innerHTML = `<b>${esc(who.toUpperCase())}</b>${esc(txt)}`; b.hidden = false;
+      clearTimeout(b._t); b._t = setTimeout(() => { b.hidden = true; }, ms);
+    },
+    pyro() { root && root.querySelectorAll('.pyro').forEach(p => pulse(p, 'fire', 1150)); },
+    ok(c) {
+      if (!root) return;
+      pulse(q('stGtr'), 'strum', 130);
+      const f = root.querySelector(`.fret[data-f="${fingerOf(c)}"]`); pulse(f, 'on', 140);
+      if (ex.run && ex.run % 25 === 0) this.pyro();
+      if (ex.run === 50) { root.classList.add('lighters'); this.say('Ramm', 'Zapalovače nahoru! Publikum to žere.'); Eggs.found('lighters'); }
+      if (ex.run === 100) { pulse(root.querySelector('.rammw'), 'dive', 1700); this.say('Ramm', 'Skok do publika! Nesou mě až k baru.'); Eggs.found('dive'); }
+    },
+    miss(c) {
+      if (!root) return;
+      root.classList.remove('lead', 'lighters'); pulse(root, 'miss', 500);
+      const f = root.querySelector(`.fret[data-f="${fingerOf(c)}"]`); pulse(f, 'bad', 300);
+    },
+    draw() {
+      if (!root || !ex) return;
+      const g = root.querySelector('#stGems'), pos = ex.pos, want = new Set();
+      for (let k = 0; k < AHEAD && pos + k < ex.text.length; k++) {
+        const i = pos + k, c = ex.text[i], lane = laneOf(c), p = at(lane, k);
+        want.add(i);
+        let el = gems.get(i);
+        if (!el) {
+          const f = fingerOf(c), h = HUE[f];
+          el = document.createElementNS('http://www.w3.org/2000/svg', 'g'); el.setAttribute('class', 'gem new');
+          el.innerHTML = c === ' ' ? `<rect x="-22" y="-6" width="44" height="12" rx="6" fill="hsl(${h} 70% 55%)" stroke="#fff" stroke-width="1.5"/>`
+            : `<circle r="11" fill="hsl(${h} 75% 52%)" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${esc(c)}</text>`;
+          const p0 = at(lane, k + 1);
+          el.style.transform = `translate(${p0.x}px,${p0.y}px) scale(${p0.s})`;
+          g.prepend(el); gems.set(i, el); void el.getBoundingClientRect(); el.classList.remove('new');
+        }
+        el.style.transform = `translate(${p.x}px,${p.y}px) scale(${p.s})`;
+      }
+      for (const [i, el] of gems) if (!want.has(i)) {
+        gems.delete(i);
+        if (i < pos) { const p = at(laneOf(ex.text[i]), 0); el.classList.add('gone'); el.style.transform = `translate(${p.x}px,${p.y + 10}px) scale(1.6)`; setTimeout(() => el.remove(), 200); }
+        else el.remove();
+      }
+    },
+    stop() { root = null; const b = $('#stSay'); if (b) b.hidden = true; }
+  };
+})();
+
+/* ---------- překvapení (easter eggs) ---------- */
+function bigCat(who, txt) {
+  const el = $('#bigCat');
+  el.innerHTML = catSit(who) + `<b>${esc(txt)}</b>`;
+  el.hidden = false; el.classList.remove('out'); Snd.purr(); setTimeout(() => Snd.purr(), 900);
+  clearTimeout(el._t); clearTimeout(el._t2);
+  el._t = setTimeout(() => el.classList.add('out'), 2100);
+  el._t2 = setTimeout(() => { el.hidden = true; el.classList.remove('out'); }, 2600);
+}
+const EGGS = {
+  konami: 'Tajný kód', ramm: 'Zavolat Ramma', stein: 'Zavolat Steina', axel: 'Zavolat Axel', casper: 'Zavolat Caspera', arrow: 'Zavolat Arrowa',
+  mnau: 'Mňau', piskot: 'Piškotový déšť', snih: 'Sněhová nadílka', ohen: 'Oheň!', vysocina: 'Vysočina', ahoj: 'Pozdrav', kafe: 'Kafe', pivo: 'Pivo',
+  logo: 'Točící logo', rammclick: 'Otravování Ramma', steinclick: 'Bubenické sólo', flame: 'Hořící série', sleep: 'Usnulý Ramm', caps: 'Křik',
+  word: 'Kouzelné slovo', drum: 'Basový buben', lighters: 'Zapalovače', dive: 'Skok do publika', axelpet: 'Drbání Axel', shake: 'Šílená myš',
+  disco: 'Diskotéka', mute: 'Ticho!', date: 'Svátek v kalendáři', metal: 'Metalový pozdrav'
+};
+const Eggs = (() => {
+  const S = () => (data.stats.eggs = data.stats.eggs || {});
+  function found(id) {
+    if (S()[id]) return;
+    S()[id] = today(); save();
+    const n = Object.keys(S()).length, t = $('#toast');
+    const wait = Math.max(0, (t._until || 0) - Date.now());
+    setTimeout(() => eggToast(id, n), wait);
+  }
+  function eggToast(id, n) {
+    const t = $('#toast');
+    t._until = Date.now() + 3100;
+    t.innerHTML = `<svg class="medal" viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="15" ry="19" fill="#f6e7c8" stroke="#b9945a" stroke-width="2"/><path d="M11 24l5-4 5 4 5-4 5 4 5-4 4 3" fill="none" stroke="#c0392b" stroke-width="2.4"/><path d="M10 32l5-3 5 3 5-3 5 3 5-3 5 3" fill="none" stroke="#2f78c4" stroke-width="2.4"/></svg><div><small>Překvapení ${n} z ${Object.keys(EGGS).length}</small><b>${esc(EGGS[id] || 'Tajemství')}</b><span>Hledej dál, je jich tu víc.</span></div>`;
+    t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+    clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 3000);
+    const c = $('#eggCount'); if (c) c.textContent = `Nalezená překvapení: ${n} z ${Object.keys(EGGS).length}`;
+    Badges.check();
+  }
+  function firewall(ms = 2600) {
+    const f = document.createElement('div'); f.className = 'firewall';
+    f.innerHTML = Array.from({length: 9}, (_, i) => `<i style="left:${i * 11.5 - 4}%;animation-delay:${(i * .09).toFixed(2)}s"></i>`).join('');
+    document.body.appendChild(f);
+    setTimeout(() => f.classList.add('out'), ms); setTimeout(() => f.remove(), ms + 700);
+  }
+  function piskRain() {
+    for (let i = 0; i < 40; i++) {
+      const k = document.createElement('div'); k.className = 'fallpisk'; k.style.left = (Math.random() * 100) + 'vw';
+      document.body.appendChild(k);
+      k.animate([{transform: `translateY(0) rotate(${rint(360)}deg)`}, {transform: `translateY(${innerHeight + 40}px) rotate(${rint(720)}deg)`}],
+        {duration: 1600 + rint(1600), delay: rint(1400), easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'backwards'}).onfinish = () => k.remove();
+    }
+    setTimeout(() => Snd.crunch(), 600); setTimeout(() => Snd.crunch(), 1300);
+  }
+  function disco(ms = 3500) { const d = $('#disco'); d.hidden = false; clearTimeout(d._t); d._t = setTimeout(() => { d.hidden = true; }, ms); }
+  function drumSolo() {
+    Snd.ensure();
+    if (Snd.ctx) { const t = Snd.ctx.currentTime; for (let i = 0; i < 12; i++) { Snd.noise(t + i * .09, .08, 'bandpass', 300 + (12 - i) * 90, .45, 2); } Snd.noise(t + 1.1, 1.2, 'highpass', 4500, .25); }
+    Actors.steinIn('Bubenické sólo! Nikdo ho nechtěl, a proto je nejlepší.', 4500); Actors.mood('stein', 'bang', 1800);
+    found('drum');
+  }
+  const home = () => view() === 'home' && $('#splash').hidden;
+  const WORDS = {
+    rammstein: () => { firewall(); Music.jingle(); Actors.mood('ramm', 'hot', 3000); Actors.mood('ramm', 'bang', 2000); Actors.say('ramm', 'Někdo vyslovil kouzelné slovo. PYRO!', 5000); found('ramm'); },
+    ramm: () => { Actors.mood('ramm', 'bang', 1800); Actors.say('ramm', 'Volala jsi? Ramm je vždycky připraven. Hlavně na pyrotechniku.', 5000); found('ramm'); },
+    stein: () => { Actors.steinIn('Kdo mě volá? Jestli kvůli chybám, tak to nejsem já.', 5000); found('stein'); },
+    axel: () => { Cats.end(); Cats.scene('nap'); found('axel'); },
+    casper: () => { bigCat('casper', 'Mrrr. Kdo mě volal?'); found('casper'); },
+    arrow: () => { Cats.end(); Cats.scene('arrowTail'); found('arrow'); },
+    haf: () => { Snd.bark(); setTimeout(() => Snd.bark(), 350); Cats.end(); Cats.scene('arrowSlipper'); found('arrow'); },
+    mnau: () => { Snd.meow(1); setTimeout(() => Snd.meow(1.35), 450); setTimeout(() => Snd.meow(.85), 900); found('mnau'); },
+    piskot: () => { piskRain(); found('piskot'); },
+    snih: () => { FX.set('snow', 1.6); setTimeout(() => Weather.apply(), 15000); Actors.say('ramm', 'Sněhová nadílka na objednávku!', 4000); found('snih'); },
+    ohen: () => { firewall(); found('ohen'); }, feuer: () => { firewall(); found('ohen'); },
+    jihlava: () => { Actors.say('ramm', 'Jihlava! Kdo zná Vysočinu, ten ví, že tam i rocková hudba zní líp.', 6000); found('vysocina'); },
+    studnice: () => { Actors.say('ramm', 'Vysoké Studnice! Pozdravuj Vysočinu. A kočky.', 6000); found('vysocina'); },
+    ahoj: () => { Actors.mood('ramm', 'hop', 1500); Actors.say('ramm', `Ahoj${data.settings.name && !data.demo ? ', ' + data.settings.name : ''}! Hezké, že píšeš i mimo lekce.`, 4500); found('ahoj'); },
+    kafe: () => { Actors.steinIn('Kafe? Já jedu jen na adrenalin a cizí chyby.', 4500); found('kafe'); },
+    pivo: () => { Actors.say('ramm', 'Prost! Ale až po lekci, jinak se písmena rozmazávají.', 4500); found('pivo'); },
+    metal: () => { disco(2500); firewall(2000); Actors.mood('ramm', 'bang', 2500); Actors.say('ramm', '\\m/ Rohy nahoru!', 4000); found('metal'); }
+  };
+  let buf = '', kon = [], capsT = [], rammT = [], steinT = [], logoN = 0, logoT = 0, flameN = 0, flameT = 0, themeT = [], muteT = [], axelT = [];
+  let pendT = 0, lastAct = Date.now(), slept = false, shake = [], lastMx = null, lastDir = 0;
+  const KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  const quick = (arr, n, ms) => { const now = Date.now(); arr.push(now); while (arr.length && now - arr[0] > ms) arr.shift(); if (arr.length >= n) { arr.length = 0; return true; } return false; };
+  addEventListener('keydown', e => {
+    wake();
+    if (e.key === 'CapsLock' && quick(capsT, 3, 3000)) { Actors.steinIn('NEKŘIČ NA MĚ. … Dobře, trochu křič, je to rock.', 4500); found('caps'); }
+    if (!home()) return;
+    const tg = document.activeElement && document.activeElement.tagName;
+    if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+    kon.push(e.key.length === 1 ? e.key.toLowerCase() : e.key); kon = kon.slice(-10);
+    if (kon.join() === KON.join()) {
+      kon = []; firewall(4000); disco(4000); Music.jingle();
+      Actors.say('ramm', 'TAJNÝ KÓD! Celá kapela na pódium!', 6000); Actors.mood('ramm', 'hot', 4000); Actors.mood('ramm', 'bang', 3000);
+      setTimeout(() => { Cats.end(); Cats.scene('zoomies'); }, 1500); found('konami'); return;
+    }
+    if (e.key.length !== 1) return;
+    buf = (buf + e.key.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')).slice(-12);
+    clearTimeout(pendT);
+    const hit = Object.keys(WORDS).filter(w => buf.endsWith(w)).sort((a, b) => b.length - a.length)[0];
+    if (hit) pendT = setTimeout(() => { buf = ''; WORDS[hit](); }, 650);
+  });
+  function wake() {
+    lastAct = Date.now();
+    if (slept) { slept = false; Actors.say('ramm', 'Cože? Já nespal! Jen jsem… ladil kytaru očima.', 4000); }
+  }
+  addEventListener('pointerdown', wake);
+  addEventListener('mousemove', e => {
+    if (slept) wake(); lastAct = Date.now();
+    if (!home() || Cats.active) return;
+    if (lastMx != null) {
+      const dir = Math.sign(e.clientX - lastMx);
+      if (dir && dir !== lastDir && Math.abs(e.clientX - lastMx) > 4) { lastDir = dir; if (quick(shake, 14, 1600)) { Cats.scene('cursor'); found('shake'); } }
+    }
+    lastMx = e.clientX;
+  });
+  setInterval(() => {
+    if (!home() || slept || !data.settings.mascots || Actors.hidden) return;
+    if (Date.now() - lastAct > 3 * 60000) { slept = true; Actors.say('ramm', 'Chrrr… Ramm usnul opřený o aparát. Pšt.', 60000); Snd.purr(); found('sleep'); }
+  }, 15000);
+  function bind() {
+    const logo = document.querySelector('header .logo') || document.querySelector('.logo');
+    if (logo) logo.addEventListener('click', () => {
+      clearTimeout(logoT); logoT = setTimeout(() => { logoN = 0; }, 2500);
+      if (++logoN >= 7) { logoN = 0; logo.classList.remove('spin'); void logo.getBoundingClientRect(); logo.classList.add('spin'); Actors.say('ramm', 'Logo se točí. Mně taky, nemusela jsi klikat tolikrát.', 4500); found('logo'); }
+    });
+    $('#actRamm .fig').addEventListener('click', () => { if (quick(rammT, 8, 5000)) { Actors.say('ramm', 'Dost! Ještě jedno ťuknutí a zapálím ti klávesnici.', 4500); Actors.mood('ramm', 'hot', 3000); setTimeout(() => Actors.steinIn('Hahaha. Konečně někdo otravuje jeho, ne mě.', 4000), 1500); found('rammclick'); } });
+    $('#actStein .fig').addEventListener('click', () => { if (quick(steinT, 5, 4000)) { drumSolo(); found('steinclick'); } });
+    $('#streakBox').addEventListener('click', () => {
+      clearTimeout(flameT); flameT = setTimeout(() => { flameN = 0; }, 2500);
+      if (++flameN >= 5) { flameN = 0; firewall(1800); Actors.say('ramm', 'Série hoří! Tak a teď ji udržet.', 4000); found('flame'); }
+    });
+    document.querySelectorAll('#segMode button').forEach(b => b.addEventListener('click', () => { if (quick(themeT, 6, 4000)) { disco(); Actors.steinIn('Světlo, tma, světlo, tma… Jsem z toho jak na diskotéce. Paráda.', 4500); found('disco'); } }));
+    $('#muteBtn').addEventListener('click', () => { if (quick(muteT, 4, 3000)) { Actors.say('ramm', 'Ticho! … Ne, počkej, ať to hraje! … Ticho! Rozhodni se.', 4500); found('mute'); } });
+    $('#actAxel .fig').addEventListener('click', () => { if (quick(axelT, 5, 4000)) { Cats.say('axel', 'Axel se převalila na záda. Pozor, je to past na ruce!', 4500); Snd.purr(); found('axelpet'); } });
+  }
+  const POP = {mnau: ['mňau!', () => Snd.meow(1.1)], haf: ['haf!', () => Snd.bark()], axel: ['mňau', () => Snd.meow(1)], casper: ['mrr', () => Snd.meow(1.35)], arrow: ['haf', () => Snd.bark()],
+    piskot: ['křup', () => Snd.crunch()], piskoty: ['křup', () => Snd.crunch()], ramm: ['\\m/', () => {}], kocka: ['mňau', () => Snd.meow(1.2)], kocour: ['mňau', () => Snd.meow(.9)], pes: ['haf', () => Snd.bark()], vrr: ['vrrr', () => Snd.purr()], predeni: ['prrr', () => Snd.purr()]};
+  function word(w, rect) {
+    if (!data.settings.mascots) return;
+    const k = w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+    const p = POP[k]; if (!p || Math.random() > .7) return;
+    const d = document.createElement('div'); d.className = 'wordpop'; d.textContent = p[0];
+    d.style.left = (rect.left + rect.width / 2) + 'px'; d.style.top = (rect.top - 8) + 'px';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 1100);
+    if (mode.type !== 'concert') p[1]();
+    found('word');
+  }
+  function dates() {
+    const d = new Date(), m = d.getMonth() + 1, day = d.getDate(), key = 'date' + d.getFullYear() + m + day;
+    let line = null, fire = false;
+    if (m === 12 && day === 24) { line = 'Štědrý den! Ramm zapálil prskavku. Jen jednu. Dobře, deset.'; fire = true; }
+    else if (m === 12 && day === 31) { line = 'Silvestr! Dnes je pyrotechnika povolená i mimo pódium.'; fire = true; }
+    else if (m === 1 && day === 1) line = 'Šťastný nový rok! Předsevzetí: deset prstů, nula koukání na klávesnici.';
+    else if (m === 4 && day === 1) { setTimeout(() => Actors.steinIn('Smazal jsem ti celý postup. … Apríl! Všechno je na svém místě.', 7000), 2000); }
+    else if (m === 2 && day === 14) line = 'Valentýn! Axel a Casper ti posílají srdíčko. Arrow ti poslal oslintaný pantofel.';
+    else if (m === 10 && day === 31) line = 'Halloween! Stein se dneska nemusí ani převlékat.';
+    else if (d.getDay() === 5 && day === 13) setTimeout(() => Actors.steinIn('Pátek třináctého. Ideální den na chyby. Tak je nedělej.', 6000), 2500);
+    else if (d.getHours() >= 23 || d.getHours() < 5) line = 'Noční směna? Nejlepší koncerty se stejně hrají po půlnoci.';
+    else return;
+    if (data.stats && data.stats.dateSaid === key) return;
+    data.stats.dateSaid = key; save();
+    if (line) setTimeout(() => { Actors.say('ramm', line, 7000); if (fire) firewall(2200); }, 3500);
+    found('date');
+  }
+  return {found, bind, word, dates, drumSolo, firewall};
 })();
 
 /* ---------- výběr webů ---------- */
@@ -2943,6 +3414,7 @@ function enterApp() {
     Actors.mood('ramm', 'bang', 1800); Actors.mood('ramm', 'hot', 2500);
   }, 500);
   if (!first) setTimeout(homeChatter, 2500);
+  if (!first) Eggs.dates();
 }
 function startDemo() {
   const theme = data.settings.mode;
@@ -3073,6 +3545,8 @@ function startMode(m, repeatText) {
   document.body.classList.toggle('gamemode', game);
   $('#catArea').hidden = !cats;
   $('#gameArea').hidden = !game;
+  $('#stageArea').hidden = !concert;
+  if (!concert) Stage.stop();
   Game.stop();
   $('#combo').textContent = '';
   let title;
@@ -3091,8 +3565,12 @@ function startMode(m, repeatText) {
   if (game) Game.setup(mode.g);
   fit(); Fx.reset(); render(); focusTrap(); Fade.start(mode);
   if (concert) {
-    Music.start(() => { const tb = $('#textbox'); tb.classList.add('beat'); setTimeout(() => tb.classList.remove('beat'), 90); });
-    Actors.say('ramm', rnd(LINES.rammConcert), 5000); Actors.mood('ramm', 'hot', 5000);
+    Stage.setup();
+    Music.start((type, sec) => {
+      if (type === 'kick') { const tb = $('#textbox'); tb.classList.add('beat'); setTimeout(() => tb.classList.remove('beat'), 90); }
+      Stage.evt(type, sec);
+    }, Music.styleFor(mode));
+    Stage.say('Ramm', rnd(LINES.rammConcert), 5000);
   } else if (mode.type === 'review') Actors.steinIn(fill(rnd(LINES.steinReview), {k: mode.keys.map(c => c.toUpperCase()).join(', ')}), 7000);
   else if (mode.type === 'lesson' && !(data.lessons[mode.idx] && data.lessons[mode.idx].runs)) Actors.say('ramm', newKeysLine(LESSONS[mode.idx]), 9000);
   else if (!cats && !game && Actors.ago('ramm') > 90000) Actors.say('ramm', fill(rnd(LINES.rammHello), {n: nameBit()}), 5000);
@@ -3149,6 +3627,7 @@ function render() {
   $('#sAcc').textContent = tot ? Math.round(ex.correct / tot * 100) : 100;
   $('#sErr').textContent = ex.wrong;
   renderGuide();
+  if (mode.type === 'concert') Stage.draw();
 }
 function renderGuide() {
   document.querySelectorAll('.key.on,.fg.on').forEach(el => el.classList.remove('on'));
@@ -3232,6 +3711,7 @@ function landed(toAxel) {
 }
 function updateFed() { $('#catNews').dataset.fed = `${ex.fedA}/${ex.fedC}`; }
 function onWord(rect) {
+  Eggs.word(ex.text.slice(0, ex.pos).trimEnd().split(' ').pop(), rect);
   if (mode.type === 'concert') { Fx.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22); Music.accent(); }
   if (mode.type === 'cats') { ex.words++; flyFood(rect, ex.words % 2 === 1); }
   if (mode.type === 'game') Game.word(rect);
@@ -3248,7 +3728,7 @@ function typeChar(c) {
   }
   if (c === exp) {
     const rect = curCharRect();
-    ex.correct++; ex.pos++; ex.stage = 0; ex.run++; ex.maxRun = Math.max(ex.maxRun, ex.run); ex.recent.push(1); Fade.ok(); if (mode.type === 'game') Game.char(true);
+    ex.correct++; ex.pos++; ex.stage = 0; ex.run++; ex.maxRun = Math.max(ex.maxRun, ex.run); ex.recent.push(1); Fade.ok(); if (mode.type === 'game') Game.char(true); if (mode.type === 'concert') { Music.combo(ex.run); Stage.ok(exp); }
     if (mode.type === 'concert' && Music.playing) Music.hit(); else Snd.key(exp === ' ');
     if (mode.type === 'concert') {
       Fx.heat(ex.run);
@@ -3261,7 +3741,8 @@ function typeChar(c) {
     ex.wrong++; ex.stage = 0; ex.run = 0; ex.recent.push(0); Fade.bad(); if (mode.type === 'game') Game.char(false);
     if (!ex.errSet.has(ex.pos)) { ex.errSet.add(ex.pos); bumpKey(exp, 'e'); ex.errBy[exp] = (ex.errBy[exp] || 0) + 1; }
     flashKey(c);
-    if (mode.type === 'concert' && Music.playing) Music.scratch(); else Snd.err();
+    if (mode.type === 'concert') { Music.scratch(); Stage.miss(exp); }
+    if (!(mode.type === 'concert' && Music.playing)) Snd.err();
     if (mode.type === 'concert') { Fx.heat(0); $('#combo').textContent = ''; }
     const qw = {z: 'y', y: 'z', Z: 'Y', Y: 'Z'};
     if (qw[exp] === c || ('ěščřžýáíé'.includes(exp) && /[0-9]/.test(c))) { if (++ex.susp >= 2) $('#layoutWarn').hidden = false; }
@@ -3496,7 +3977,7 @@ syncIdb();
 if (/[?&]demo\b/.test(location.search)) { history.replaceState(null, '', location.pathname); startDemo(); }
 else showSplash();
 loadNews();
-Weather.apply(); Weather.fetchNow(); renderMute();
+Weather.apply(); Weather.fetchNow(); renderMute(); Eggs.bind();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').then(() => { if (data.settings.notify) registerPeriodic(); }).catch(() => {});
 }

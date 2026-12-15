@@ -1,4 +1,4 @@
-const CACHE = 'psani-v6';
+const CACHE = 'psani-v7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon.svg', 'favicon.ico'];
 
 self.addEventListener('install', e => {
