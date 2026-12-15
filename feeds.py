@@ -18,6 +18,7 @@ FEEDS = [
     ('priroda', 'Příroda.cz', 'https://www.priroda.cz/rss.php'),
     ('psikocky', 'Psi a kočky', 'https://www.psi-a-kocky.cz/feed/'),
     ('apetit', 'Apetit', 'https://www.apetitonline.cz/rss.xml'),
+    ('kitchenette', 'Kitchenette', 'https://www.kitchenette.cz/rss'),
     ('hobby', 'Hobby iDNES', 'https://servis.idnes.cz/rss.aspx?c=hobby'),
     ('ct24', 'ČT24', 'https://ct24.ceskatelevize.cz/rss/hlavni-zpravy'),
     ('irozhlas', 'iROZHLAS', 'https://www.irozhlas.cz/rss/irozhlas'),
@@ -60,6 +61,8 @@ for sid, source, url in FEEDS:
             title = clean(it.findtext('title'))
             perex = shorten(clean(it.findtext('description')))
             link = (it.findtext('link') or '').strip()
+            if re.search(r'bramborov\w* salát', title, re.I):
+                continue  # na přání: bramborový salát fakt ne
             if title and len(perex) > 30 and link:
                 items.append({'sid': sid, 'source': source, 'title': title, 'perex': perex, 'link': link,
                               'date': (it.findtext('pubDate') or '').strip()})

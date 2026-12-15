@@ -604,6 +604,11 @@ body.g-funk .ptitle{color:#ff5fb3!important}
 @keyframes flk{from{transform:translateY(-6px);opacity:0}30%{opacity:1}to{transform:translateY(26px);opacity:0}}
 .frozen.thaw{animation:thaw 1.6s forwards}
 @keyframes thaw{40%{filter:hue-rotate(180deg) saturate(3) brightness(1.2)}100%{opacity:0;transform:scale(.9)}}
+.dipprog{display:flex;align-items:center;gap:10px;margin:6px 0}.dipbar{flex:1;height:10px;border-radius:6px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
+.dipbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#e8a33c,#c0392b);transition:width .6s}
+.dipprog b{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.cloudwarn{font-size:.88rem;color:#c0392b;margin:4px 0 6px}
+.codecard{max-width:520px}.codecard .cloudcode{font-size:1.5rem;padding:16px}
 .cloudcode{font:700 1.25rem ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:10px;margin:8px 0;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);user-select:all}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .demobar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;background:#f5a524;color:#3a2600;font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:0 0 12px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;gap:10px;align-items:center}
@@ -812,6 +817,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <div class="small muted" id="eggCount" style="margin-top:8px"></div>
           <p><button class="btn" id="eggBtn">Překvapení a nápovědy</button></p>
           <h3>Diplom</h3>
+          <div class="dipprog" id="dipProg"><div class="dipbar"><i id="dipFill"></i></div><b id="dipPct">0 %</b></div>
           <div class="small muted" id="dipInfo"></div>
           <p><button class="btn ember" id="dipBtn">Zobrazit diplom</button></p>
         </div>
@@ -894,6 +900,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <h3>Online záloha</h3>
           <div class="small muted" id="cloudInfo"></div>
           <div class="cloudcode" id="cloudCode" hidden></div>
+          <div class="cloudwarn" id="cloudWarn" hidden>Kód si opiš na papír. Bez něj se postup na jiném počítači obnovit nedá.</div>
           <p><button class="btn small" id="cloudCopy" hidden>Zkopírovat kód</button> <button class="btn small" id="cloudNow" hidden>Zálohovat teď</button> <button class="btn small" id="cloudRestore">Obnovit z kódu</button></p>
           <h3>Záloha do souboru</h3>
           <div class="small muted">Pro jistotu se dá postup uložit i do souboru v počítači.</div>
@@ -982,6 +989,15 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
     <div class="chestanim" id="chestAnim"></div>
     <div class="loot" id="loot" hidden></div>
     <p style="text-align:center;margin:12px 0 0"><button class="btn primary" id="chestClose">Super!</button></p>
+  </div>
+</div>
+<div class="modal" id="codeModal" hidden>
+  <div class="card glass inst codecard">
+    <h2>Důležité: opiš si kód zálohy</h2>
+    <p>Tvůj postup se teď zálohuje online. Na jiném počítači nebo po smazání prohlížeče se dá obnovit <b>jen s tímto kódem</b>. Nikdo jiný ho nezná a nedá se dohledat ani poslat znovu.</p>
+    <div class="cloudcode" id="codeBig"></div>
+    <p class="small muted">Nejlépe ho napiš na papír a dej k počítači, nebo si ho vyfoť. Najdeš ho pak kdykoliv v Nastavení v části Online záloha.</p>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:12px 0 0"><button class="btn" id="codeCopy">Zkopírovat</button><button class="btn" id="codePrint">Vytisknout</button><button class="btn primary" id="codeOk">Mám ho opsaný</button></p>
   </div>
 </div>
 <div class="modal" id="genreModal" hidden>
@@ -1299,7 +1315,7 @@ const defaults = () => ({
   settings: {mode: 'auto', name: '', goal: 50, hour: 18, big: false, keyboard: true, hands: true, mascots: true,
     vol: 70, musicSrc: 'any', mute: false, welcome: true, keys: true, sound: true, music: true, catSnd: true, notify: false, notifiedDay: '',
     fade: true, breaks: true, weatherFx: true, city: null,
-    sources: ['21stoleti', 'vtm', 'vedator', 'osel', 'abc', 'epocha', 'priroda', 'psikocky', 'apetit']}
+    sources: ['21stoleti', 'vtm', 'vedator', 'osel', 'abc', 'epocha', 'priroda', 'psikocky', 'apetit', 'kitchenette']}
 });
 const PKEY = 'psani-profily';
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -2763,10 +2779,11 @@ function renderHome() {
   $('#weakKeys').innerHTML = weak.map(c => `<span class="cap">${esc(c.toUpperCase())}</span>`).join('');
   $('#reviewBtn').onclick = () => startMode({type: 'review', keys: weak});
   $('#catsPanel').hidden = !data.catsFound;
-  Badges.render(); renderSpark(); renderSources(); renderMute(); renderMusicSrc(); Loot.render(); Kettle.render(); Cloud.renderUi();
-  const fd = finaleDone() || data.demo;
+  Badges.render(); renderSpark(); renderSources(); renderMute(); renderMusicSrc(); Loot.render(); Kettle.render(); Cloud.renderUi(); setTimeout(Cloud.warn, 900);
+  const fd = finaleDone() || data.demo, dp = data.demo ? 100 : diplomaPct();
+  $('#dipFill').style.width = dp + '%'; $('#dipPct').textContent = dp + ' %';
   $('#dipBtn').disabled = !fd;
-  $('#dipInfo').textContent = fd ? 'Diplom s tvými výsledky, odznaky a sbírkou. Dá se vytisknout nebo uložit jako PDF.' : 'Diplom získáš po dokončení části Finále. Druhá strana ukáže odznaky a sbírku kuriozit.';
+  $('#dipInfo').textContent = fd ? 'Diplom s tvými výsledky, odznaky a sbírkou. Dá se vytisknout nebo uložit jako PDF.' : 'Diplom získáš po dokončení části Finále. Ukazatel výše říká, kolik cesty už máš za sebou. Další strany diplomu ukážou odznaky a sbírku kuriozit.';
   $('#setFade').checked = s.fade; $('#setBreaks').checked = s.breaks; $('#setWfx').checked = s.weatherFx;
   $('#setCity').value = s.city ? s.city.name : '';
   $('#cityInfo').textContent = s.city ? `Počasí se bere pro: ${s.city.name}${s.city.region ? ', ' + s.city.region : ''}` : 'Zadej obec a aplikace se bude měnit podle počasí venku.';
@@ -3955,7 +3972,7 @@ const Cloud = (() => {
     try {
       const r = await fetch(URL_, {method: 'POST', headers: Object.assign(hdr(code), {Prefer: 'resolution=merge-duplicates,return=minimal'}),
         body: JSON.stringify({code, name: (data.settings.name || '').slice(0, 40), data})});
-      if (r.ok) { data.cloud.last = Date.now(); lsSet(STORE + ':' + pid, JSON.stringify(data)); renderUi(); }
+      if (r.ok) { data.cloud.last = Date.now(); lsSet(STORE + ':' + pid, JSON.stringify(data)); renderUi(); warn(); }
     } catch (e) {}
     busy = false;
   }
@@ -3987,32 +4004,52 @@ const Cloud = (() => {
     let pr = profiles.list.find(x => x.name.toLowerCase() === name.toLowerCase());
     if (pr && !confirm(`Na tomto počítači už je hráčka „${name}“. Nahradit její postup tím z online zálohy?`)) return false;
     if (!pr) { pr = {id: 'p' + Date.now().toString(36) + rint(1000), name}; profiles.list.push(pr); }
-    row.data.cloud = {code, last: Date.now()};
+    row.data.cloud = {code, last: Date.now(), ack: true};
     lsSet(STORE + ':' + pr.id, JSON.stringify(row.data));
     profiles.last = pr.id; saveProfiles();
     useProfile(pr.id);
     return true;
   }
   function renderUi() {
-    const on = !!(pid && !data.demo), code = on && data.cloud && data.cloud.code;
-    $('#cloudCode').hidden = $('#cloudCopy').hidden = $('#cloudNow').hidden = !code;
+    const code = pid && !data.demo ? ensure() : null;
+    $('#cloudCode').hidden = $('#cloudCopy').hidden = $('#cloudNow').hidden = $('#cloudWarn').hidden = !code;
     if (code) $('#cloudCode').textContent = code;
-    $('#cloudInfo').textContent = data.demo ? 'V demu se nic nezálohuje.' : code
-      ? `Postup se po každém cvičení sám zálohuje online. Tento kód si někam opiš – na jiném počítači s ním postup obnovíš.${data.cloud.last ? ' Naposledy zálohováno ' + new Date(data.cloud.last).toLocaleString('cs-CZ', {day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'}) + '.' : ''}`
-      : 'Online záloha se zapne sama po prvním cvičení.';
+    $('#cloudInfo').textContent = data.demo ? 'V demu se nic nezálohuje.' : !code ? '' : data.cloud.last
+      ? `Postup se po každém cvičení sám zálohuje online i s nastavením a vybranými weby. Naposledy zálohováno ${new Date(data.cloud.last).toLocaleString('cs-CZ', {day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'})}.`
+      : 'Tohle je tvůj kód zálohy. Postup se online uloží sám po prvním cvičení.';
   }
-  $('#cloudCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(data.cloud.code).then(() => { $('#cloudCopy').textContent = 'Zkopírováno'; setTimeout(() => { $('#cloudCopy').textContent = 'Zkopírovat kód'; }, 1800); }); };
+  function copy(btn, txt) {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(data.cloud.code).then(() => { btn.textContent = 'Zkopírováno'; setTimeout(() => { btn.textContent = txt; }, 1800); });
+  }
+  function warn() {
+    if (!data.cloud || !data.cloud.code || data.cloud.ack || !data.cloud.last || view() !== 'home' || !$('#codeModal').hidden || !$('#chestModal').hidden) return;
+    $('#codeBig').textContent = data.cloud.code;
+    $('#codeModal').hidden = false;
+  }
+  $('#codeCopy').onclick = () => copy($('#codeCopy'), 'Zkopírovat');
+  $('#codeOk').onclick = () => { $('#codeModal').hidden = true; data.cloud.ack = true; save(); };
+  $('#codePrint').onclick = () => {
+    const w = window.open('', '_blank'); if (!w) return;
+    w.document.write(`<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Kód zálohy</title></head><body style="font-family:Arial,sans-serif;padding:30mm 20mm;text-align:center"><h2>Metal všemi deseti – kód online zálohy</h2><p>Profil: ${esc(data.settings.name || '')}</p><p style="font:700 22pt Consolas,monospace;border:2px dashed #999;padding:8mm;margin:10mm 0">${esc(data.cloud.code)}</p><p>Na jiném počítači otevři aplikaci, klikni na „Mám kód zálohy – obnovit postup“ a kód opiš.</p><script>print()<\/script></body></html>`);
+    w.document.close();
+  };
+  $('#cloudCopy').onclick = () => copy($('#cloudCopy'), 'Zkopírovat kód');
   $('#cloudNow').onclick = () => push();
   const ask = async () => { const c = prompt('Opiš kód zálohy (METAL-XXXX-XXXX-XXXX-XXXX):'); if (c && await restore(c)) { $('#splash').hidden = true; spNew = false; enterApp(); } };
   $('#cloudRestore').onclick = ask;
   $('#spRestore').onclick = ask;
   addEventListener('online', () => schedule());
-  return {schedule, pullNewer, renderUi, push, norm};
+  return {schedule, pullNewer, renderUi, push, norm, warn};
 })();
 window.Cloud = Cloud;
 
 /* ---------- diplom ---------- */
 function finaleDone() { return UNITS.find(u => u.t === 'Finále').nodes.every(nodeDone); }
+function diplomaPct() {
+  const req = UNITS.slice(0, UNITS.findIndex(u => u.t === 'Finále') + 1).flatMap(u => u.nodes);
+  return Math.floor(req.filter(nodeDone).length / req.length * 100);
+}
 function openDiploma() {
   const s = data.settings, name = data.demo ? 'Demo' : s.name || 'Hráčka';
   const good = data.history.filter(h => h.acc >= 95 && h.cpm > 0 && h.cpm < 900);
@@ -4024,49 +4061,66 @@ function openDiploma() {
   const badges = BADGES.filter(b => data.badges[b.id]), items = ITEMS.filter(i => (data.items || {})[i[0]]);
   const w = window.open('', '_blank');
   if (!w) { alert('Prohlížeč zablokoval nové okno. Povol prosím vyskakovací okna pro tuto stránku.'); return; }
+  const paw = '<svg viewBox="0 0 40 40" class="paw"><g fill="#8a4a1c"><ellipse cx="20" cy="27" rx="9" ry="8"/><ellipse cx="9" cy="16" rx="4" ry="5"/><ellipse cx="16" cy="9" rx="4" ry="5"/><ellipse cx="24" cy="9" rx="4" ry="5"/><ellipse cx="31" cy="16" rx="4" ry="5"/></g></svg>';
   w.document.write(`<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Diplom – Metal všemi deseti</title><style>
-  @page{size:A4;margin:12mm}
-  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1b1b1f;background:#eee}
-  .pg{width:186mm;min-height:270mm;margin:10px auto;background:#fffdf7;box-sizing:border-box;padding:16mm 14mm;position:relative;page-break-after:always;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1b1b1f;background:#e9e6df}
+  .pg{width:210mm;height:297mm;margin:12px auto;background:#fffdf7;position:relative;overflow:hidden;page-break-after:always;box-shadow:0 4px 20px rgba(0,0,0,.15)}
   .pg:last-child{page-break-after:auto}
-  .frame{position:absolute;inset:6mm;border:3px double #8a4a1c;border-radius:6px;pointer-events:none}
-  .frame:after{content:'';position:absolute;inset:4mm;border:1px solid #c9a24a}
-  h1{font-size:44pt;margin:6mm 0 0;text-align:center;letter-spacing:.12em;color:#8a1a0a;font-variant:small-caps}
-  .app{text-align:center;font:700 13pt Arial,sans-serif;letter-spacing:.3em;color:#c0392b;margin-top:2mm}
-  .who{text-align:center;font-size:30pt;margin:14mm 0 4mm;font-style:italic;border-bottom:1px solid #c9a24a;padding-bottom:3mm}
-  .txt{text-align:center;font-size:14pt;line-height:1.6;margin:0 12mm}
-  .flame,.xhat,.lid,.xbow{display:none}
-  .stats{display:flex;justify-content:center;gap:3mm;margin:12mm 0;font-family:Arial,sans-serif}
-  .stats div{text-align:center;min-width:24mm}.stats b{display:block;font-size:22pt;color:#8a1a0a}.stats span{font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:#666}
-  .sig{display:flex;justify-content:space-around;margin-top:16mm;font-family:Arial,sans-serif;font-size:10pt;text-align:center}
-  .sig svg{width:28mm;height:36mm;display:block;margin:0 auto}.sig .ln{border-top:1px solid #333;padding-top:2mm;width:55mm}
-  .date{text-align:center;font:10pt Arial,sans-serif;color:#555;margin-top:8mm}
-  h2{font:700 16pt Arial,sans-serif;color:#8a1a0a;margin:2mm 0 4mm;letter-spacing:.06em}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;font:9pt Arial,sans-serif;text-align:center}
-  .grid svg{width:16mm;height:16mm;display:block;margin:0 auto 1mm}
-  .items{grid-template-columns:repeat(4,1fr)}
-  .items div{border:1px solid #e3d9c6;border-radius:4px;padding:2mm}.items small{display:block;color:#777;font-size:7.5pt;margin-top:1mm}
-  .bar{position:fixed;top:10px;right:10px;font:14px Arial,sans-serif}.bar button{padding:8px 16px;font-size:14px;border-radius:8px;border:0;background:#c0392b;color:#fff;cursor:pointer}
-  @media print{body{background:#fff}.pg{margin:0;box-shadow:none;width:auto;min-height:auto;height:270mm}.bar{display:none}}
+  .frame{position:absolute;inset:9mm;border:3px double #8a4a1c;border-radius:6px;pointer-events:none}
+  .frame:after{content:'';position:absolute;inset:3mm;border:1px solid #c9a24a}
+  .in{position:absolute;inset:16mm 17mm;display:flex;flex-direction:column;transform-origin:top center}
+  .flame,.xhat,.lid,.xbow,.zzz,.closed,.snack,.mopen,.gpaw,.tongue,.slipper{display:none}
+  h1{font-size:50pt;margin:6mm 0 0;text-align:center;letter-spacing:.12em;color:#8a1a0a;font-variant:small-caps;line-height:1}
+  .app{text-align:center;font:700 12pt Arial,sans-serif;letter-spacing:.3em;color:#c0392b}
+  .who{text-align:center;font-size:34pt;margin:14mm 10mm 6mm;font-style:italic;border-bottom:1px solid #c9a24a;padding-bottom:2mm;overflow-wrap:anywhere}
+  .txt{text-align:center;font-size:15pt;line-height:1.6}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin:16mm 2mm 14mm;font-family:Arial,sans-serif}
+  .stats div{text-align:center}.stats b{display:block;font-size:23pt;color:#8a1a0a;white-space:nowrap}.stats span{font-size:7.5pt;text-transform:uppercase;letter-spacing:.06em;color:#666}
+  .sig{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:end;gap:3mm;margin-top:auto;font-family:Arial,sans-serif;font-size:9pt;text-align:center}
+  .sig .m svg{width:30mm;height:37mm;display:block;margin:0 auto}.ln{border-top:1px solid #333;padding-top:2mm;margin:0 2mm}
+  .pets{display:flex;justify-content:center;gap:2mm;align-items:flex-end}.pets div{width:25mm}
+  .pets svg.catsvg{width:22mm;height:27mm;display:block;margin:0 auto}.pets svg.dogsvg{width:24mm;height:29mm;display:block;margin:0 auto}
+  .paw{width:5mm;height:5mm;display:inline-block;vertical-align:middle;margin-left:1mm}
+  .date{text-align:center;font:9pt Arial,sans-serif;color:#555;margin-top:5mm}
+  h2{font:700 15pt Arial,sans-serif;color:#8a1a0a;margin:0 0 4mm;letter-spacing:.05em}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm 2mm;font:8.5pt Arial,sans-serif;text-align:center}
+  .grid svg{width:14mm;height:14mm;display:block;margin:0 auto 1mm}
+  .items{grid-template-columns:repeat(4,1fr);gap:2.5mm}
+  .items div{border:1px solid #e3d9c6;border-radius:4px;padding:1.5mm;break-inside:avoid}.items svg{width:11mm;height:11mm}
+  .items small{display:block;color:#777;font-size:7pt;margin-top:.8mm;line-height:1.25}
+  .bar{position:fixed;top:10px;right:10px;font:14px Arial,sans-serif;z-index:2}.bar button{padding:8px 16px;font-size:14px;border-radius:8px;border:0;background:#c0392b;color:#fff;cursor:pointer}
+  @media print{body{background:#fff}.pg{margin:0;box-shadow:none}.bar{display:none}}
   </style></head><body>
   <div class="bar"><button onclick="print()">Vytisknout / uložit jako PDF</button></div>
-  <div class="pg"><div class="frame"></div>
+  <div class="pg"><div class="frame"></div><div class="in">
     <div class="app">METAL VŠEMI DESETI</div>
     <h1>Diplom</h1>
-    <div class="txt" style="margin-top:8mm">se uděluje</div>
+    <div class="txt" style="margin-top:10mm">se uděluje</div>
     <div class="who">${esc(name)}</div>
-    <div class="txt">za zvládnutí psaní všemi deseti na české klávesnici,<br>za odvahu na pódiu, trpělivost s háčky a čárkami<br>a za péči o Axel a Caspera.</div>
+    <div class="txt">za zvládnutí psaní všemi deseti na české klávesnici,<br>za odvahu na pódiu, trpělivost s háčky a čárkami<br>a za péči o Axel, Caspera a Arrowa.</div>
     <div class="stats"><div><b>${best}</b><span>úhozů/min<br>nejlepší</span></div><div><b>${avgAcc} %</b><span>přesnost</span></div><div><b>${data.xp}</b><span>XP</span></div><div><b>${days}</b><span>dní psaní</span></div><div><b>${stars}</b><span>hvězd<br>z koncertů</span></div></div>
     <div class="txt">Dosažená hodnost: <b>${esc(rk)}</b></div>
-    <div class="sig"><div>${mascotSVG(false)}<div class="ln">Ramm<br>kytara a pyrotechnika</div></div><div>${mascotSVG(true)}<div class="ln">Stein<br>bubny a přísnost</div></div></div>
+    <div class="sig">
+      <div class="m">${mascotSVG(false)}<div class="ln">Ramm<br>kytara a pyrotechnika</div></div>
+      <div><div class="pets"><div>${catSit('axel')}</div><div>${catSit('casper')}</div><div>${dogSit()}</div></div><div class="ln">Axel, Casper a Arrow${paw}<br>svědci a hlídači klávesnice</div></div>
+      <div class="m">${mascotSVG(true)}<div class="ln">Stein<br>bubny a přísnost</div></div>
+    </div>
     <div class="date">V Praze dne ${dt}</div>
-  </div>
-  <div class="pg"><div class="frame"></div>
+  </div></div>
+  <div class="pg"><div class="frame"></div><div class="in">
     <h2>Odznaky (${badges.length} z ${BADGES.length})</h2>
     <div class="grid">${badges.map(b => `<div>${Badges.medal(b, true)}${esc(b.n)}</div>`).join('') || '<div>Zatím žádné</div>'}</div>
-    <h2 style="margin-top:8mm">Sbírka kuriozit (${items.length} z ${ITEMS.length})</h2>
+  </div></div>
+  <div class="pg"><div class="frame"></div><div class="in">
+    <h2>Sbírka kuriozit (${items.length} z ${ITEMS.length})</h2>
     <div class="grid items">${items.map(i => `<div>${itemSvg(i)}<b>${esc(i[1])}</b><small>${esc(i[5])}</small></div>`).join('') || '<div>Zatím prázdná</div>'}</div>
-  </div></body></html>`);
+  </div></div>
+  <script>
+  function fit(){document.querySelectorAll('.in').forEach(el=>{el.style.transform='';const lim=el.clientHeight,h=el.scrollHeight;if(h>lim+1)el.style.transform='scale('+(lim/h).toFixed(3)+')';});}
+  fit();addEventListener('load',fit);
+  <\/script></body></html>`);
   w.document.close();
 }
 $('#dipBtn').onclick = () => { if (finaleDone() || data.demo) openDiploma(); };
@@ -4076,7 +4130,7 @@ const SOURCES = [
   ['Věda a technika', [['21stoleti', '21. století'], ['vtm', 'VTM'], ['vedator', 'Vědátor'], ['osel', 'Osel.cz'], ['technet', 'Technet'], ['abc', 'ABC'], ['rozhlasveda', 'iROZHLAS Věda']]],
   ['Historie', [['epocha', 'Epocha']]],
   ['Příroda a zvířata', [['priroda', 'Příroda.cz'], ['psikocky', 'Psi a kočky']]],
-  ['Vaření a hobby', [['apetit', 'Apetit'], ['hobby', 'Hobby iDNES']]],
+  ['Vaření a hobby', [['apetit', 'Apetit'], ['kitchenette', 'Kitchenette'], ['hobby', 'Hobby iDNES']]],
   ['Zprávy', [['ct24', 'ČT24'], ['irozhlas', 'iROZHLAS'], ['novinky', 'Novinky'], ['idnes', 'iDNES'], ['seznam', 'Seznam Zprávy'], ['aktualne', 'Aktuálně'], ['lidovky', 'Lidovky']]]
 ];
 function renderSources() {
