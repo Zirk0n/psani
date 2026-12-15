@@ -329,7 +329,31 @@ body.concert .ptitle{font:400 1.7rem var(--metal);letter-spacing:.07em;text-tran
 @keyframes pounce{40%{transform:translate(-24px,-30px) rotate(-10deg)}100%{transform:translate(-36px,0)}}
 .purr .chead{animation:purr .09s 20 alternate}
 @keyframes purr{to{transform:translateX(1.2px) rotate(1deg)}}
-.cat .fig.pose-dog{width:108px;height:128px}
+.cat .fig.pose-dsit{width:108px;height:128px}
+.cat .fig.pose-walk{width:150px;height:98px}
+.cat .fig.pose-dwalk{width:178px;height:122px}
+.cat .fig.pose-dlie{width:178px;height:112px}
+.cat .fig.flipx{transform:scaleX(-1)}
+.walkside .leg{transform-box:fill-box;transform-origin:50% 4%}
+.walkside.walking{animation:none!important}
+.walkside.walking .lf1,.walkside.walking .lb2{animation:cleg var(--ws,.34s) infinite alternate ease-in-out}
+.walkside.walking .lf2,.walkside.walking .lb1{animation:cleg var(--ws,.34s) infinite alternate-reverse ease-in-out}
+@keyframes cleg{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+.walkside.walking .body,.walkside.walking .chead,.walkside.walking .dhead{animation:cbob calc(var(--ws,.34s)/2) infinite alternate ease-in-out}
+@keyframes cbob{to{transform:translateY(-1.6px)}}
+.walkside.stretch{transform:rotate(8deg) scaleX(1.07);transform-origin:50% 90%;transition:transform .8s}
+.catsvg .gpaw{display:none}
+.catsvg.groom .gpaw{display:inline;animation:lick .45s infinite alternate ease-in-out}
+.catsvg.groom .chead{transform:rotate(9deg) translateY(2px)}
+.catsvg.groom .open,.catsvg.yawn .open{display:none}
+.catsvg.groom .closed,.catsvg.yawn .closed,.catsvg.yawn .mopen{display:inline}
+.catsvg .mopen{transform-box:fill-box;transform-origin:50% 0}
+.catsvg.yawn .mopen{transform:scale(1.5,2)}
+@keyframes lick{to{transform:translate(-3px,-3px) rotate(-8deg)}}
+.dogsvg .tongue{display:none}
+.dogsvg.pant .tongue{display:inline;transform-box:fill-box;transform-origin:50% 0;animation:pant .22s infinite alternate}
+@keyframes pant{to{transform:scaleY(1.2)}}
+.lieside .tail,.dogsvg.pant .tail{animation-duration:.3s}
 .dogsvg .tail{transform-box:fill-box;transform-origin:0 100%;animation:wag .18s infinite alternate ease-in-out}
 @keyframes wag{to{transform:rotate(-22deg)}}
 .dogsvg .dhead{transform-box:view-box;transform-origin:60px 60px;transition:transform .3s}
@@ -419,6 +443,11 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
           <div class="weak-keys" id="weakKeys"></div>
           <button class="btn" id="reviewBtn">Procvičit je</button>
         </div>
+        <div class="panel glass" id="newsPanel" hidden>
+          <h2>Čtení z webu</h2>
+          <div class="small muted">Nové články z 21. století, VTM a Vědátora. Přepíšeš nadpis a úvod, celý článek si pak otevřeš na webu.</div>
+          <ul class="rewards" id="newsList"></ul>
+        </div>
         <div class="panel glass">
           <h2>Zajímavosti</h2>
           <div class="small muted">Krátké zajímavosti z vědy, přírody a historie. Přečti, přepiš a něco se dozvíš.</div>
@@ -477,6 +506,9 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
           <h3>Připomínky</h3>
           <div class="field"><span>Upozornění do systému</span><button class="btn small" id="notifyBtn">Zapnout</button></div>
           <div class="small muted" id="notifyInfo"></div>
+          <h3>Záloha</h3>
+          <div class="field"><span>Postup všech hráček</span><span><button class="btn small" id="expBtn">Uložit do souboru</button> <button class="btn small" id="impBtn">Nahrát</button></span></div>
+          <input type="file" id="impFile" accept=".json,application/json" hidden>
           <p><button class="linkbtn" id="resetBtn">Smazat veškerý postup</button> · <button class="linkbtn" id="delProfile">Odstranit tento profil</button></p>
         </div>
       </aside>
@@ -524,6 +556,10 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
       </div>
       <div class="muted" id="rKeys"></div>
       <div class="rankup" id="rRank" hidden></div>
+      <div class="reward" id="rArticle" hidden>
+        <div class="txt"><div class="small muted" id="rArtSrc"></div><b id="rArtTitle"></b></div>
+        <button class="btn primary" id="rArtOpen">Přečíst celý článek</button>
+      </div>
       <div class="reward" id="rReward" hidden>
         <div class="txt"><div class="small muted" id="rRewardWhy"></div><b id="rSong"></b></div>
         <button class="btn ember" id="rPlay">Pustit na YouTube</button>
@@ -1192,101 +1228,187 @@ const Actors = (() => {
 })();
 
 /* ---------- kočky ---------- */
+let GID = 0;
+const gidN = () => 'k' + (++GID);
+const rad = (id, a, b, c, cx = '40%', cy = '30%') => `<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="78%"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+const lin = (id, a, b, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
 const CAT = {
-  axel: {fur: '#efdcc0', furS: '#c9a87e', eye: '#c9a52c', whisk: '#b39a78', belly: '#fbf2e4'},
-  casper: {fur: '#5e626a', furS: '#41444a', eye: '#d0b43a', whisk: '#2f3136', belly: '#6c7078'}
+  axel: {l: '#fdf3e3', b: '#efd8b6', d: '#d3b086', s: '#b48f63', eye: '#c9a12a', nose: '#e2a198', wh: '#ffffff', fluff: true},
+  casper: {l: '#7c818a', b: '#5e626a', d: '#464950', s: '#33363b', eye: '#b8c23c', nose: '#4e4448', wh: '#c9ccd2', fluff: false}
 };
 const ZZZ = (x, y) => `<g class="zzz"><text x="${x}" y="${y}">z</text><text x="${x + 12}" y="${y - 10}">z</text><text x="${x + 24}" y="${y - 20}">Z</text></g>`;
 function catSit(kind) {
-  const c = CAT[kind], ax = kind === 'axel';
-  const tufts = ax ? `<path d="M26 3 L23 -7 M74 3 L77 -7" stroke="${c.furS}" stroke-width="2.2" stroke-linecap="round"/>` : '';
-  const stripes = '';
-  const ruff = ax ? `<g fill="${c.fur}" stroke="${c.furS}" stroke-width="1.2"><circle cx="31" cy="50" r="9"/><circle cx="69" cy="50" r="9"/><circle cx="40" cy="57" r="10"/><circle cx="60" cy="57" r="10"/></g>` : '';
-  const tw = ax ? 13 : 9;
-  const ears = ax ? '' : 'transform="rotate(-8 70 14)"';
-  return `<svg class="catsvg tracker sit ${kind}" viewBox="0 -10 100 122" style="--hx:50px;--hy:62px" aria-hidden="true">
-    <g class="tail"><path d="M70 98 C94 94 98 66 86 50" fill="none" stroke="${c.furS}" stroke-width="${tw + 3}" stroke-linecap="round"/><path d="M70 98 C94 94 98 66 86 50" fill="none" stroke="${c.fur}" stroke-width="${tw}" stroke-linecap="round"/></g>
-    <ellipse class="body" cx="50" cy="80" rx="25" ry="27" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5"/>
-    <ellipse cx="50" cy="81" rx="${ax ? 13 : 11}" ry="${ax ? 19 : 16}" fill="${c.belly}"/>
-    <ellipse cx="40" cy="106" rx="8.5" ry="5" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.3"/><ellipse cx="60" cy="106" rx="8.5" ry="5" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.3"/>
-    <g class="chead">
-      ${ruff}
-      <path d="M30 24 L26 2 L45 15 Z" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5" stroke-linejoin="round"/>
-      <g ${ears}><path d="M70 24 L74 2 L55 15 Z" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5" stroke-linejoin="round"/><path d="M69 19 L71 8 L62 15Z" fill="#e7a3a3"/></g>
-      <path d="M31 19 L29 8 L38 15Z" fill="#e7a3a3"/>
-      ${tufts}
-      <ellipse cx="50" cy="35" rx="23" ry="21" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5"/>
-      ${stripes}
-      <g class="open"><ellipse cx="41" cy="34" rx="5.2" ry="5.6" fill="${c.eye}"/><ellipse cx="59" cy="34" rx="5.2" ry="5.6" fill="${c.eye}"/>
-      <ellipse class="pupil" cx="41" cy="34" rx="1.7" ry="4.3" fill="#111"/><ellipse class="pupil" cx="59" cy="34" rx="1.7" ry="4.3" fill="#111"/></g>
-      <g class="closed" stroke="#5a4a40" stroke-width="2" fill="none" stroke-linecap="round"><path d="M36 35 Q41 39 46 35"/><path d="M54 35 Q59 39 64 35"/></g>
-      <path d="M47 42 L53 42 L50 45.5Z" fill="#d98c8c"/>
-      <path d="M50 45.5 Q47 49.5 44 47.5 M50 45.5 Q53 49.5 56 47.5" stroke="#5a4a4a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-      <ellipse class="mopen" cx="50" cy="50" rx="4" ry="3.6" fill="#7a3b3b"/>
-      <g stroke="${c.whisk}" stroke-width="1" stroke-linecap="round"><path d="M38 44 L21 41 M38 46.5 L21 48.5 M62 44 L79 41 M62 46.5 L79 48.5"/></g>
+  const c = CAT[kind], g = gidN(), ax = c.fluff;
+  return `<svg class="catsvg tracker sit ${kind}" viewBox="0 -12 100 124" style="--hx:50px;--hy:62px" aria-hidden="true">
+  <defs>${rad(g, c.l, c.b, c.d)}${rad(g + 'h', c.l, c.b, c.d, '45%', '32%')}</defs>
+  <g class="tail"><path d="M68 100 C96 98 102 64 86 46" fill="none" stroke="${c.s}" stroke-width="${ax ? 18 : 10}" stroke-linecap="round"/><path d="M68 100 C96 98 102 64 86 46" fill="none" stroke="url(#${g})" stroke-width="${ax ? 15 : 8}" stroke-linecap="round"/>${ax ? '<path d="M91 60 l5 -3 M94 73 l6 -1 M90 87 l6 2" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity=".75"/>' : ''}</g>
+  <path class="body" d="M28 104 C22 80 30 60 50 56 C70 60 78 80 72 104 Z" fill="url(#${g})" stroke="${c.s}" stroke-width="1.2"/>
+  <path d="M40 66 C46 72 54 72 60 66 C62 82 58 98 50 102 C42 98 38 82 40 66Z" fill="${c.l}" opacity="${ax ? .95 : .3}"/>
+  ${ax ? '<path d="M38 70 l-4 6 M62 70 l4 6 M44 90 l-3 5 M56 90 l3 5" stroke="#fffaf0" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>' : ''}
+  <ellipse cx="41" cy="104" rx="8" ry="5" fill="${c.b}" stroke="${c.s}" stroke-width="1"/><ellipse cx="59" cy="104" rx="8" ry="5" fill="${c.b}" stroke="${c.s}" stroke-width="1"/>
+  <path d="M38 102.5 v3 M41 102 v3.5 M44 102.5 v3 M56 102.5 v3 M59 102 v3.5 M62 102.5 v3" stroke="${c.s}" stroke-width=".8" opacity=".6"/>
+  <g class="gpaw"><ellipse cx="57" cy="52" rx="6" ry="8.5" fill="${c.b}" stroke="${c.s}" stroke-width="1"/><path d="M54 46 v3 M57 45 v3 M60 46 v3" stroke="${c.s}" stroke-width=".8"/></g>
+  <g class="chead">
+    ${ax ? `<g fill="url(#${g}h)" stroke="${c.s}" stroke-width=".8"><circle cx="30" cy="47" r="9"/><circle cx="70" cy="47" r="9"/><circle cx="37" cy="55" r="9"/><circle cx="63" cy="55" r="9"/><circle cx="50" cy="58" r="9"/></g>` : ''}
+    <path d="M29 26 L25 3 L46 17 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1.3" stroke-linejoin="round"/><path d="M31 21 L29 9 L39 16Z" fill="#e9aaa4"/>
+    <path d="M71 26 L75 3 L54 17 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1.3" stroke-linejoin="round"/><path d="M69 21 L71 9 L61 16Z" fill="#e9aaa4"/>
+    ${ax ? `<path d="M25 3 L22 -7 M75 3 L78 -7" stroke="${c.s}" stroke-width="2" stroke-linecap="round"/><path d="M31 20 l-3 -5 M33 19 l-1 -6 M69 20 l3 -5 M67 19 l1 -6" stroke="#fff" stroke-width="1.1" opacity=".85"/>` : ''}
+    <ellipse cx="50" cy="35" rx="23" ry="20.5" fill="url(#${g}h)" stroke="${c.s}" stroke-width="1.3"/>
+    <ellipse cx="50" cy="44" rx="11" ry="7" fill="${c.l}" opacity=".7"/>
+    <g class="open">
+      <path d="M35 33 Q41 27 47 33 Q41 38 35 33Z" fill="${c.eye}" stroke="#2a2522" stroke-width="1"/>
+      <path d="M53 33 Q59 27 65 33 Q59 38 53 33Z" fill="${c.eye}" stroke="#2a2522" stroke-width="1"/>
+      <ellipse class="pupil" cx="41" cy="33" rx="1.5" ry="3.8" fill="#111"/><ellipse class="pupil" cx="59" cy="33" rx="1.5" ry="3.8" fill="#111"/>
+      <circle cx="39.6" cy="31.4" r=".9" fill="#fff"/><circle cx="57.6" cy="31.4" r=".9" fill="#fff"/>
     </g>
-    ${ZZZ(70, 6)}
+    <g class="closed" stroke="#3a302a" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M35 34 Q41 38 47 34"/><path d="M53 34 Q59 38 65 34"/></g>
+    <path d="M47.5 41 L52.5 41 L50 44Z" fill="${c.nose}"/>
+    <path d="M50 44 Q47.5 48 44.5 46.5 M50 44 Q52.5 48 55.5 46.5" stroke="#4a3a3a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <ellipse class="mopen" cx="50" cy="49" rx="4.2" ry="3.8" fill="#7a3b3b"/>
+    <g stroke="${c.wh}" stroke-width=".7" stroke-linecap="round" opacity=".85"><path d="M39 43 L20 40 M39 45 L20 47 M39 47 L22 52 M61 43 L80 40 M61 45 L80 47 M61 47 L78 52"/></g>
+  </g>
+  ${ZZZ(70, 4)}
   </svg>`;
 }
-function catLie() {
-  const c = CAT.axel;
+function catWalk(kind) {
+  const c = CAT[kind], g = gidN(), ax = c.fluff;
+  const leg = (x, cls, far) => `<g class="leg ${cls}"><path d="M${x - 5} 62 Q${x - 6} 82 ${x - 4} 95 L${x + 5} 95 Q${x + 6} 80 ${x + 6} 62 Z" fill="${far ? c.d : c.b}" stroke="${c.s}" stroke-width="1"/><ellipse cx="${x + 2}" cy="96" rx="7" ry="3.5" fill="${far ? c.d : c.b}" stroke="${c.s}" stroke-width="1"/></g>`;
+  return `<svg class="catsvg walkside tracker ${kind}" viewBox="0 -4 162 106" style="--hx:128px;--hy:46px" aria-hidden="true">
+  <defs>${lin(g, c.l, c.b, c.d)}${rad(g + 'h', c.l, c.b, c.d, '55%', '30%')}</defs>
+  <g class="tail"><path d="M32 54 C14 50 6 32 14 14" fill="none" stroke="${c.s}" stroke-width="${ax ? 19 : 10}" stroke-linecap="round"/><path d="M32 54 C14 50 6 32 14 14" fill="none" stroke="url(#${g})" stroke-width="${ax ? 16 : 8}" stroke-linecap="round"/></g>
+  ${leg(44, 'lb2', 1)}${leg(110, 'lf2', 1)}
+  <path class="body" d="M30 56 C30 38 52 34 78 36 C100 37 116 38 122 48 C126 60 118 72 100 74 L48 74 C36 72 30 66 30 56Z" fill="url(#${g})" stroke="${c.s}" stroke-width="1.2"/>
+  ${ax ? `<path d="M44 72 l-2 7 l5 -3 l2 7 l4 -6 l4 6 l2 -7 l5 5 l1 -7 l6 5 l0 -7 l6 4 l-1 -7" fill="${c.l}" stroke="${c.s}" stroke-width=".8"/>` : ''}
+  ${leg(52, 'lb1', 0)}${leg(104, 'lf1', 0)}
+  <g class="chead">
+    ${ax ? `<g fill="url(#${g}h)" stroke="${c.s}" stroke-width=".8"><circle cx="116" cy="46" r="10"/><circle cx="122" cy="56" r="9"/><circle cx="132" cy="52" r="9"/></g>` : ''}
+    <path d="M118 24 L121 2 L133 19Z" fill="${c.d}" stroke="${c.s}" stroke-width="1.1" stroke-linejoin="round"/>
+    <ellipse cx="132" cy="33" rx="17" ry="15" fill="url(#${g}h)" stroke="${c.s}" stroke-width="1.2"/>
+    <path d="M128 21 L137 0 L145 21Z" fill="${c.b}" stroke="${c.s}" stroke-width="1.2" stroke-linejoin="round"/><path d="M131 19 L137 6 L141 19Z" fill="#e9aaa4"/>
+    ${ax ? `<path d="M137 0 L138 -9 M121 2 L119 -6" stroke="${c.s}" stroke-width="2" stroke-linecap="round"/>` : ''}
+    <ellipse cx="145" cy="39" rx="8" ry="6" fill="${c.l}" opacity=".85"/>
+    <path d="M150 33.5 L154 34.5 L151 37.5Z" fill="${c.nose}"/>
+    <g class="open"><path d="M135 29 Q140 25 145 29 Q140 33 135 29Z" fill="${c.eye}" stroke="#2a2522" stroke-width="1"/><ellipse class="pupil" cx="140" cy="29" rx="1.3" ry="3.2" fill="#111"/><circle cx="138.8" cy="27.8" r=".8" fill="#fff"/></g>
+    <g class="closed"><path d="M135 30 Q140 33 145 30" stroke="#3a302a" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>
+    <path d="M151 38 Q149 42 145 41" stroke="#4a3a3a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <ellipse class="mopen" cx="148" cy="44" rx="3.6" ry="3.2" fill="#7a3b3b"/>
+    <g stroke="${c.wh}" stroke-width=".7" stroke-linecap="round" opacity=".85"><path d="M147 38 L164 34 M147 40 L164 41 M147 42 L162 47"/></g>
+  </g>
+  ${ZZZ(140, 0)}
+  </svg>`;
+}
+function catLie(milk) {
+  const c = CAT.axel, g = gidN();
   return `<svg class="catsvg tracker lie axel" viewBox="0 -14 210 114" style="--hx:52px;--hy:72px" aria-hidden="true">
-    <g class="tail"><path d="M170 74 C190 72 206 60 202 40" fill="none" stroke="${c.furS}" stroke-width="18" stroke-linecap="round"/><path d="M170 74 C190 72 206 60 202 40" fill="none" stroke="${c.fur}" stroke-width="14" stroke-linecap="round"/></g>
-    <ellipse class="body" cx="114" cy="70" rx="64" ry="23" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5"/>
-    <ellipse cx="108" cy="81" rx="46" ry="9" fill="${c.belly}"/>
-    <ellipse cx="162" cy="87" rx="18" ry="8" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.3"/>
-    <rect x="20" y="80" width="66" height="11" rx="5.5" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.3"/>
-    <rect x="28" y="88" width="60" height="10" rx="5" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.3"/>
-    <g class="snack"><rect x="6" y="73" width="32" height="10" rx="5" fill="#f0c062" stroke="#c98f35" stroke-width="1.2"/><circle cx="13" cy="76" r="1" fill="#fff"/><circle cx="21" cy="77.5" r="1" fill="#fff"/><circle cx="29" cy="76" r="1" fill="#fff"/></g>
+    <defs>${rad(g, c.l, c.b, c.d, '45%', '25%')}${rad(g + 'h', c.l, c.b, c.d, '45%', '32%')}</defs>
+    <g class="tail"><path d="M170 74 C192 72 208 60 203 38" fill="none" stroke="${c.s}" stroke-width="21" stroke-linecap="round"/><path d="M170 74 C192 72 208 60 203 38" fill="none" stroke="url(#${g})" stroke-width="17" stroke-linecap="round"/><path d="M196 60 l6 -2 M200 48 l6 0" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>
+    <path class="body" d="M52 80 C50 54 80 46 116 47 C150 48 178 56 178 74 C178 88 160 94 120 93 L66 93 C56 92 52 88 52 80Z" fill="url(#${g})" stroke="${c.s}" stroke-width="1.4"/>
+    <path d="M70 70 q6 -6 12 0 M96 62 q6 -6 12 0 M126 64 q6 -6 12 0 M150 68 q5 -5 10 0" stroke="#fffaf0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path d="M70 92 l-2 6 l5 -3 l2 6 l4 -5 l4 5 l2 -6 l5 4 l1 -6 l6 4 l0 -6 l6 3 l0 -5 l6 3" fill="${c.l}" stroke="${c.s}" stroke-width=".8"/>
+    <ellipse cx="162" cy="88" rx="18" ry="8" fill="${c.b}" stroke="${c.s}" stroke-width="1.2"/>
+    <rect x="18" y="80" width="66" height="11" rx="5.5" fill="${c.b}" stroke="${c.s}" stroke-width="1.2"/>
+    <rect x="26" y="88" width="60" height="10" rx="5" fill="${c.b}" stroke="${c.s}" stroke-width="1.2"/>
+    <path d="M21 82 v5 M25 82 v5 M29 90 v5 M33 90 v5" stroke="${c.s}" stroke-width=".8" opacity=".6"/>
+    <g class="snack"><rect x="4" y="72" width="32" height="10" rx="5" fill="#f0c062" stroke="#c98f35" stroke-width="1.2"/><circle cx="11" cy="75" r="1" fill="#fff"/><circle cx="19" cy="76.5" r="1" fill="#fff"/><circle cx="27" cy="75" r="1" fill="#fff"/></g>
     <g class="chead">
-      <g fill="${c.fur}" stroke="${c.furS}" stroke-width="1.2"><circle cx="36" cy="66" r="11"/><circle cx="56" cy="70" r="12"/><circle cx="74" cy="63" r="10"/></g>
-      <path d="M30 40 L24 14 L46 31 Z" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M58 31 L72 13 L75 40 Z" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M31 34 L28 22 L39 31Z" fill="#e7a3a3"/><path d="M63 31 L70 21 L71 34Z" fill="#e7a3a3"/>
-      <path d="M24 14 L21 4 M72 13 L75 3" stroke="${c.furS}" stroke-width="2.2" stroke-linecap="round"/>
-      <ellipse cx="50" cy="50" rx="25" ry="22" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5"/>
-      <g class="open"><ellipse cx="41" cy="49" rx="5" ry="5.4" fill="${c.eye}"/><ellipse cx="59" cy="49" rx="5" ry="5.4" fill="${c.eye}"/>
-      <ellipse class="pupil" cx="41" cy="49" rx="1.6" ry="4.1" fill="#111"/><ellipse class="pupil" cx="59" cy="49" rx="1.6" ry="4.1" fill="#111"/></g>
-      <g class="closed" stroke="#6b5a45" stroke-width="2" fill="none" stroke-linecap="round"><path d="M36 50 Q41 54 46 50"/><path d="M54 50 Q59 54 64 50"/></g>
-      <path d="M47 57 L53 57 L50 60.5Z" fill="#d98c8c"/>
-      <path d="M50 60.5 Q47 64 44 62 M50 60.5 Q53 64 56 62" stroke="#5a4a4a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <g fill="url(#${g}h)" stroke="${c.s}" stroke-width="1"><circle cx="34" cy="64" r="12"/><circle cx="54" cy="70" r="13"/><circle cx="74" cy="62" r="11"/></g>
+      <path d="M29 40 L23 13 L46 30 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M58 30 L72 12 L76 40 Z" fill="${c.b}" stroke="${c.s}" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M30 34 L27 21 L39 30Z" fill="#e9aaa4"/><path d="M63 31 L70 20 L72 34Z" fill="#e9aaa4"/>
+      <path d="M23 13 L20 3 M72 12 L75 2" stroke="${c.s}" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="50" cy="50" rx="25" ry="22" fill="url(#${g}h)" stroke="${c.s}" stroke-width="1.4"/>
+      <ellipse cx="50" cy="60" rx="12" ry="7" fill="${c.l}" opacity=".75"/>
+      <g class="open"><path d="M35 48 Q41 42 47 48 Q41 53 35 48Z" fill="${c.eye}" stroke="#2a2522" stroke-width="1"/><path d="M53 48 Q59 42 65 48 Q59 53 53 48Z" fill="${c.eye}" stroke="#2a2522" stroke-width="1"/>
+      <ellipse class="pupil" cx="41" cy="48" rx="1.5" ry="3.8" fill="#111"/><ellipse class="pupil" cx="59" cy="48" rx="1.5" ry="3.8" fill="#111"/></g>
+      <g class="closed" stroke="#6b5a45" stroke-width="2" fill="none" stroke-linecap="round"><path d="M35 50 Q41 54 47 50"/><path d="M53 50 Q59 54 65 50"/></g>
+      <path d="M47.5 57 L52.5 57 L50 60Z" fill="${c.nose}"/>
+      <path d="M50 60 Q47 64 44 62 M50 60 Q53 64 56 62" stroke="#5a4a4a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
       <ellipse class="mopen" cx="50" cy="65" rx="4" ry="3.6" fill="#7a3b3b"/>
-      <g stroke="${c.whisk}" stroke-width="1" stroke-linecap="round"><path d="M38 59 L20 56 M38 61.5 L20 64 M62 59 L80 56 M62 61.5 L80 64"/></g>
+      <g stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".9"><path d="M38 59 L18 56 M38 61.5 L18 64 M62 59 L82 56 M62 61.5 L82 64"/></g>
     </g>
-    ${ZZZ(78, 18)}
+    ${milk ? '<g transform="translate(64 66) rotate(-8)"><rect x="0" y="0" width="54" height="28" rx="2" fill="#fbfbfb" stroke="#9aa0a8"/><rect x="0" y="19" width="54" height="9" fill="#c9302c"/><path d="M0 0 L8 -7 L62 -7 L54 0Z" fill="#e8e8e8" stroke="#9aa0a8"/><text x="27" y="14" text-anchor="middle" font-size="9" font-weight="800" fill="#c9302c" font-family="Segoe UI,sans-serif">MLÉKO</text></g>' : ''}
+    ${ZZZ(80, 16)}
   </svg>`;
 }
 function catBall() {
-  const c = CAT.casper;
+  const c = CAT.casper, g = gidN();
   return `<svg class="catsvg tracker ball casper" viewBox="0 -14 120 104" style="--hx:40px;--hy:62px" aria-hidden="true">
-    <ellipse class="body" cx="64" cy="60" rx="44" ry="27" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5"/>
+    <defs>${rad(g, c.l, c.b, c.d, '55%', '25%')}</defs>
+    <ellipse class="body" cx="64" cy="60" rx="44" ry="27" fill="url(#${g})" stroke="${c.s}" stroke-width="1.4"/>
+    <path d="M56 40 q10 -4 20 0 M80 44 q8 -2 14 4" stroke="${c.l}" stroke-width="1.5" fill="none" opacity=".6" stroke-linecap="round"/>
     <g class="chead">
-      <path d="M22 48 L19 30 L34 41Z" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M42 40 L50 27 L54 44Z" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.4" stroke-linejoin="round"/>
-      <ellipse cx="38" cy="57" rx="20" ry="17" fill="${c.fur}" stroke="${c.furS}" stroke-width="1.5"/>
-      <g class="open"><ellipse cx="31" cy="56" rx="4" ry="4.4" fill="${c.eye}"/><ellipse cx="45" cy="56" rx="4" ry="4.4" fill="${c.eye}"/>
-      <ellipse class="pupil" cx="31" cy="56" rx="1.4" ry="3.4" fill="#111"/><ellipse class="pupil" cx="45" cy="56" rx="1.4" ry="3.4" fill="#111"/></g>
-      <g class="closed" stroke="#3f4146" stroke-width="2" fill="none" stroke-linecap="round"><path d="M27 57 Q31 60 35 57"/><path d="M41 57 Q45 60 49 57"/></g>
-      <path d="M36 63 L40 63 L38 65.5Z" fill="#d98c8c"/>
+      <path d="M22 48 L19 30 L34 41Z" fill="${c.b}" stroke="${c.s}" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M42 40 L50 27 L54 44Z" fill="${c.b}" stroke="${c.s}" stroke-width="1.3" stroke-linejoin="round"/><path d="M45 39 L50 31 L51 41Z" fill="#c98d8d"/>
+      <ellipse cx="38" cy="57" rx="20" ry="17" fill="url(#${g})" stroke="${c.s}" stroke-width="1.4"/>
+      <g class="open"><path d="M26 55 Q31 51 36 55 Q31 59 26 55Z" fill="${c.eye}" stroke="#222" stroke-width=".9"/><path d="M40 55 Q45 51 50 55 Q45 59 40 55Z" fill="${c.eye}" stroke="#222" stroke-width=".9"/>
+      <ellipse class="pupil" cx="31" cy="55" rx="1.2" ry="3.1" fill="#111"/><ellipse class="pupil" cx="45" cy="55" rx="1.2" ry="3.1" fill="#111"/></g>
+      <g class="closed" stroke="#2a2c30" stroke-width="1.9" fill="none" stroke-linecap="round"><path d="M27 57 Q31 60 35 57"/><path d="M41 57 Q45 60 49 57"/></g>
+      <path d="M36 63 L40 63 L38 65.5Z" fill="${c.nose}"/>
+      <g stroke="${c.wh}" stroke-width=".6" opacity=".8"><path d="M32 64 L18 62 M44 64 L56 62"/></g>
     </g>
-    <path d="M104 64 C114 84 70 94 30 82" fill="none" stroke="${c.furS}" stroke-width="13" stroke-linecap="round"/>
-    <path d="M104 64 C114 84 70 94 30 82" fill="none" stroke="${c.fur}" stroke-width="10" stroke-linecap="round"/>
+    <path d="M104 64 C114 84 70 94 30 82" fill="none" stroke="${c.s}" stroke-width="13" stroke-linecap="round"/>
+    <path d="M104 64 C114 84 70 94 30 82" fill="none" stroke="url(#${g})" stroke-width="10" stroke-linecap="round"/>
     ${ZZZ(64, 22)}
   </svg>`;
 }
-function dogSVG() {
-  const blk = '#2a2421', tan = '#c4853f', tanL = '#d9a463';
-  return `<svg class="dogsvg tracker" viewBox="0 -12 120 144" aria-hidden="true">
-    <g class="tail"><path d="M84 116 C104 112 114 96 110 78" fill="none" stroke="${blk}" stroke-width="15" stroke-linecap="round"/><path d="M104 88 C110 82 111 80 110 78" stroke="${tan}" stroke-width="8" stroke-linecap="round" fill="none"/></g>
-    <ellipse cx="60" cy="98" rx="31" ry="32" fill="${blk}"/>
-    <ellipse cx="60" cy="102" rx="16" ry="23" fill="${tanL}"/>
-    <rect x="42" y="100" width="13" height="30" rx="6" fill="${tan}"/><rect x="65" y="100" width="13" height="30" rx="6" fill="${tan}"/>
-    <ellipse cx="48" cy="130" rx="9" ry="5" fill="${tanL}"/><ellipse cx="72" cy="130" rx="9" ry="5" fill="${tanL}"/>
+const DOG = {blk: '#2a2421', blkL: '#3d342f', tan: '#c4853f', tanL: '#dcaa6c', tanD: '#9c652f', line: '#6e4620'};
+function dogHead(g) {
+  const d = DOG;
+  return `<path d="M135 22 L137 -6 L151 17Z" fill="${d.blk}" stroke="#14100e" stroke-width="1"/>
+    <path d="M144 19 L155 -5 L159 21Z" fill="${d.blk}" stroke="#14100e" stroke-width="1"/><path d="M148 17 L154 2 L156 18Z" fill="${d.tanD}"/>
+    <ellipse cx="148" cy="30" rx="16" ry="13.5" fill="url(#${g}t)" stroke="${d.line}" stroke-width="1"/>
+    <path d="M134 26 Q146 12 160 24 Q150 22 146 28 Q140 24 134 26Z" fill="${d.blk}"/>
+    <path d="M156 25 C168 24 176 28 178 34 C177 40 168 43 158 42 Z" fill="#3a302b"/>
+    <ellipse cx="176" cy="32.5" rx="3.6" ry="3" fill="#0b0b0b"/><circle cx="175" cy="31.5" r=".8" fill="#777"/>
+    <g class="open"><ellipse cx="153" cy="26" rx="2.9" ry="2.6" fill="#3b2412"/><circle class="pupil" cx="153" cy="26" r="1.6" fill="#000"/><circle cx="152.2" cy="25.2" r=".7" fill="#fff"/></g>
+    <path d="M161 42 Q167 46 173 41" stroke="#120e0c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path class="tongue" d="M163 42 Q164 56 170 53 Q171 47 168 42Z" fill="#e5707f" stroke="#b9485a" stroke-width=".9"/>
+    <path d="M136 41 Q143 50 154 46" stroke="#b8322e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <g class="slipper"><path d="M156 44 Q150 39 160 37 L180 39 Q186 41 182 46 L162 50 Q155 50 156 44Z" fill="#5b8ee0" stroke="#3a64a8" stroke-width="1.3"/><circle cx="166" cy="42" r="1.4" fill="#3a64a8"/><circle cx="173" cy="42" r="1.4" fill="#3a64a8"/></g>`;
+}
+function dogDefs(g) {
+  const d = DOG;
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d.blkL}"/><stop offset="1" stop-color="#15110f"/></linearGradient>${lin(g + 't', d.tanL, d.tan, d.tanD)}</defs>`;
+}
+function dogWalk() {
+  const d = DOG, g = gidN();
+  const leg = (x, cls, far, back) => `<g class="leg ${cls}"><path d="${back ? `M${x - 9} 68 Q${x - 12} 88 ${x - 2} 98 L${x - 4} 116 L${x + 5} 116 L${x + 8} 96 Q${x + 9} 80 ${x + 8} 68Z` : `M${x - 6} 70 L${x - 5} 116 L${x + 5} 116 L${x + 6} 70Z`}" fill="${far ? d.tanD : d.tan}" stroke="${d.line}" stroke-width="1"/><ellipse cx="${x + 2}" cy="117" rx="8" ry="3.4" fill="${far ? d.tanD : d.tanL}" stroke="${d.line}" stroke-width=".8"/></g>`;
+  return `<svg class="dogsvg walkside tracker" viewBox="0 -8 190 130" aria-hidden="true">${dogDefs(g)}
+    <g class="tail"><path d="M34 58 C18 62 9 78 11 96" fill="none" stroke="${d.blk}" stroke-width="15" stroke-linecap="round"/><path d="M14 84 C11 90 11 94 11 96" stroke="${d.tan}" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+    ${leg(48, 'lb2', 1, 1)}${leg(122, 'lf2', 1, 0)}
+    <path class="body" d="M32 60 C32 44 56 38 90 40 C116 41 132 44 138 56 C142 70 132 82 112 84 L54 84 C40 82 32 74 32 60Z" fill="url(#${g}t)" stroke="${d.line}" stroke-width="1.1"/>
+    <path d="M36 56 C40 42 64 38 92 40 C112 41 124 44 128 50 C118 60 92 62 70 60 C54 60 42 62 36 56Z" fill="url(#${g})"/>
+    ${leg(56, 'lb1', 0, 1)}${leg(116, 'lf1', 0, 0)}
+    <path d="M120 60 C124 44 130 34 140 30 L152 42 C148 54 140 64 128 70Z" fill="url(#${g}t)"/>
+    <g class="dhead">${dogHead(g)}</g>
+  </svg>`;
+}
+function dogLie() {
+  const d = DOG, g = gidN();
+  return `<svg class="dogsvg lieside tracker" viewBox="0 -8 190 120" aria-hidden="true">${dogDefs(g)}
+    <g class="tail"><path d="M40 92 C24 98 12 104 4 104" fill="none" stroke="${d.blk}" stroke-width="14" stroke-linecap="round"/><path d="M14 102 C10 103 6 104 4 104" stroke="${d.tan}" stroke-width="7" stroke-linecap="round"/></g>
+    <path class="body" d="M36 92 C34 72 60 66 96 67 C126 68 146 76 148 90 C148 104 130 108 100 108 L52 108 C40 106 36 100 36 92Z" fill="url(#${g}t)" stroke="${d.line}" stroke-width="1.1"/>
+    <path d="M40 88 C44 72 70 66 98 67 C118 68 132 72 138 80 C122 90 96 90 74 88 C58 88 46 92 40 88Z" fill="url(#${g})"/>
+    <ellipse cx="60" cy="102" rx="20" ry="9" fill="${d.tan}" stroke="${d.line}" stroke-width="1"/>
+    <rect x="122" y="100" width="52" height="9" rx="4.5" fill="${d.tan}" stroke="${d.line}" stroke-width="1"/>
+    <rect x="128" y="94" width="48" height="9" rx="4.5" fill="${d.tanL}" stroke="${d.line}" stroke-width="1"/>
+    <path d="M122 84 C126 66 132 56 142 54 L154 66 C150 78 142 88 130 92Z" fill="url(#${g}t)"/>
+    <g class="dhead" transform="translate(-4 28)">${dogHead(g)}</g>
+  </svg>`;
+}
+function dogSit() {
+  const d = DOG, g = gidN();
+  return `<svg class="dogsvg tracker" viewBox="0 -12 120 144" aria-hidden="true">${dogDefs(g)}
+    <g class="tail"><path d="M84 116 C104 112 114 96 110 78" fill="none" stroke="${d.blk}" stroke-width="15" stroke-linecap="round"/><path d="M104 88 C110 82 111 80 110 78" stroke="${d.tan}" stroke-width="8" stroke-linecap="round" fill="none"/></g>
+    <ellipse class="body" cx="60" cy="98" rx="31" ry="32" fill="url(#${g})"/>
+    <ellipse cx="60" cy="102" rx="16" ry="23" fill="url(#${g}t)"/>
+    <rect x="42" y="100" width="13" height="30" rx="6" fill="${d.tan}" stroke="${d.line}" stroke-width=".8"/><rect x="65" y="100" width="13" height="30" rx="6" fill="${d.tan}" stroke="${d.line}" stroke-width=".8"/>
+    <ellipse cx="48" cy="130" rx="9" ry="5" fill="${d.tanL}"/><ellipse cx="72" cy="130" rx="9" ry="5" fill="${d.tanL}"/>
     <g class="dhead">
-      <path d="M36 34 L38 -2 L56 26 Z" fill="${blk}" stroke="#1a1614" stroke-width="1.2" stroke-linejoin="round"/><path d="M41 26 L42 8 L51 24Z" fill="${tan}"/>
-      <path d="M84 34 L90 2 L66 25 Z" fill="${blk}" stroke="#1a1614" stroke-width="1.2" stroke-linejoin="round" transform="rotate(14 80 30)"/>
-      <ellipse cx="60" cy="42" rx="25" ry="23" fill="${tan}"/>
-      <path d="M36 36 Q60 12 84 36 Q72 30 60 35 Q48 30 36 36Z" fill="${blk}"/>
+      <path d="M36 34 L38 -2 L56 26 Z" fill="${d.blk}" stroke="#14100e" stroke-width="1.1" stroke-linejoin="round"/><path d="M41 26 L42 8 L51 24Z" fill="${d.tanD}"/>
+      <path d="M84 34 L90 2 L66 25 Z" fill="${d.blk}" stroke="#14100e" stroke-width="1.1" stroke-linejoin="round" transform="rotate(14 80 30)"/>
+      <ellipse cx="60" cy="42" rx="25" ry="23" fill="url(#${g}t)" stroke="${d.line}" stroke-width="1"/>
+      <path d="M36 36 Q60 12 84 36 Q72 30 60 35 Q48 30 36 36Z" fill="${d.blk}"/>
       <ellipse cx="60" cy="58" rx="14" ry="11" fill="#3a302b"/>
       <g class="open"><circle cx="49" cy="42" r="4" fill="#3b2412"/><circle cx="71" cy="42" r="4" fill="#3b2412"/>
       <circle class="pupil" cx="49" cy="42" r="2.2" fill="#000"/><circle class="pupil" cx="71" cy="42" r="2.2" fill="#000"/>
@@ -1294,6 +1416,7 @@ function dogSVG() {
       <ellipse cx="60" cy="51" rx="5.5" ry="3.8" fill="#0d0d0d"/>
       <path d="M54 63 Q60 67 66 63" stroke="#0d0d0d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <path d="M61 64 Q63 80 70 76 Q70 68 66 63Z" fill="#e5707f" stroke="#b9485a" stroke-width="1"/>
+      <path d="M40 66 Q60 76 80 66" stroke="#b8322e" stroke-width="3.4" fill="none" stroke-linecap="round"/>
       <g class="slipper"><path d="M36 64 Q30 58 40 56 L66 58 Q74 60 70 66 L42 70 Q34 70 36 64Z" fill="#5b8ee0" stroke="#3a64a8" stroke-width="1.4"/><circle cx="46" cy="62" r="1.6" fill="#3a64a8"/><circle cx="54" cy="61" r="1.6" fill="#3a64a8"/><circle cx="62" cy="62" r="1.6" fill="#3a64a8"/></g>
     </g>
   </svg>`;
@@ -1307,18 +1430,25 @@ const Cats = (() => {
   const svg = who => el[who].querySelector('svg');
   function pose(who, p, cls = '') {
     st[who].pose = p;
-    const f = el[who].querySelector('.fig');
-    f.className = 'fig pose-' + p;
-    f.innerHTML = p === 'dog' ? dogSVG() : p === 'lie' ? catLie() : p === 'ball' ? catBall() : catSit(who);
-    if (cls) svg(who).classList.add(...cls.split(' '));
+    const f = el[who].querySelector('.fig'), dog = who === 'arrow', flip = f.classList.contains('flipx') && p === 'walk';
+    f.className = 'fig pose-' + (dog ? 'd' : '') + p + (flip ? ' flipx' : '');
+    f.innerHTML = dog ? (p === 'walk' ? dogWalk() : p === 'lie' ? dogLie() : dogSit())
+      : p === 'walk' ? catWalk(who) : p === 'lie' ? catLie(cls.includes('milk')) : p === 'ball' ? catBall() : catSit(who);
+    const sv = svg(who);
+    if (cls) sv.classList.add(...cls.split(' ').filter(Boolean));
+    if (dog && st.arrow.carry) sv.classList.add('carry');
     trackEyes();
   }
-  function place(who, x) { const a = el[who]; a.style.transition = 'none'; a.style.transform = `translateX(${x}px)`; st[who].x = x; void a.offsetWidth; }
-  function move(who, x, ms) {
-    const a = el[who], s = svg(who);
+  function place(who, x) { const a = el[who]; clearTimeout(a._w); a.style.transition = 'none'; a.style.transform = `translateX(${x}px)`; st[who].x = x; a.querySelector('.fig').classList.remove('flipx'); void a.offsetWidth; }
+  function move(who, x, ms, rest) {
+    const a = el[who], from = st[who].x, fig = a.querySelector('.fig');
+    st[who].rest = rest || (st[who].pose === 'walk' ? st[who].rest : st[who].pose) || 'sit';
+    fig.classList.toggle('flipx', x < from);
+    if (st[who].pose !== 'walk') pose(who, 'walk');
+    const sv = svg(who); sv.classList.add('walking'); sv.style.setProperty('--ws', (Math.abs(x - from) / Math.max(ms, 1) > .6 ? .16 : .34) + 's');
     a.style.transition = `transform ${ms}ms linear`; a.style.transform = `translateX(${x}px)`; st[who].x = x;
-    if (s) s.classList.add('walking');
-    clearTimeout(a._w); a._w = setTimeout(() => { const s2 = svg(who); if (s2) s2.classList.remove('walking'); }, ms);
+    clearTimeout(a._w);
+    a._w = setTimeout(() => { if (st[who].pose === 'walk') { fig.classList.remove('flipx'); pose(who, st[who].rest); } }, ms);
   }
   function say(who, text, ms = 4500) {
     const b = el[who].querySelector('.bubble');
@@ -1343,10 +1473,11 @@ const Cats = (() => {
   }
   function end() {
     timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(chase); chase = 0;
+    st.arrow.carry = false;
     for (const w of ['axel', 'casper', 'arrow']) { place(w, -300); el[w].querySelector('.bubble').hidden = true; }
     active = false; Actors.show();
   }
-  function walkOut(who, ms = 4000) { pose(who, who === 'arrow' ? 'dog' : 'sit'); move(who, W() + 80, ms); }
+  function walkOut(who, ms = 4000) { move(who, W() + 80, ms, 'sit'); }
   function bark(text) { Snd.bark(); Actors.moodEl(svg('arrow'), 'tilt', 900); if (text) say('arrow', text, 4000); }
   const SCENES = {
     nap() {
@@ -1402,22 +1533,22 @@ const Cats = (() => {
       T(() => walkOut('axel'), 19000); T(end, 23500);
     },
     arrowTail() {
-      pose('arrow', 'dog'); place('arrow', -130); move('arrow', W() * .32, 2200);
+      pose('arrow', 'sit'); place('arrow', -130); move('arrow', W() * .32, 2200);
       T(() => bark('Haf! Arrow přišel. Neví proč, ale je nadšený.'), 2300);
       T(() => { Actors.moodEl(svg('arrow'), 'spin', 2800); say('arrow', 'Arrow honí vlastní ocas. Zatím vyhrává ocas.', 3500); }, 5200);
       T(() => { Actors.moodEl(svg('arrow'), 'tilt', 2500); say('arrow', 'Arrow zapomněl, co chtěl.', 3000); }, 9000);
       T(() => walkOut('arrow', 2600), 13000); T(end, 16000);
     },
     arrowSlipper() {
-      pose('arrow', 'dog', 'carry'); place('arrow', -130); move('arrow', W() * .4, 1800);
+      st.arrow.carry = true; pose('arrow', 'sit'); place('arrow', -130); move('arrow', W() * .4, 1800);
       T(() => say('arrow', 'Arrow ukradl pantofel. Je na sebe hrozně pyšný.', 3800), 1900);
       T(() => { Actors.moodEl(svg('arrow'), 'tilt', 1500); }, 4500);
-      T(() => { const a = svg('arrow'); a.classList.add('carry'); move('arrow', W() + 80, 1500); }, 7500); T(end, 9500);
+      T(() => move('arrow', W() + 80, 1500), 7500); T(end, 9500);
     },
     arrowCats() {
       pose('axel', 'sit'); place('axel', -120); move('axel', W() * .24, 3000);
       T(() => pose('axel', 'lie', 'sleep'), 3100);
-      T(() => { pose('arrow', 'dog'); place('arrow', W() + 60); move('arrow', W() * .24 + 205, 2600); }, 4200);
+      T(() => { pose('arrow', 'sit'); place('arrow', W() + 60); move('arrow', W() * .24 + 205, 2600); }, 4200);
       T(() => { bark('Haf? Arrow čichá k Axel.'); }, 7000);
       T(() => { pose('casper', 'sit'); place('casper', W() * .24 + 330); Actors.moodEl(svg('casper'), 'pounce', 520); Snd.meow(1.6); say('casper', 'FFFF! Casper hlídá.', 3000); }, 9200);
       T(() => { say('arrow', 'Arrow se bojí Caspera. Je mu to trapné.', 3000); move('arrow', -200, 1400); }, 10400);
@@ -1425,6 +1556,45 @@ const Cats = (() => {
       T(() => walkOut('casper', 3000), 14000);
       T(() => { svg('axel').classList.add('sleep'); }, 15000);
       T(() => walkOut('axel'), 19000); T(end, 23500);
+    },
+    groom() {
+      pose('axel', 'sit'); place('axel', -170); move('axel', W() * .3, 3200, 'sit');
+      T(() => { svg('axel').classList.add('groom'); say('axel', 'Axel si myje tlapku. Nerušit, probíhá údržba.', 4200); }, 3400);
+      T(() => { const s = svg('axel'); s.classList.remove('groom'); s.classList.add('yawn'); Snd.meow(.9); }, 8600);
+      T(() => { svg('axel').classList.remove('yawn'); svg('axel').classList.add('groom'); }, 10000);
+      T(() => pose('axel', 'lie', 'sleep'), 12500);
+      T(() => walkOut('axel'), 20000); T(end, 24500);
+    },
+    stretch() {
+      pose('casper', 'sit'); place('casper', -170); move('casper', W() * .36, 3000, 'walk');
+      T(() => { pose('casper', 'walk', 'stretch'); say('casper', 'Casper se protahuje. Od čumáku až po špičku ocasu.', 3800); }, 3100);
+      T(() => { const s = svg('casper'); s.classList.add('yawn'); Snd.meow(1.4); }, 5600);
+      T(() => pose('casper', 'sit'), 7200);
+      T(() => pose('casper', 'ball', 'sleep'), 9000);
+      T(() => walkOut('casper', 3500), 19000); T(end, 23000);
+    },
+    milk() {
+      pose('axel', 'sit'); place('axel', -170); move('axel', W() * .3, 3200, 'sit');
+      T(() => { pose('axel', 'lie', 'sleep milk'); say('axel', 'Axel našla krabici mléka a rozhodla se, že ji bude hlídat. Ve spánku.', 5000); }, 3300);
+      T(() => { const s = svg('axel'); s.classList.remove('sleep'); meow('axel'); }, 11000);
+      T(() => svg('axel').classList.add('sleep'), 12500);
+      T(() => walkOut('axel'), 19000); T(end, 23500);
+    },
+    zoomies() {
+      pose('arrow', 'sit'); place('arrow', -220);
+      T(() => move('arrow', W() + 40, 1100), 100);
+      T(() => { bark('Arrow dostal záchvat radosti. Nikdo neví proč.'); move('arrow', -220, 1100); }, 1300);
+      T(() => move('arrow', W() + 40, 1000), 2550);
+      T(() => move('arrow', W() * .36, 1300, 'lie'), 3700);
+      T(() => { svg('arrow').classList.add('pant'); say('arrow', 'Arrow je hotový. Hrdě funí.', 4000); }, 5100);
+      T(() => walkOut('arrow', 3000), 12000); T(end, 15500);
+    },
+    arrowLie() {
+      pose('arrow', 'sit'); place('arrow', -220); move('arrow', W() * .34, 2600, 'lie');
+      T(() => { svg('arrow').classList.add('pant'); say('arrow', 'Arrow se uvelebil a čeká, jestli nespadne nějaký piškot.', 4500); }, 2800);
+      T(() => { svg('arrow').classList.add('tilt'); }, 7000);
+      T(() => { svg('arrow').classList.remove('tilt'); bark(); }, 9500);
+      T(() => walkOut('arrow', 3000), 14000); T(end, 17500);
     },
     hungry() {
       pose('axel', 'sit'); pose('casper', 'sit'); place('axel', -120); place('casper', -230);
@@ -1437,7 +1607,7 @@ const Cats = (() => {
   };
   function scene(name) {
     if (!start()) return;
-    (SCENES[name] || SCENES[rnd(['nap', 'ball', 'tail', 'cursor', 'theft', 'arrowTail', 'arrowSlipper', 'arrowCats'])])();
+    (SCENES[name] || SCENES[rnd(['nap', 'ball', 'tail', 'cursor', 'theft', 'groom', 'stretch', 'milk', 'arrowTail', 'arrowSlipper', 'arrowCats', 'zoomies', 'arrowLie'])])();
   }
   function scoot(force) {
     if (!active || chase) return;
@@ -1483,7 +1653,7 @@ function trackEyes() {
     const dx = mouse[0] - (r.left + r.width / 2), dy = mouse[1] - (r.top + r.height * .38);
     const d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 180) * 2.1;
     let x = dx / d * m; const y = dy / d * m;
-    if (s.closest('.flip') || s.closest('#spStein')) x = -x;
+    if (s.closest('.flip') || s.closest('.flipx') || s.closest('#spStein')) x = -x;
     s.querySelectorAll('.pupil').forEach(p => p.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`));
   });
 }
@@ -1738,6 +1908,54 @@ function renderHome() {
   };
 }
 
+/* ---------- čtení z webu ---------- */
+let NEWS = [];
+function articleText(it) {
+  const t = it.title.trim(), sep = /[.!?]$/.test(t) ? ' ' : '. ';
+  return cleanCustom(t + sep + it.perex).slice(0, 420);
+}
+function renderNews() {
+  const ul = $('#newsList'); ul.innerHTML = '';
+  $('#newsPanel').hidden = !NEWS.length;
+  NEWS.slice(0, 8).forEach(it => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="t">${esc(it.title)}<br><span class="d">${esc(it.source)}</span></span>`;
+    const b = document.createElement('button'); b.className = 'btn small'; b.textContent = 'Přepsat';
+    b.onclick = () => startMode({type: 'article', item: it});
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+function loadNews() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  fetch('feeds.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !Array.isArray(j.items)) return;
+    const per = {};
+    NEWS = j.items.filter(it => it.title && it.perex && it.link).filter(it => (per[it.source] = (per[it.source] || 0) + 1) <= 4);
+    NEWS.sort(() => Math.random() - .5);
+    renderNews();
+  }).catch(() => {});
+}
+
+/* ---------- záloha ---------- */
+$('#expBtn').onclick = () => {
+  const out = {app: 'psani-vsemi-deseti', saved: new Date().toISOString(), keys: {}};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('psani')) out.keys[k] = localStorage.getItem(k); } } catch (e) {}
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], {type: 'application/json'}));
+  a.download = `psani-zaloha-${today()}.json`; document.body.appendChild(a); a.click(); a.remove();
+};
+$('#impBtn').onclick = () => $('#impFile').click();
+$('#impFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(txt => {
+    const j = JSON.parse(txt);
+    if (!j || j.app !== 'psani-vsemi-deseti' || !j.keys) { alert('Tohle není záloha z této aplikace.'); return; }
+    if (!confirm('Nahrát zálohu? Postup na tomto počítači se nahradí obsahem zálohy.')) return;
+    Object.entries(j.keys).forEach(([k, v]) => lsSet(k, v));
+    location.reload();
+  }).catch(() => alert('Zálohu se nepodařilo přečíst.'));
+};
+
 /* ---------- uvítání a profily ---------- */
 let spNew = false;
 function showSplash(forceNew) {
@@ -1895,6 +2113,7 @@ function startMode(m, repeatText) {
     else if (mode.type === 'review') text = genReview(mode.keys);
     else if (mode.type === 'concert') text = mode.custom != null ? data.myConcerts[mode.custom].text : genConcert(mode.idx);
     else if (mode.type === 'fact') text = genFacts();
+    else if (mode.type === 'article') text = articleText(mode.item);
     else if (mode.type === 'cats') text = genCats(mode.idx != null ? CATLEVELS[mode.idx].after : maxLessonIdx());
     else text = mode.text;
   }
@@ -1915,6 +2134,7 @@ function startMode(m, repeatText) {
   else if (concert) title = `Koncert · ${mode.custom != null ? data.myConcerts[mode.custom].t : CONCERTS[mode.idx].t}`;
   else if (cats) title = mode.idx != null ? `Krmení · ${CATLEVELS[mode.idx].t}` : 'Krmení: Axel a Casper';
   else if (mode.type === 'fact') title = 'Zajímavosti';
+  else if (mode.type === 'article') title = `Čtení · ${mode.item.source}`;
   else title = 'Vlastní text';
   $('#pTitle').textContent = title;
   window.scrollTo(0, 0);
@@ -2214,6 +2434,7 @@ function showResult(r) {
     title = pass ? (r.acc >= 98 ? 'Výborně' : 'Splněno') : 'Ještě jednou';
     msg = pass ? (r.nodeCompleted ? 'Lekce je kompletní! Na trase se odemkla další zastávka.' : `Lekce zvládnutá ${p}× z ${PASSES}. Ještě ${PASSES - p}× a je hotová.`)
       : `Do lekce se počítá cvičení s přesností aspoň ${r.need} %. Zkus to znovu a klidně pomaleji – rychlost přijde sama.`;
+  } else if (t === 'article') { title = 'Přepsáno'; msg = 'Nadpis a úvod máš za sebou. Celý článek si můžeš přečíst na webu.';
   } else { title = 'Hotovo'; msg = t === 'review' ? 'Opakování splněno. Slabá písmena se budou objevovat dál, dokud nezesílí.' : 'Text je přepsaný.'; }
   $('#rTitle').textContent = title;
   $('#rMsg').textContent = msg;
@@ -2236,6 +2457,11 @@ function showResult(r) {
     $('#rPlay').onclick = () => window.open(songUrl(r.reward), '_blank', 'noopener');
   }
   $('#rCats').hidden = !r.catOffer;
+  $('#rArticle').hidden = t !== 'article';
+  if (t === 'article') {
+    $('#rArtSrc').textContent = mode.item.source; $('#rArtTitle').textContent = mode.item.title;
+    $('#rArtOpen').onclick = () => window.open(mode.item.link, '_blank', 'noopener');
+  }
   if (t === 'cats') {
     document.body.classList.remove('catmode');
     Actors.show();
@@ -2294,6 +2520,7 @@ renderHome();
 fit();
 syncIdb();
 showSplash();
+loadNews();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').then(() => { if (data.settings.notify) registerPeriodic(); }).catch(() => {});
 }
