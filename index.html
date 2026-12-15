@@ -1149,7 +1149,7 @@ const STORE = 'psani-vsemi-deseti-v1';
 const defaults = () => ({
   lessons: {}, concerts: {}, catLv: {}, gameLv: {}, demo: false, myConcerts: [], badges: {}, stats: {}, fadeSaid: false, keys: {}, days: {}, rewards: [], history: [], xp: 0, sinceReview: 0, sinceCats: 0, catsFound: false,
   settings: {mode: 'auto', name: '', goal: 50, hour: 18, big: false, keyboard: true, hands: true, mascots: true,
-    vol: 70, musicSrc: 'gen', mute: false, welcome: true, keys: true, sound: true, music: true, catSnd: true, notify: false, notifiedDay: '',
+    vol: 70, musicSrc: 'any', mute: false, welcome: true, keys: true, sound: true, music: true, catSnd: true, notify: false, notifiedDay: '',
     fade: true, breaks: true, weatherFx: true, city: null,
     sources: ['21stoleti', 'vtm', 'vedator', 'osel', 'abc', 'epocha', 'priroda', 'psikocky', 'apetit']}
 });
@@ -1177,7 +1177,7 @@ let data = load(pid);
 function load(id) {
   try {
     const d = id && JSON.parse(lsGet(STORE + ':' + id));
-    if (d) { const def = defaults(); return Object.assign(def, d, {settings: Object.assign(def.settings, d.settings)}); }
+    if (d) { const def = defaults(); const r = Object.assign(def, d, {settings: Object.assign(def.settings, d.settings)}); if (r.settings.musicSrc === 'gen' && !r.settings.musicPicked) r.settings.musicSrc = 'any'; return r; }
   } catch (e) {}
   return defaults();
 }
@@ -1604,7 +1604,7 @@ const Tracks = {
   },
   genres() { return [...new Set(this.list.map(t => t.genre))]; },
   pick(force) {
-    const src = force || data.settings.musicSrc || 'gen';
+    const src = force || data.settings.musicSrc || 'any';
     if (src === 'gen') return null;
     const pool = src === 'any' ? this.list.filter(t => t.genre !== 'doom') : this.list.filter(t => t.genre === src);
     if (!pool.length) return null;
@@ -2643,7 +2643,7 @@ function renderHome() {
   $('#gPisk').onclick = () => startMode({type: 'game', g: 'pisk'});
   $('#gTug').onclick = () => startMode({type: 'game', g: 'tug'});
   $('#gDuvet').onclick = () => startMode({type: 'game', g: 'duvet'});
-  bind('#setFade', 'fade'); bind('#setBreaks', 'breaks'); bind('#setMusicSrc', 'musicSrc');
+  bind('#setFade', 'fade'); bind('#setBreaks', 'breaks'); bind('#setMusicSrc', 'musicSrc'); $('#setMusicSrc').addEventListener('change', () => { data.settings.musicPicked = true; save(); });
   $('#setWfx').addEventListener('change', e => { data.settings.weatherFx = e.target.checked; save(); Weather.apply(); });
   $('#setMute').addEventListener('change', e => { data.settings.mute = e.target.checked; save(); if (e.target.checked) Music.stop(); renderMute(); });
   $('#cityBtn').onclick = async () => {
@@ -3583,8 +3583,8 @@ function renderMusicSrc() {
   sel.innerHTML = `<option value="gen">Generovaný metal (hraje podle psaní)</option>` +
     gs.map(g => `<option value="${g}">${esc(GENRES[g] || g)} – nahrané skladby (${cnt(g)})</option>`).join('') +
     (gs.length > 1 ? `<option value="any">Náhodně ze všech nahraných</option>` : '');
-  const v = data.settings.musicSrc || 'gen';
-  sel.value = [...sel.options].some(o => o.value === v) ? v : 'gen';
+  const v = data.settings.musicSrc || 'any';
+  sel.value = [...sel.options].some(o => o.value === v) ? v : (sel.querySelector('[value=any]') ? 'any' : 'gen');
   $('#musicSrcInfo').textContent = gs.length
     ? 'Nahrané skladby jsou z Pixabay. Aplikace si u nich sama najde rytmus a pódium hraje s nimi. Generovaný metal navíc hraje kytarou podle tvých úhozů.'
     : 'Zatím tu nejsou žádné nahrané skladby, hraje generovaný metal.';
@@ -3969,7 +3969,7 @@ function startMode(m, repeatText) {
       Stage.evt(type, sec);
     };
     if (document.body.classList.contains('doom')) setTimeout(() => Stage.say('Stein', rnd(['Vítej v pekle. Tady se chyby trestají ohněm.', 'Pekelný koncert. Konečně hudba podle mého gusta.', 'Tady nejsou ovečky. Tady jsou démoni. A já.']), 5000), 5200);
-    if ((data.settings.musicSrc || 'gen') !== 'gen' && Tracks.list.length) Stage.say('Ramm', 'Ladím aparaturu… hned to začne.', 2500);
+    if ((data.settings.musicSrc || 'any') !== 'gen' && Tracks.list.length) Stage.say('Ramm', 'Ladím aparaturu… hned to začne.', 2500);
     Music.startConcert(beatCb, m0).then(t => {
       if (mode !== m0) return;
       if (t) Stage.say('Ramm', `Hraje: ${t.title}${t.author ? ' – ' + t.author : ''}. Pojď na to!`, 5000);
