@@ -469,6 +469,13 @@ body.demomode .toast{top:44px}
 @keyframes dive{30%{transform:translate(110px,-30px) rotate(-20deg)}60%{transform:translate(160px,60px) rotate(-90deg)}100%{transform:translate(96px,34px)}}
 .stg .lighter{opacity:0}
 .stg.lighters .lighter{opacity:1;animation:flick .2s infinite alternate}
+.eggs{max-width:640px;width:100%;max-height:86vh;display:flex;flex-direction:column}
+.egglist{list-style:none;padding:0;margin:12px 0 0;overflow:auto;flex:1}
+.egglist li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start;padding:9px 4px;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+.egglist .eico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--text) 10%,transparent);color:color-mix(in srgb,var(--text) 55%,transparent)}
+.egglist li.got .eico{background:#f2b53a;color:#5a3a00}
+.egglist .how{margin-top:4px;padding:6px 9px;border-radius:10px;background:color-mix(in srgb,#f2b53a 22%,transparent)}
+.egglist .ebtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .demobar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;background:#f5a524;color:#3a2600;font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:0 0 12px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;gap:10px;align-items:center}
 body.demomode .demobar{display:flex}
@@ -663,6 +670,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <h2>Odznaky <span class="small muted" id="badgeCount"></span></h2>
           <div class="badges" id="badgeGrid"></div>
           <div class="small muted" id="eggCount" style="margin-top:8px"></div>
+          <p><button class="btn" id="eggBtn">Překvapení a nápovědy</button></p>
         </div>
         <div class="panel glass" id="newsPanel" hidden>
           <h2>Čtení z webu</h2>
@@ -829,6 +837,14 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast glass" id="toast" hidden></div>
+<div class="modal" id="eggModal" hidden>
+  <div class="card glass inst eggs">
+    <h2>Skrytá překvapení</h2>
+    <div class="muted" id="eggSum"></div>
+    <ul class="egglist" id="eggList"></ul>
+    <p style="text-align:right;margin:10px 0 0"><button class="btn primary" id="eggClose">Zavřít</button></p>
+  </div>
+</div>
 <div class="modal" id="breakModal" hidden>
   <div class="card glass inst brk">
     <h2>Pauza na protažení</h2>
@@ -3017,13 +3033,39 @@ function bigCat(who, txt) {
   el._t = setTimeout(() => el.classList.add('out'), 2100);
   el._t2 = setTimeout(() => { el.hidden = true; el.classList.remove('out'); }, 2600);
 }
-const EGGS = {
-  konami: 'Tajný kód', ramm: 'Zavolat Ramma', stein: 'Zavolat Steina', axel: 'Zavolat Axel', casper: 'Zavolat Caspera', arrow: 'Zavolat Arrowa',
-  mnau: 'Mňau', piskot: 'Piškotový déšť', snih: 'Sněhová nadílka', ohen: 'Oheň!', vysocina: 'Vysočina', ahoj: 'Pozdrav', kafe: 'Kafe', pivo: 'Pivo',
-  logo: 'Točící logo', rammclick: 'Otravování Ramma', steinclick: 'Bubenické sólo', flame: 'Hořící série', sleep: 'Usnulý Ramm', caps: 'Křik',
-  word: 'Kouzelné slovo', drum: 'Basový buben', lighters: 'Zapalovače', dive: 'Skok do publika', axelpet: 'Drbání Axel', shake: 'Šílená myš',
-  disco: 'Diskotéka', mute: 'Ticho!', date: 'Svátek v kalendáři', metal: 'Metalový pozdrav'
+const EGG_INFO = {
+  konami: ['Tajný kód', 'Hráči počítačových her znají tajný kód ze šipek a dvou písmen.', 'Na přehledu stiskni postupně šipky ↑ ↑ ↓ ↓ ← → ← → a pak písmena B a A.'],
+  ramm: ['Pyro na zavolání', 'Napiš na přehledu jméno kapely, kterou máš nejradši.', 'Na přehledu (mimo cvičení) napiš slovo rammstein. Funguje i ramm.'],
+  stein: ['Zavolat Steina', 'Zkus napsat jméno té zlé ovce.', 'Na přehledu napiš slovo stein.'],
+  axel: ['Zavolat Axel', 'Kočky slyší na své jméno. Zkus to bílé.', 'Na přehledu napiš slovo axel.'],
+  casper: ['Zavolat Caspera', 'I šedý kocour slyší na jméno. Někdy.', 'Na přehledu napiš slovo casper.'],
+  arrow: ['Zavolat Arrowa', 'Pes přiběhne na jméno. Nebo na štěknutí.', 'Na přehledu napiš slovo arrow nebo haf.'],
+  mnau: ['Kočičí sbor', 'Jak se kočky zdraví?', 'Na přehledu napiš mňau (nebo jen mnau).'],
+  piskot: ['Piškotový déšť', 'Co má Axel nejradši?', 'Na přehledu napiš slovo piškot.'],
+  snih: ['Sněhová nadílka', 'Zima na objednávku.', 'Na přehledu napiš slovo sníh.'],
+  ohen: ['Oheň!', 'Ramm miluje jednu věc víc než kytaru. Česky i německy.', 'Na přehledu napiš oheň nebo feuer.'],
+  vysocina: ['Pozdrav z Vysočiny', 'Ovečky znají jedno krajské město a jednu vesnici na Vysočině.', 'Na přehledu napiš jihlava nebo studnice.'],
+  ahoj: ['Pozdrav', 'Slušnost je základ i u metalistů.', 'Na přehledu napiš ahoj.'],
+  kafe: ['Kafe', 'Stein má názor na ranní nápoje.', 'Na přehledu napiš kafe.'],
+  pivo: ['Pivo', 'Ramm má názor na večerní nápoje.', 'Na přehledu napiš pivo.'],
+  metal: ['Metalový pozdrav', 'Jak se jmenuje celý ten hudební styl?', 'Na přehledu napiš slovo metal.'],
+  logo: ['Točící logo', 'Logo vlevo nahoře je lechtivé.', 'Klikni sedmkrát rychle za sebou na logo vlevo nahoře.'],
+  rammclick: ['Otravování Ramma', 'Ramm nesnáší, když ho někdo pořád šťouchá.', 'Klikni osmkrát rychle za sebou na Ramma vlevo dole.'],
+  steinclick: ['Bubenické sólo', 'Stein čeká, až mu někdo dá prostor.', 'Klikni pětkrát rychle za sebou na Steina vpravo dole.'],
+  flame: ['Hořící série', 'Plamínek u série se dá rozfoukat.', 'Klikni pětkrát rychle na plamínek u počtu dní v řadě.'],
+  sleep: ['Usnulý Ramm', 'Ramm je po koncertech hodně unavený.', 'Nech aplikaci 3 minuty otevřenou na přehledu a nehýbej myší.'],
+  caps: ['Křik', 'Stein nesnáší, když se na něj křičí velkými písmeny.', 'Zmáčkni třikrát rychle za sebou klávesu Caps Lock.'],
+  word: ['Kouzelná slova', 'Některá zvířecí slova v textu dělají zvuky.', 'Při cvičení napiš slovo jako mňau, haf, kočka, pes nebo piškot.'],
+  drum: ['Basový buben', 'Na koncertě se dá Steinovi zabubnovat.', 'Během koncertu klikni třikrát rychle na velký buben s nápisem STEIN.'],
+  lighters: ['Zapalovače', 'Publikum ocení dlouhou sérii bez chyby.', 'Během koncertu napiš 50 znaků za sebou bez chyby.'],
+  dive: ['Skok do publika', 'Při opravdu dlouhé sérii Ramm neudrží nadšení.', 'Během koncertu napiš 100 znaků za sebou bez chyby.'],
+  axelpet: ['Drbání Axel', 'Axel se ráda nechá drbat. Hodně.', 'Až Axel přijde na obrazovku, klikni na ni pětkrát rychle za sebou.'],
+  shake: ['Šílená myš', 'Casper loví všechno, co se rychle hýbe.', 'Na přehledu rychle kmitej myší sem a tam.'],
+  disco: ['Diskotéka', 'Světlý, tmavý, světlý, tmavý…', 'Nahoře vpravo šestkrát rychle přepni mezi Světlý a Tmavý.'],
+  mute: ['Ticho!', 'Ramm neví, jestli chce ticho, nebo hudbu.', 'Klikni čtyřikrát rychle na reproduktor nahoře.'],
+  date: ['Svátek v kalendáři', 'Ovečky slaví svátky. Stačí přijít ve správný den.', 'Otevři aplikaci na Štědrý den, Silvestr, Nový rok, 1. dubna, na Valentýna, Halloween, v pátek 13. nebo pozdě v noci.']
 };
+const EGGS = Object.fromEntries(Object.entries(EGG_INFO).map(([k, v]) => [k, v[0]]));
 const Eggs = (() => {
   const S = () => (data.stats.eggs = data.stats.eggs || {});
   function found(id) {
@@ -3095,11 +3137,7 @@ const Eggs = (() => {
     const tg = document.activeElement && document.activeElement.tagName;
     if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
     kon.push(e.key.length === 1 ? e.key.toLowerCase() : e.key); kon = kon.slice(-10);
-    if (kon.join() === KON.join()) {
-      kon = []; firewall(4000); disco(4000); Music.jingle();
-      Actors.say('ramm', 'TAJNÝ KÓD! Celá kapela na pódium!', 6000); Actors.mood('ramm', 'hot', 4000); Actors.mood('ramm', 'bang', 3000);
-      setTimeout(() => { Cats.end(); Cats.scene('zoomies'); }, 1500); found('konami'); return;
-    }
+    if (kon.join() === KON.join()) { kon = []; konami(); return; }
     if (e.key.length !== 1) return;
     buf = (buf + e.key.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')).slice(-12);
     clearTimeout(pendT);
@@ -3169,7 +3207,50 @@ const Eggs = (() => {
     if (line) setTimeout(() => { Actors.say('ramm', line, 7000); if (fire) firewall(2200); }, 3500);
     found('date');
   }
-  return {found, bind, word, dates, drumSolo, firewall};
+  function konami() {
+    firewall(4000); disco(4000); Music.jingle();
+    Actors.say('ramm', 'TAJNÝ KÓD! Celá kapela na pódium!', 6000); Actors.mood('ramm', 'hot', 4000); Actors.mood('ramm', 'bang', 3000);
+    setTimeout(() => { Cats.end(); Cats.scene('zoomies'); }, 1500); found('konami');
+  }
+  const REPLAY = {
+    konami, ramm: () => WORDS.rammstein(), stein: () => WORDS.stein(), axel: () => WORDS.axel(), casper: () => WORDS.casper(), arrow: () => WORDS.arrow(),
+    mnau: () => WORDS.mnau(), piskot: () => WORDS.piskot(), snih: () => WORDS.snih(), ohen: () => WORDS.ohen(), vysocina: () => WORDS.jihlava(),
+    ahoj: () => WORDS.ahoj(), kafe: () => WORDS.kafe(), pivo: () => WORDS.pivo(), metal: () => WORDS.metal(),
+    logo: () => { const l = document.querySelector('.logo'); l.classList.remove('spin'); void l.getBoundingClientRect(); l.classList.add('spin'); found('logo'); },
+    rammclick: () => { Actors.say('ramm', 'Dost! Ještě jedno ťuknutí a zapálím ti klávesnici.', 4500); setTimeout(() => Actors.steinIn('Hahaha. Konečně někdo otravuje jeho, ne mě.', 4000), 1500); found('rammclick'); },
+    steinclick: () => { drumSolo(); found('steinclick'); },
+    flame: () => { firewall(1800); Actors.say('ramm', 'Série hoří! Tak a teď ji udržet.', 4000); found('flame'); },
+    sleep: () => { Actors.say('ramm', 'Chrrr… Ramm usnul opřený o aparát. Pšt.', 5000); found('sleep'); },
+    caps: () => { Actors.steinIn('NEKŘIČ NA MĚ. … Dobře, trochu křič, je to rock.', 4500); found('caps'); },
+    shake: () => { Cats.end(); Cats.scene('cursor'); found('shake'); },
+    disco: () => { disco(); Actors.steinIn('Světlo, tma, světlo, tma… Jsem z toho jak na diskotéce. Paráda.', 4500); found('disco'); },
+    mute: () => { Actors.say('ramm', 'Ticho! … Ne, počkej, ať to hraje! … Ticho! Rozhodni se.', 4500); found('mute'); },
+    axelpet: () => { Cats.end(); Cats.scene('nap'); setTimeout(() => Cats.say('axel', 'Axel se převalila na záda. Pozor, je to past na ruce!', 4500), 3600); found('axelpet'); }
+  };
+  function renderList() {
+    const got = S(), ids = Object.keys(EGG_INFO);
+    $('#eggSum').textContent = `Nalezeno ${Object.keys(got).length} z ${ids.length}. Klikni na „Jak na to“ a ovečky prozradí přesný postup.`;
+    $('#eggList').innerHTML = ids.map(id => {
+      const [n, hint, how] = EGG_INFO[id], f = !!got[id];
+      return `<li class="${f ? 'got' : ''}"><span class="eico">${f ? '✓' : '?'}</span><div><b>${esc(n)}</b><div class="small muted">${esc(hint)}</div>
+        <div class="small how" hidden>${esc(how)}</div></div><div class="ebtns"><button class="btn small" data-how="${id}">Jak na to</button>${REPLAY[id] ? `<button class="btn small primary" data-play="${id}">${f ? 'Znovu' : 'Zkusit'}</button>` : ''}</div></li>`;
+    }).join('');
+    $('#eggList').querySelectorAll('[data-how]').forEach(b => b.onclick = () => { const h = b.closest('li').querySelector('.how'); h.hidden = !h.hidden; b.textContent = h.hidden ? 'Jak na to' : 'Skrýt'; });
+    $('#eggList').querySelectorAll('[data-play]').forEach(b => b.onclick = () => { $('#eggModal').hidden = true; setTimeout(() => REPLAY[b.dataset.play](), 250); });
+  }
+  function open() { renderList(); $('#eggModal').hidden = false; }
+  $('#eggBtn').onclick = open;
+  $('#eggClose').onclick = () => { $('#eggModal').hidden = true; };
+  $('#eggModal').addEventListener('click', e => { if (e.target.id === 'eggModal') $('#eggModal').hidden = true; });
+  function hint() {
+    const left = Object.keys(EGG_INFO).filter(id => !S()[id]);
+    if (!left.length) return false;
+    const id = rnd(left), h = EGG_INFO[id][1];
+    if (Math.random() < .5) Actors.say('ramm', `Psst, nápověda k překvapení: ${h} Celý návod je v panelu Odznaky.`, 8000);
+    else Actors.steinIn(`Nápověda, ať se nenudíš: ${h} Kdyby to nešlo, mrkni do panelu Odznaky.`, 8000);
+    return true;
+  }
+  return {found, bind, word, dates, drumSolo, firewall, open, hint};
 })();
 
 /* ---------- výběr webů ---------- */
@@ -3963,7 +4044,11 @@ function homeChatter() {
   if (!practiced(today()) && st > 0 && !isWeekend(new Date())) {
     setTimeout(() => Actors.steinIn(fill(rnd(LINES.steinRisk), {s: `${st} ${dny(st)}`, n: nameBit()}), 7000), 900);
     setTimeout(() => Actors.say('ramm', rnd(LINES.rammRisk), 6000), 9500);
-  } else if (Math.random() < .2) setTimeout(() => Actors.steinIn(rnd(LINES.steinIdle), 5000), 4000);
+  } else if (!data.stats.eggIntro && data.history.length >= 2) {
+    data.stats.eggIntro = 1; save();
+    setTimeout(() => Actors.say('ramm', 'Prozradím ti tajemství: v aplikaci je schovaná spousta překvapení. Seznam i s návodem najdeš v panelu Odznaky pod tlačítkem Překvapení a nápovědy.', 11000), 3000);
+  } else if (Math.random() < .25) setTimeout(() => Eggs.hint(), 5000);
+  else if (Math.random() < .2) setTimeout(() => Actors.steinIn(rnd(LINES.steinIdle), 5000), 4000);
   else if (Math.random() < .3) setTimeout(() => { if (view() === 'home') Cats.scene(); }, 9000);
 }
 setInterval(() => { if (view() === 'home' && $('#splash').hidden && !Cats.active && Math.random() < .5) Actors.stroll(); }, 20000);
