@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Psaní všemi deseti</title>
+<title>Metal všemi deseti</title>
 <meta name="theme-color" content="#1a1b22">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2218%22%20fill%3D%22%231d1e25%22/%3E%3Cpath%20d%3D%22M20%2025c-9-6-14%203-10%209%203%204%209%202%207-3%22%20fill%3D%22none%22%20stroke%3D%22%23c89b62%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M44%2025c9-6%2014%203%2010%209-3%204-9%202-7-3%22%20fill%3D%22none%22%20stroke%3D%22%23c89b62%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2236%22%20rx%3D%2212%22%20ry%3D%2214%22%20fill%3D%22%23eadbc6%22/%3E%3Ccircle%20cx%3D%2227.5%22%20cy%3D%2234%22%20r%3D%222.4%22%20fill%3D%22%231b1b1f%22/%3E%3Ccircle%20cx%3D%2236.5%22%20cy%3D%2234%22%20r%3D%222.4%22%20fill%3D%22%231b1b1f%22/%3E%3Cpath%20d%3D%22M28%2043q4%203%208%200%22%20stroke%3D%22%236b5545%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M32%204c4%205%206%208%203.5%2012.5-1.3%202.2-5.7%202.2-7%200C26%2012%2030%209%2032%204z%22%20fill%3D%22%23ff7a1a%22/%3E%3C/svg%3E">
@@ -565,6 +565,46 @@ body.g-funk .ptitle{color:#ff5fb3!important}
 .lvlpick button{border:1px solid color-mix(in srgb,var(--text) 18%,transparent);background:transparent;color:inherit;font:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}
 .lvlpick button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 #spLevelInfo{min-height:2.4em;max-width:420px;margin:0 auto}
+.quests{list-style:none;padding:0;margin:8px 0 10px}
+.quests li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:center;padding:6px 0}
+.quests .qk{width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--text) 25%,transparent);display:grid;place-items:center;font-size:.75rem;font-weight:800}
+.quests li.ok .qk{background:#2e9d57;border-color:#2e9d57;color:#fff}
+.quests li.ok .qt{text-decoration:line-through;opacity:.6}
+.quests .qbar{grid-column:2;height:5px;border-radius:3px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
+.quests .qbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.chestrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+.chestrow svg{width:52px;height:44px}
+.chestrow>div{flex:1;min-width:140px}
+.chestrow .btn{width:100%}
+.chestrow.ready svg{animation:cwiggle 1.2s ease-in-out infinite}
+@keyframes cwiggle{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-6deg)}85%{transform:rotate(6deg)}}
+.chestcard{max-width:440px;width:100%;text-align:center}
+.chestanim svg{width:220px;height:190px;overflow:visible}
+.chestanim .lid{transform-box:fill-box;transform-origin:10% 100%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.chestanim.open .lid{transform:rotate(-38deg) translate(-6px,-10px)}
+.chestanim .rays{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .4s}
+.chestanim.open .rays{opacity:1;animation:fan 9s linear infinite}
+.chestanim.shake svg{animation:cshake .45s ease-in-out 3}
+@keyframes cshake{25%{transform:rotate(-5deg) translateY(-3px)}75%{transform:rotate(5deg) translateY(-3px)}}
+.loot{animation:bcPop .5s cubic-bezier(.3,1.5,.5,1)}
+.loot .ico svg{width:96px;height:96px}
+.loot .rar{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;border-radius:999px;color:#fff;margin:6px 0}
+.loot b{display:block;font-size:1.3rem}
+.loot p{margin:6px 0 0;opacity:.85}
+.r-b{background:#6b7c93}.r-v{background:#8a4dd6}.r-l{background:linear-gradient(90deg,#c98a00,#f5c542,#c98a00)}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:8px 0}
+.coll .it{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 6%,transparent);position:relative;cursor:default}
+.coll .it svg{width:80%;height:80%}
+.coll .it.no svg{filter:grayscale(1) brightness(.3);opacity:.25}
+.coll .it.v{box-shadow:inset 0 0 0 2px #8a4dd6}.coll .it.l{box-shadow:inset 0 0 0 2px #e0a800,0 0 10px rgba(240,180,0,.4)}
+.coll .it em{position:absolute;right:3px;bottom:1px;font-size:.65rem;font-style:normal;font-weight:800;opacity:.7}
+.frozen{display:flex;align-items:center;gap:12px;margin:10px 0 2px;padding:8px 12px;border-radius:16px;background:linear-gradient(135deg,rgba(160,210,255,.35),rgba(220,240,255,.25));border:1px solid rgba(150,200,255,.5)}
+.frozen svg{width:70px;height:58px;flex:none}
+.frozen .flake{animation:flk 3s linear infinite}
+@keyframes flk{from{transform:translateY(-6px);opacity:0}30%{opacity:1}to{transform:translateY(26px);opacity:0}}
+.frozen.thaw{animation:thaw 1.6s forwards}
+@keyframes thaw{40%{filter:hue-rotate(180deg) saturate(3) brightness(1.2)}100%{opacity:0;transform:scale(.9)}}
+.cloudcode{font:700 1.25rem ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:10px;margin:8px 0;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);user-select:all}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .demobar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;background:#f5a524;color:#3a2600;font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:0 0 12px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;gap:10px;align-items:center}
 body.demomode .demobar{display:flex}
@@ -710,7 +750,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
 <div class="app">
   <header class="top">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#1d1e25"/><path d="M20 25c-9-6-14 3-10 9 3 4 9 2 7-3" fill="none" stroke="#c89b62" stroke-width="5" stroke-linecap="round"/><path d="M44 25c9-6 14 3 10 9-3 4-9 2-7-3" fill="none" stroke="#c89b62" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="12" ry="14" fill="#eadbc6"/><circle cx="27.5" cy="34" r="2.4" fill="#1b1b1f"/><circle cx="36.5" cy="34" r="2.4" fill="#1b1b1f"/><path d="M28 43q4 3 8 0" stroke="#6b5545" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M32 4c4 5 6 8 3.5 12.5-1.3 2.2-5.7 2.2-7 0C26 12 30 9 32 4z" fill="#ff7a1a"/></svg>
-    <h1>Psaní všemi deseti</h1>
+    <h1>Metal všemi deseti</h1>
     <span class="wchip glass" id="wchip" hidden></span>
     <button class="btn iconbtn" id="muteBtn" title="Zvuky zapnout / vypnout"></button>
     <button class="btn" id="instBtn" title="Nainstalovat jako aplikaci"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Nainstalovat</button>
@@ -730,6 +770,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           </div>
           <div class="xpnum"><div><b id="xpTotal">0</b><div class="small muted">XP celkem</div></div></div>
         </div>
+        <div class="frozen" id="frozen" hidden></div>
         <div class="week" id="week"></div>
         <div class="spark" id="spark"></div>
       </div>
@@ -744,6 +785,11 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
     <div class="cols">
       <div class="panel glass" id="pathPanel"></div>
       <aside>
+        <div class="panel glass" id="questPanel">
+          <h2>Denní úkoly <span class="small muted" id="questDay"></span></h2>
+          <ul class="quests" id="questList"></ul>
+          <div class="chestrow"><span id="chestIco"></span><div><b id="chestTxt"></b><div class="small muted" id="chestSub"></div></div><button class="btn ember" id="chestBtn" hidden>Otevřít truhlu</button></div>
+        </div>
         <div class="panel glass" id="reviewPanel" hidden>
           <h2>Doporučené opakování</h2>
           <div class="small muted">Tahle písmena ti dělají potíže nebo je píšeš pomaleji:</div>
@@ -755,11 +801,19 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <div class="small muted">Do Tří králů je tu navíc vánoční koncert a vánoční zajímavosti.</div>
           <p><button class="btn ember" id="xConcert">Vánoční koncert</button> <button class="btn" id="xFacts">Vánoční zajímavosti</button></p>
         </div>
+        <div class="panel glass" id="collPanel">
+          <h2>Sbírka kuriozit <span class="small muted" id="collCount"></span></h2>
+          <div class="coll" id="collGrid"></div>
+          <div class="small muted" id="collInfo"></div>
+        </div>
         <div class="panel glass" id="badgePanel">
           <h2>Odznaky <span class="small muted" id="badgeCount"></span></h2>
           <div class="badges" id="badgeGrid"></div>
           <div class="small muted" id="eggCount" style="margin-top:8px"></div>
           <p><button class="btn" id="eggBtn">Překvapení a nápovědy</button></p>
+          <h3>Diplom</h3>
+          <div class="small muted" id="dipInfo"></div>
+          <p><button class="btn ember" id="dipBtn">Zobrazit diplom</button></p>
         </div>
         <div class="panel glass" id="newsPanel" hidden>
           <h2>Čtení z webu</h2>
@@ -778,15 +832,6 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <p><button class="btn" id="catsBtn">Nakrmit kočky</button></p>
           <div class="small muted">Hry na procvičení:</div>
           <p class="btnrow"><button class="btn" id="gPisk">Zachraň piškoty</button><button class="btn" id="gTug">Přetahovaná</button><button class="btn" id="gDuvet">Kde je Casper?</button></p>
-        </div>
-        <div class="panel glass savebox">
-          <h2>Jak se ukládá postup</h2>
-          <ul class="tips small">
-            <li><b>Nemusíš nic dělat.</b> Po každém cvičení se postup uloží sám – XP, série, odměny i nastavení.</li>
-            <li>Ukládá se do tohoto prohlížeče na tomto počítači. Každá hráčka má svůj profil.</li>
-            <li>Na jiném počítači nebo telefonu začneš od nuly. Postup přeneseš přes <b>Nastavení → Záloha → Uložit do souboru</b> a na druhém počítači <b>Nahrát</b>.</li>
-            <li>Pozor na <b>vymazání dat prohlížeče</b> (historie, soubory cookie). Smaže i postup – předtím si udělej zálohu.</li>
-          </ul>
         </div>
         <div class="panel glass">
           <h2>Odměny od Ramma</h2>
@@ -846,8 +891,12 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <h3>Připomínky</h3>
           <div class="field"><span>Upozornění do systému</span><button class="btn small" id="notifyBtn">Zapnout</button></div>
           <div class="small muted" id="notifyInfo"></div>
-          <h3>Záloha</h3>
-          <div class="small muted">Postup se ukládá sám do tohoto prohlížeče. Záloha do souboru se hodí pro přenos na jiný počítač nebo pro jistotu před mazáním dat prohlížeče.</div>
+          <h3>Online záloha</h3>
+          <div class="small muted" id="cloudInfo"></div>
+          <div class="cloudcode" id="cloudCode" hidden></div>
+          <p><button class="btn small" id="cloudCopy" hidden>Zkopírovat kód</button> <button class="btn small" id="cloudNow" hidden>Zálohovat teď</button> <button class="btn small" id="cloudRestore">Obnovit z kódu</button></p>
+          <h3>Záloha do souboru</h3>
+          <div class="small muted">Pro jistotu se dá postup uložit i do souboru v počítači.</div>
           <div class="field"><span>Postup všech hráček</span><span><button class="btn small" id="expBtn">Uložit do souboru</button> <button class="btn small" id="impBtn">Nahrát</button></span></div>
           <input type="file" id="impFile" accept=".json,application/json" hidden>
           <p><button class="linkbtn" id="resetBtn">Smazat veškerý postup</button> · <button class="linkbtn" id="delProfile">Odstranit tento profil</button></p>
@@ -928,6 +977,13 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast glass" id="toast" hidden></div>
+<div class="modal" id="chestModal" hidden>
+  <div class="card glass inst chestcard">
+    <div class="chestanim" id="chestAnim"></div>
+    <div class="loot" id="loot" hidden></div>
+    <p style="text-align:center;margin:12px 0 0"><button class="btn primary" id="chestClose">Super!</button></p>
+  </div>
+</div>
 <div class="modal" id="genreModal" hidden>
   <div class="card glass inst gpick">
     <h2 id="gpTitle">Vyber si žánr</h2>
@@ -982,6 +1038,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
     <div class="small muted" id="spLevelInfo" hidden></div>
     <button class="btn primary big" id="spGo">Na pódium</button>
     <div><button class="linkbtn" id="spNew" hidden>Přidat novou hráčku</button></div>
+    <div><button class="linkbtn" id="spRestore">Mám kód zálohy – obnovit postup</button></div>
     <div><button class="linkbtn" id="spDemo">Jen se podívat – demo, vše odemčené, nic se neukládá</button></div>
     <div class="small muted" id="spHint">Stačí stisknout Enter</div>
   </div>
@@ -1238,7 +1295,7 @@ const nameBit = () => data.settings.name ? ', ' + data.settings.name : '';
 /* ---------- data ---------- */
 const STORE = 'psani-vsemi-deseti-v1';
 const defaults = () => ({
-  lessons: {}, concerts: {}, catLv: {}, gameLv: {}, demo: false, myConcerts: [], badges: {}, stats: {}, fadeSaid: false, keys: {}, days: {}, rewards: [], history: [], xp: 0, sinceReview: 0, sinceCats: 0, catsFound: false,
+  lessons: {}, concerts: {}, catLv: {}, gameLv: {}, demo: false, quests: null, chests: 0, items: {}, myConcerts: [], badges: {}, stats: {}, fadeSaid: false, keys: {}, days: {}, rewards: [], history: [], xp: 0, sinceReview: 0, sinceCats: 0, catsFound: false,
   settings: {mode: 'auto', name: '', goal: 50, hour: 18, big: false, keyboard: true, hands: true, mascots: true,
     vol: 70, musicSrc: 'any', mute: false, welcome: true, keys: true, sound: true, music: true, catSnd: true, notify: false, notifiedDay: '',
     fade: true, breaks: true, weatherFx: true, city: null,
@@ -1272,8 +1329,8 @@ function load(id) {
   } catch (e) {}
   return defaults();
 }
-function save() { if (!pid) return; lsSet(STORE + ':' + pid, JSON.stringify(data)); syncIdb(); }
-function useProfile(id) { document.body.classList.remove('demomode'); pid = id; data = load(id); profiles.last = id; saveProfiles(); applyTheme(); if (window.Weather) Weather.fetchNow(); }
+function save() { if (!pid) return; data.savedAt = Date.now(); lsSet(STORE + ':' + pid, JSON.stringify(data)); syncIdb(); if (window.Cloud) Cloud.schedule(); }
+function useProfile(id) { document.body.classList.remove('demomode'); pid = id; data = load(id); profiles.last = id; saveProfiles(); applyTheme(); if (window.Weather) Weather.fetchNow(); if (window.Cloud) Cloud.pullNewer(); }
 function addProfile(name) {
   const ex1 = profiles.list.find(x => x.name.toLowerCase() === name.toLowerCase());
   if (ex1) { useProfile(ex1.id); return false; }
@@ -2706,7 +2763,10 @@ function renderHome() {
   $('#weakKeys').innerHTML = weak.map(c => `<span class="cap">${esc(c.toUpperCase())}</span>`).join('');
   $('#reviewBtn').onclick = () => startMode({type: 'review', keys: weak});
   $('#catsPanel').hidden = !data.catsFound;
-  Badges.render(); renderSpark(); renderSources(); renderMute(); renderMusicSrc();
+  Badges.render(); renderSpark(); renderSources(); renderMute(); renderMusicSrc(); Loot.render(); Kettle.render(); Cloud.renderUi();
+  const fd = finaleDone() || data.demo;
+  $('#dipBtn').disabled = !fd;
+  $('#dipInfo').textContent = fd ? 'Diplom s tvými výsledky, odznaky a sbírkou. Dá se vytisknout nebo uložit jako PDF.' : 'Diplom získáš po dokončení části Finále. Druhá strana ukáže odznaky a sbírku kuriozit.';
   $('#setFade').checked = s.fade; $('#setBreaks').checked = s.breaks; $('#setWfx').checked = s.weatherFx;
   $('#setCity').value = s.city ? s.city.name : '';
   $('#cityInfo').textContent = s.city ? `Počasí se bere pro: ${s.city.name}${s.city.region ? ', ' + s.city.region : ''}` : 'Zadej obec a aplikace se bude měnit podle počasí venku.';
@@ -2979,6 +3039,9 @@ const BADGES = [
   {id: 'weekend', n: 'Víkendovka', d: 'Procvičit i o víkendu', i: 'V'},
   {id: 'early', n: 'Ranní ptáče', d: 'Psát před sedmou ráno', i: '7'},
   {id: 'owl', n: 'Noční sova', d: 'Psát po desáté večer', i: '22'},
+  {id: 'chest1', n: 'Lovkyně pokladů', d: 'Otevřít první truhlu', i: 'T'},
+  {id: 'items10', n: 'Sběratelka kuriozit', d: 'Mít 10 různých předmětů ve sbírce', i: '10'},
+  {id: 'legend', n: 'Legendární nález', d: 'Najít legendární předmět', i: 'L'},
   {id: 'genres4', n: 'Žánrová turistka', d: 'Odehrát koncerty ve 4 různých žánrech', i: '4G'},
   {id: 'egg5', n: 'Lovkyně překvapení', d: 'Najít 5 skrytých překvapení', i: 'E5'},
   {id: 'egg15', n: 'Detektivka z Vysočiny', d: 'Najít 15 skrytých překvapení', i: 'E15'},
@@ -3026,6 +3089,10 @@ const Badges = (() => {
     if ((data.stats.articles || 0) >= 5) give('reader');
     if ((data.stats.breaks || 0) >= 1) give('break');
     if (Object.keys(data.stats.genres || {}).length >= 4) give('genres4');
+    const its = Object.keys(data.items || {});
+    if (its.length) give('chest1');
+    if (its.length >= 10) give('items10');
+    if (ITEMS.some(i => i[2] === 'l' && (data.items || {})[i[0]])) give('legend');
     const eg = Object.keys(data.stats.eggs || {}).length;
     if (eg >= 5) give('egg5');
     if (eg >= 15) give('egg15');
@@ -3040,7 +3107,7 @@ const Badges = (() => {
     $('#eggCount').textContent = eg ? `Nalezená překvapení: ${eg} z ${Object.keys(EGGS).length}` : 'V aplikaci je schovaná spousta překvapení. Zkus klikat, psát tajná slova…';
     $('#badgeGrid').innerHTML = BADGES.map(b => `<div class="badge ${data.badges[b.id] ? 'on' : ''}" title="${esc(b.d)}">${medal(b, !!data.badges[b.id])}${esc(b.n)}</div>`).join('');
   }
-  return {check, render};
+  return {check, render, medal};
 })();
 
 /* ---------- malý graf pokroku ---------- */
@@ -3694,6 +3761,316 @@ const Eggs = (() => {
   return {found, bind, word, dates, drumSolo, firewall, open, hint};
 })();
 
+/* ---------- sbírka kuriozit, denní úkoly a truhly ---------- */
+const IC = {
+  star: c => `<svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="17" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="7 2 9 3" stroke-linecap="round"/><path d="M24 9 L33 37 L10 20 L38 21 L14 37 Z" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="11 2"/></svg>`,
+  blimp: () => `<svg viewBox="0 0 48 48"><ellipse cx="24" cy="22" rx="19" ry="9" fill="#9aa4b2" stroke="#5a6270" stroke-width="1.5"/><path d="M8 22h32M24 13v18" stroke="#5a6270" stroke-width="1"/><rect x="20" y="31" width="9" height="4" rx="1" fill="#5a6270"/><path d="M30 13c4-7 9-6 8-1 4-3 5 3 2 5-1 3-6 4-9 1" fill="#ff7a1a"/><path d="M33 13c2-3 4-2 4 0" fill="#ffd35c"/></svg>`,
+  tablets: () => `<svg viewBox="0 0 48 48"><path d="M6 40V16a8 8 0 0 1 16 0v24Z" fill="#b8ada0" stroke="#6e6458" stroke-width="1.5"/><path d="M26 40V16a8 8 0 0 1 16 0v24Z" fill="#c9bfb2" stroke="#6e6458" stroke-width="1.5"/><path d="M10 20h8M10 25h8M10 30h6M30 20h8M30 25h8M30 30h6" stroke="#6e6458" stroke-width="1.5"/></svg>`,
+  rose: () => `<svg viewBox="0 0 48 48"><path d="M24 44V26" stroke="#2e7d32" stroke-width="3"/><path d="M24 34c-6 0-9-4-9-4 5-2 9 1 9 4" fill="#4caf50"/><circle cx="24" cy="18" r="10" fill="#d81b45"/><path d="M16 12l3 5M32 12l-3 5" stroke="#d81b45" stroke-width="4" stroke-linecap="round"/><path d="M19 17c3-4 7-4 10 0M21 21c2 2 4 2 6 0" stroke="#8a0f2a" stroke-width="1.4" fill="none"/><circle cx="20.5" cy="16" r="1.2" fill="#fff"/><circle cx="27.5" cy="16" r="1.2" fill="#fff"/></svg>`,
+  statue: () => `<svg viewBox="0 0 48 48"><circle cx="20" cy="9" r="6" fill="none" stroke="#f5c542" stroke-width="1.8"/><circle cx="20" cy="12" r="4.5" fill="#d9d4cb"/><path d="M12 44l3-26h10l3 26Z" fill="#d9d4cb" stroke="#8f8a80" stroke-width="1.2"/><path d="M22 30l16-14" stroke="#7a4a20" stroke-width="2.4"/><ellipse cx="21" cy="31" rx="6" ry="4" fill="#a0522d"/><rect x="10" y="42" width="20" height="4" rx="1" fill="#8f8a80"/></svg>`,
+  beard: () => `<svg viewBox="0 0 48 48"><path d="M10 10c2 10 0 18 4 26 3 6 7 8 10 8s7-2 10-8c4-8 2-16 4-26-4 4-8 6-14 6S14 14 10 10Z" fill="#9a8f84"/><path d="M16 22c3 2 5 2 8 0 3 2 5 2 8 0" stroke="#6e655c" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 30v10M24 30v12M30 30v10" stroke="#7d746b" stroke-width="1.3"/></svg>`,
+  drum: () => `<svg viewBox="0 0 48 48"><ellipse cx="24" cy="14" rx="18" ry="6" fill="#efe9df" stroke="#7d1f16" stroke-width="2"/><path d="M6 14v20c0 3 8 6 18 6s18-3 18-6V14" fill="#c0392b" stroke="#7d1f16" stroke-width="2"/><path d="M18 12l5 4 3-5 4 4" stroke="#333" stroke-width="2" fill="none"/><path d="M6 22l36 8M6 30l36-8" stroke="#e8c070" stroke-width="1.2"/></svg>`,
+  jacket: () => `<svg viewBox="0 0 48 48"><path d="M16 8l8 6 8-6 8 6v22h-8v4H16v-4H8V14Z" fill="#2b2b30" stroke="#111" stroke-width="1.5"/><path d="M24 14v26" stroke="#555" stroke-width="1.5"/><g fill="#d9d9d9"><circle cx="13" cy="19" r="1.4"/><circle cx="35" cy="19" r="1.4"/><circle cx="13" cy="25" r="1.4"/><circle cx="35" cy="25" r="1.4"/><circle cx="20" cy="30" r="1.4"/><circle cx="28" cy="30" r="1.4"/></g></svg>`,
+  painting: () => `<svg viewBox="0 0 48 48"><rect x="5" y="6" width="38" height="32" rx="2" fill="#c9a24a"/><rect x="9" y="10" width="30" height="24" fill="#f4f1ea"/><path d="M12 30c4-10 8-14 12-8s8 2 12-6" stroke="#2f78c4" stroke-width="3" fill="none"/><circle cx="18" cy="17" r="4" fill="#ffcc33"/><path d="M26 28c2-3 6-3 9 0" stroke="#e04a2f" stroke-width="3" fill="none"/><ellipse cx="33" cy="15" rx="3" ry="2" fill="#6b5545"/><path d="M14 44l5-6M34 44l-5-6" stroke="#7a5a20" stroke-width="2"/></svg>`,
+  bat: () => `<svg viewBox="0 0 48 48"><path d="M24 20c-6-8-16-8-21-2 4 0 6 3 7 6 2-3 5-3 7 0 2-2 5-2 7 0 2-2 5-2 7 0 2-3 5-3 7 0 1-3 3-6 7-6-5-6-15-6-21 2Z" fill="#e85b9b" stroke="#a8306a" stroke-width="1.2"/><ellipse cx="24" cy="24" rx="5" ry="7" fill="#e85b9b" stroke="#a8306a" stroke-width="1.2"/><circle cx="22" cy="22" r="1" fill="#fff"/><circle cx="26" cy="22" r="1" fill="#fff"/><text x="24" y="44" text-anchor="middle" font-size="8" font-weight="800" fill="#a8306a">GUMA</text></svg>`,
+  candy: () => `<svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="6" fill="#e9f7ef" stroke="#2e9d57" stroke-width="2"/><rect x="8" y="10" width="32" height="8" rx="4" fill="#2e9d57"/><g fill="#fff" stroke="#2e9d57" stroke-width="1.2"><ellipse cx="17" cy="26" rx="4" ry="2.6"/><ellipse cx="30" cy="25" rx="4" ry="2.6"/><ellipse cx="23" cy="33" rx="4" ry="2.6"/></g></svg>`,
+  guitar: () => `<svg viewBox="0 0 48 48"><path d="M30 18l12-12" stroke="#5a3a1a" stroke-width="3.5"/><path d="M40 4l5 5-3 3-5-5Z" fill="#222"/><path d="M14 22c-6-2-11 3-9 9 1 4-1 9 5 11s9-2 11-5c3-2 8-4 6-9s-7-4-9-6c-1-1 0-3-4-0Z" fill="#c0392b" stroke="#6d1c12" stroke-width="1.5"/><circle cx="16" cy="32" r="3" fill="#222"/><path d="M12 36L42 6" stroke="#eee" stroke-width=".8"/></svg>`,
+  pick: c => `<svg viewBox="0 0 48 48"><path d="M24 44C14 34 8 22 10 14 12 8 18 6 24 6s12 2 14 8c2 8-4 20-14 30Z" fill="${c}" stroke="#00000044" stroke-width="1.5"/><path d="M18 16c2 2 4 2 6 0M26 18c1 2 3 2 4 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></svg>`,
+  lighter: () => `<svg viewBox="0 0 48 48"><rect x="14" y="18" width="20" height="26" rx="3" fill="#c9ccd2" stroke="#6b6f78" stroke-width="1.5"/><rect x="14" y="12" width="12" height="8" rx="2" fill="#8a8f98"/><circle cx="21" cy="16" r="2.4" fill="#555"/><path d="M30 14c0-3-2-5-2-8 3 2 5 4 5 7" fill="none" stroke="#aaa" stroke-width="1.2" stroke-dasharray="2 2"/><text x="24" y="35" text-anchor="middle" font-size="7" font-weight="800" fill="#444">PYRO</text></svg>`,
+  paper: c => `<svg viewBox="0 0 48 48"><path d="M12 4h20l6 6v34H12Z" fill="#fbf7ee" stroke="#b8ad9c" stroke-width="1.5"/><path d="M17 14h16M17 20h14M17 26h16M17 32h10" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M12 44l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3" fill="none" stroke="#b8ad9c"/></svg>`,
+  key: () => `<svg viewBox="0 0 48 48"><circle cx="15" cy="17" r="9" fill="none" stroke="#e0a800" stroke-width="4"/><path d="M21 23l18 18M33 35l4-4M29 31l4-4" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/><text x="15" y="20" text-anchor="middle" font-size="6" font-weight="800" fill="#a07000">VIP</text></svg>`,
+  cap: () => `<svg viewBox="0 0 48 48"><path d="M8 28c0-10 7-16 16-16s16 6 16 16Z" fill="#1d1e25"/><path d="M40 28c4 0 6 2 6 4H26" fill="#1d1e25" transform="scale(-1 1) translate(-48 0)"/><text x="24" y="25" text-anchor="middle" font-size="6.5" font-weight="900" fill="#ff7a1a" transform="rotate(180 24 23)">METAL</text></svg>`,
+  ring: () => `<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="12" fill="none" stroke="#c9ccd2" stroke-width="4"/><circle cx="24" cy="14" r="3.5" fill="#8a8f98"/><path d="M33 34c3 2 5 5 4 8M14 36c-2 2-2 5 0 7" stroke="#9bd17a" stroke-width="2" fill="none"/><text x="24" y="30" text-anchor="middle" font-size="7" fill="#9bd17a">fuj</text></svg>`,
+  slipper: () => `<svg viewBox="0 0 48 48"><path d="M6 32c0-8 6-14 14-14 6 0 8 4 14 4 5 0 8 3 8 7s-3 7-9 7H14c-5 0-8-1-8-4Z" fill="#7a6ad8" stroke="#3f348f" stroke-width="1.5"/><path d="M18 20c2 4 8 6 14 4" stroke="#3f348f" stroke-width="1.5" fill="none"/><path d="M38 38c1 3 0 6-1 7M34 38c0 2 0 4-1 5" stroke="#8fd3ff" stroke-width="2" stroke-linecap="round"/></svg>`,
+  biscuit: () => `<svg viewBox="0 0 48 48"><rect x="6" y="18" width="36" height="13" rx="6.5" fill="#f0c062" stroke="#c98f35" stroke-width="1.5" transform="rotate(-12 24 24)"/><path d="M14 26c3-3 5 2 8-1s5 1 7-2" stroke="#2b2b30" stroke-width="1.6" fill="none" transform="rotate(-12 24 24)"/><circle cx="38" cy="12" r="2" fill="#f5c542"/></svg>`,
+  earplug: () => `<svg viewBox="0 0 48 48"><path d="M10 32c-3-6 0-14 7-15 5-1 7 3 6 7-1 6-9 12-13 8Z" fill="#f0c062" stroke="#c98f35" stroke-width="1.5"/><path d="M28 34c-2-6 1-13 8-14 5 0 7 4 5 8-2 6-10 10-13 6Z" fill="#f0c062" stroke="#c98f35" stroke-width="1.5"/></svg>`,
+  candle: () => `<svg viewBox="0 0 48 48"><path d="M16 44V22c0-2 2-3 4-2l2 2 3-3 3 3 2-1c1 0 2 1 2 2v21Z" fill="#f4f1ea" stroke="#c9c2b6" stroke-width="1.5"/><path d="M22 22c-1 6 1 10-1 14M28 22c1 4-1 8 1 10" stroke="#c9c2b6" stroke-width="2" fill="none"/><path d="M24 6c3 4 4 6 2 9-1 2-4 2-5 0-1-3 1-5 3-9Z" fill="#ff9a1a"/><path d="M24 16v4" stroke="#333" stroke-width="1.5"/></svg>`,
+  bottle: c => `<svg viewBox="0 0 48 48"><rect x="18" y="4" width="12" height="10" rx="2" fill="#222"/><path d="M14 18c0-3 3-5 10-5s10 2 10 5v22c0 3-4 4-10 4s-10-1-10-4Z" fill="${c}" stroke="#00000044" stroke-width="1.5"/><path d="M18 22v14" stroke="#ffffff88" stroke-width="3" stroke-linecap="round"/></svg>`,
+  socks: () => `<svg viewBox="0 0 48 48"><path d="M8 4h12v22l6 8c3 4 0 10-5 8l-9-6c-3-2-4-5-4-8Z" fill="#1d1e25"/><path d="M26 4h12v22l6 8c3 4 0 10-5 8l-9-6c-3-2-4-5-4-8Z" fill="#33343c"/><g fill="#eee"><circle cx="14" cy="14" r="3"/><circle cx="32" cy="14" r="3"/></g><g fill="#1d1e25"><circle cx="13" cy="13.5" r=".8"/><circle cx="15" cy="13.5" r=".8"/><circle cx="31" cy="13.5" r=".8"/><circle cx="33" cy="13.5" r=".8"/></g></svg>`,
+  can: () => `<svg viewBox="0 0 48 48"><rect x="12" y="8" width="24" height="34" rx="4" fill="#c0392b" stroke="#7d1f16" stroke-width="1.5"/><ellipse cx="24" cy="8" rx="12" ry="3" fill="#ddd"/><text x="24" y="28" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff">TICHO</text><text x="24" y="36" text-anchor="middle" font-size="4.5" fill="#fff">v plechovce</text></svg>`,
+  confetti: () => `<svg viewBox="0 0 48 48"><path d="M10 42l8-24 14 14Z" fill="#ffd35c" stroke="#c98f35" stroke-width="1.5"/>${[[30, 10, '#ff5fb3'], [38, 18, '#22c3ff'], [26, 6, '#2fd16b'], [40, 8, '#a34bff'], [34, 26, '#ff7a1a']].map(([x, y, c]) => `<rect x="${x}" y="${y}" width="4" height="3" fill="${c}" transform="rotate(${x * 7} ${x} ${y})"/>`).join('')}</svg>`,
+  fog: () => `<svg viewBox="0 0 48 48"><rect x="4" y="26" width="22" height="14" rx="3" fill="#2b2b30"/><circle cx="10" cy="33" r="3" fill="#555"/><path d="M26 30c6-6 12-2 14-8 4 2 6 8 0 10 4 4-4 8-8 4-2 3-6 2-6-1" fill="#e8ecf2" opacity=".9"/></svg>`,
+  ticket: () => `<svg viewBox="0 0 48 48"><path d="M4 14h40v6a4 4 0 0 0 0 8v6H4v-6a4 4 0 0 0 0-8Z" fill="#ffcc33" stroke="#b38600" stroke-width="1.5" transform="rotate(-8 24 24)"/><text x="22" y="26" text-anchor="middle" font-size="6.5" font-weight="900" fill="#7a5a00" transform="rotate(-8 24 24)">ZRUŠENO</text></svg>`,
+  sticks: () => `<svg viewBox="0 0 48 48"><path d="M8 42L38 8" stroke="#c9a06a" stroke-width="4" stroke-linecap="round"/><path d="M14 44L42 14" stroke="#b98d55" stroke-width="4" stroke-linecap="round"/><path d="M20 10c4 0 6 3 4 6" stroke="#f5c542" stroke-width="2" fill="none"/></svg>`,
+  horn: () => `<svg viewBox="0 0 48 48"><path d="M8 40C6 26 12 12 26 8c8-2 14 2 14 8-6-4-14-2-18 4s-6 14-6 20Z" fill="#b88f5c" stroke="#7a5a30" stroke-width="1.5"/><path d="M14 30c3-1 5 0 6 2M17 22c3-1 5 0 6 2" stroke="#7a5a30" stroke-width="1.4"/><path d="M34 14l4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>`
+};
+const ITEMS = [
+  ['pentagram', 'Pentagram nakreslený voskovkami', 'l', 'star', '#e04a2f', 'Stein ho kreslil celé odpoledne. Jedna špička je trochu křivá a voní jahodou.'],
+  ['zeppelin', 'Hořící vzducholoď', 'l', 'blimp', '', 'Na pódiu to vypadalo efektně. Hasiči byli jiného názoru.'],
+  ['moses', 'Guns and Moses', 'l', 'tablets', '', 'Kamenné desky s deseti kytarovými riffy. Jedenáctý je „Nebudeš hrát potichu“.'],
+  ['axelroses', 'Axel z růží', 'l', 'rose', '', 'Axel celá z růží. Píchá, ale přede.'],
+  ['jesus', 'Socha Ježíše s kytarou', 'l', 'statue', '', 'Požehnané sólo. Ladění drop D, samozřejmě.'],
+  ['zztop', 'Vousy jako od ZZ Top', 'l', 'beard', '', 'Sahají až po pás. Ramm v nich ztratil tři trsátka a jednu kočku.'],
+  ['drum', 'Prokoplý buben', 'v', 'drum', '', 'Stein tvrdí, že to byla umělecká vize. Buben tvrdí opak.'],
+  ['jacket', 'Kožená bunda pro čivavu', 'v', 'jacket', '', 'S cvočky a nápisem na zádech. Arrow na ni žárlí.'],
+  ['grunge', 'Grungeová malba od Caspera', 'v', 'painting', '', 'Malováno tlapkou. Kritici pláčou, Casper odchází uprostřed vernisáže.'],
+  ['bats', 'Jedlí netopýři', 'v', 'bat', '', 'Gumoví, jahodoví. Ukousnout hlavu se nedoporučuje, ale je to rocková tradice.'],
+  ['mints', 'Koncertní pilulky', 'v', 'candy', '', 'Ve skutečnosti mentolky. Dech pak voní jako pyrotechnika.'],
+  ['onestring', 'Kytara s jednou strunou', 'v', 'guitar', '', 'Na tři akordy to stačí. Na čtvrtý už ne.'],
+  ['backstage', 'Klíč od backstage', 'v', 'key', '', 'Otevírá šatnu, sklad a podle Steina i ledničku s piškoty.'],
+  ['lighter', 'Rammova pyro zapalovačka', 'v', 'lighter', '', 'Prázdná. Všechno už shořelo na minulém koncertě.'],
+  ['sticks', 'Steinovy zlomené paličky', 'v', 'sticks', '', 'Zlomil je při sólu. Říká, že byly ze dřeva slabé vůle.'],
+  ['horn', 'Ulomený roh z turné', 'v', 'horn', '', 'Ramm tvrdí, že mu doroste. Zatím nosí čepici.'],
+  ['ring', 'Kroužek do nosu (použitý)', 'b', 'ring', '', 'Majitel neznámý. Raději ho nenos. Raději ho ani nedrž.'],
+  ['slipper', 'Arrowův oslintaný pantofel', 'b', 'slipper', '', 'Arrow ho daroval z lásky. A pak si ho zase vzal zpátky.'],
+  ['biscuit', 'Piškot podepsaný Axel', 'b', 'biscuit', '', 'Podpis je kousanec. Sběratelská hodnota nevyčíslitelná.'],
+  ['pick', 'Trsátko s otiskem zubů', 'b', 'pick', '#ff7a1a', 'Někdo ho při sóle držel v puse. Nejspíš Ramm.'],
+  ['blackpick', 'Černé trsátko z prvního koncertu', 'b', 'pick', '#2b2b30', 'Údajně z první řady. Údajně.'],
+  ['earplugs', 'Ucpávky do uší z piškotů', 'b', 'earplug', '', 'Ztlumí kapelu o dva decibely. Pak je Axel sní.'],
+  ['candle', 'Rozteklá svíčka z balady', 'b', 'candle', '', 'Hořela během jediné pomalé písně na celém koncertě.'],
+  ['hornpolish', 'Lak na rohy', 'b', 'bottle', '#c0140a', 'Rudý odstín „Pódiový oheň“. Ramm ho používá před každým vystoupením.'],
+  ['socks', 'Ponožky s lebkami', 'b', 'socks', '', 'Nejtvrdší kus oblečení, jaký Stein vlastní.'],
+  ['silence', 'Ticho v plechovce', 'b', 'can', '', 'Pro sousedy. Otevírat jen v nouzi.'],
+  ['confetti', 'Zbytek konfet z přídavku', 'b', 'confetti', '', 'Budeš je nacházet ještě rok. V botách, v posteli, v čaji.'],
+  ['fog', 'Kapesní mlhovač', 'b', 'fog', '', 'Ideální na dramatický příchod do kuchyně.'],
+  ['ticket', 'Vstupenka na koncert, který se nekonal', 'b', 'ticket', '', 'Stein zaspal. Vstupenka zůstala jako památka.'],
+  ['setlist', 'Setlist napsaný na účtence', 'b', 'paper', '#c0392b', 'Na druhé straně je nákup: piškoty, struny, piškoty.'],
+  ['poster', 'Zmačkaný plakát z turné', 'b', 'paper', '#2f78c4', 'Arrow ho sundal ze zdi a zkusil sníst. Neúspěšně.']
+];
+const RAR = {b: ['Běžný', 'r-b'], v: ['Vzácný', 'r-v'], l: ['Legendární', 'r-l']};
+const itemSvg = it => IC[it[3]](it[4] || '#e04a2f');
+const CHEST = (open) => `<svg viewBox="0 0 120 100"><g class="rays" fill="#ffd35c" opacity=".7">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M60 56 L${60 + Math.cos(i * .785) * 70} ${56 + Math.sin(i * .785) * 70} L${60 + Math.cos(i * .785 + .2) * 70} ${56 + Math.sin(i * .785 + .2) * 70}Z"/>`).join('')}</g>
+  <rect x="18" y="50" width="84" height="44" rx="6" fill="#8a4a1c" stroke="#4a2408" stroke-width="2.5"/><rect x="18" y="62" width="84" height="6" fill="#c9a24a"/><rect x="54" y="58" width="12" height="16" rx="2" fill="#e8c070" stroke="#7a5a20" stroke-width="1.5"/><circle cx="60" cy="66" r="2.2" fill="#4a2408"/>
+  <g class="lid"><path d="M18 52 C18 30 102 30 102 52 Z" fill="#a0581f" stroke="#4a2408" stroke-width="2.5"/><path d="M36 37v15M84 37v15" stroke="#c9a24a" stroke-width="5"/></g></svg>`;
+const QUESTS = {
+  concert: ['Odehraj koncert', 1, e => e.type === 'concert' && e.stars ? 1 : 0],
+  lesson95: ['Dokonči lekci s přesností aspoň 95 %', 1, e => e.type === 'lesson' && e.acc >= 95 ? 1 : 0],
+  lessonAny: ['Dokonči jednu lekci', 1, e => e.type === 'lesson' && e.pass ? 1 : 0],
+  animals: ['Zahraj si hru se zvířaty nebo nakrm kočky', 1, e => e.type === 'cats' || e.type === 'game' ? 1 : 0],
+  xp40: ['Nasbírej dnes 40 XP', 40, e => e.xp],
+  xp25: ['Nasbírej dnes 25 XP', 25, e => e.xp],
+  chars600: ['Napiš 600 správných znaků', 600, e => e.correct],
+  chars300: ['Napiš 300 správných znaků', 300, e => e.correct],
+  run40: ['Napiš 40 znaků v řadě bez chyby', 1, e => e.maxRun >= 40 ? 1 : 0],
+  read: ['Přepiš zajímavost nebo článek z webu', 1, e => e.type === 'fact' || e.type === 'article' ? 1 : 0],
+  three: ['Dokonči 3 cvičení', 3, () => 1],
+  two: ['Dokonči 2 cvičení', 2, () => 1],
+  clean: ['Dokonči cvičení bez jediné chyby', 1, e => e.wrong === 0 && e.len >= 30 ? 1 : 0]
+};
+const Loot = (() => {
+  function seedRand(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; }; }
+  function todayQuests() {
+    const q = data.quests;
+    if (q && q.day === today()) return q;
+    const beginner = maxLessonIdx() < 4, r = seedRand(today() + (pid || 'demo'));
+    const pool = beginner ? ['lessonAny', 'xp25', 'chars300', 'two', 'clean'] : ['concert', 'lesson95', 'animals', 'xp40', 'chars600', 'run40', 'read', 'three', 'clean'];
+    const pick = [];
+    while (pick.length < 3) { const id = pool[Math.floor(r() * pool.length)]; if (!pick.includes(id)) pick.push(id); }
+    data.quests = {day: today(), list: pick.map(id => ({id, n: 0})), done: false};
+    return data.quests;
+  }
+  function onFinish(e) {
+    const q = todayQuests();
+    if (q.done) return;
+    for (const it of q.list) { const Q = QUESTS[it.id]; if (it.n < Q[1]) it.n = Math.min(Q[1], it.n + (Q[2](e) || 0)); }
+    if (q.list.every(it => it.n >= QUESTS[it.id][1])) {
+      q.done = true; data.chests = (data.chests || 0) + 1;
+      setTimeout(() => Actors.say('ramm', 'Všechny denní úkoly splněné! Na přehledu na tebe čeká truhla.', 6000), 2500);
+    }
+  }
+  function render() {
+    const q = todayQuests();
+    $('#questDay').textContent = isWeekend(new Date()) ? 'víkendové, dobrovolné' : '';
+    $('#questList').innerHTML = q.list.map(it => {
+      const [t, need] = QUESTS[it.id], ok = it.n >= need;
+      return `<li class="${ok ? 'ok' : ''}"><span class="qk">${ok ? '✓' : ''}</span><span class="qt">${esc(t)}${need > 1 && !ok ? ` <span class="small muted">${it.n}/${need}</span>` : ''}</span>${need > 1 && !ok ? `<span class="qbar"><i style="width:${Math.round(it.n / need * 100)}%"></i></span>` : ''}</li>`;
+    }).join('');
+    const n = data.chests || 0;
+    $('#chestIco').innerHTML = CHEST();
+    $('#chestTxt').textContent = n ? (n === 1 ? 'Truhla je připravená!' : `Máš ${n} truhly k otevření!`) : q.done ? 'Truhla dnes otevřená' : 'Truhla za splněné úkoly';
+    $('#chestSub').textContent = n ? 'Uvnitř je kuriozita do sbírky a bonusové XP.' : q.done ? 'Zítra čekají nové úkoly.' : 'Splň všechny tři úkoly a truhla se odemkne.';
+    $('#chestBtn').hidden = !n;
+    $('#questPanel .chestrow').classList.toggle('ready', !!n);
+    const got = data.items || {}, cnt = ITEMS.filter(i => got[i[0]]).length;
+    $('#collCount').textContent = `${cnt} z ${ITEMS.length}`;
+    $('#collGrid').innerHTML = ITEMS.map(i => `<div class="it ${got[i[0]] ? i[2] : 'no'}" title="${got[i[0]] ? esc(i[1] + ' – ' + i[5]) : 'Zatím neobjeveno'}">${itemSvg(i)}${got[i[0]] > 1 ? `<em>${got[i[0]]}×</em>` : ''}</div>`).join('');
+    $('#collInfo').textContent = cnt ? 'Najeď myší na předmět a dozvíš se jeho příběh.' : 'Kuriozity padají z truhel za splněné denní úkoly a dokončené části trasy.';
+  }
+  function roll() {
+    const x = Math.random(), rar = x < .1 ? 'l' : x < .4 ? 'v' : 'b', got = data.items || {};
+    let pool = ITEMS.filter(i => i[2] === rar), fresh = pool.filter(i => !got[i[0]]);
+    if (!fresh.length) fresh = ITEMS.filter(i => !got[i[0]]);
+    return Math.random() < .85 && fresh.length ? rnd(fresh) : rnd(pool);
+  }
+  function open() {
+    if (!(data.chests > 0)) return;
+    const it = roll();
+    data.chests--; data.items = data.items || {}; data.items[it[0]] = (data.items[it[0]] || 0) + 1;
+    const bonus = it[2] === 'l' ? 50 : it[2] === 'v' ? 30 : 20;
+    data.xp += bonus; dayRec(today()).xp += bonus;
+    save();
+    const a = $('#chestAnim'), l = $('#loot');
+    a.innerHTML = CHEST(); a.className = 'chestanim'; l.hidden = true; $('#chestClose').hidden = true;
+    $('#chestModal').hidden = false;
+    setTimeout(() => a.classList.add('shake'), 150);
+    setTimeout(() => { a.classList.remove('shake'); a.classList.add('open'); Snd.win(); if (it[2] === 'l') Eggs.firewall(1600); }, 1550);
+    setTimeout(() => {
+      l.innerHTML = `<div class="ico">${itemSvg(it)}</div><span class="rar ${RAR[it[2]][1]}">${RAR[it[2]][0]}</span><b>${esc(it[1])}</b><p>${esc(it[5])}</p><p class="small muted">+${bonus} XP</p>`;
+      l.hidden = false; $('#chestClose').hidden = false; $('#chestClose').focus();
+    }, 1850);
+    Badges.check();
+  }
+  $('#chestBtn').onclick = open;
+  $('#chestClose').onclick = () => { $('#chestModal').hidden = true; renderHome(); if (data.chests > 0) setTimeout(() => Actors.say('ramm', 'A ještě jedna truhla čeká!', 4000), 400); };
+  return {render, onFinish, todayQuests, give(n = 1) { data.chests = (data.chests || 0) + n; save(); }};
+})();
+
+/* ---------- zamrzlý metalový kotel (série se přerušila) ---------- */
+const Kettle = (() => {
+  const SVG = `<svg viewBox="0 0 80 64"><path d="M10 26h60l-6 30c-1 4-4 6-8 6H24c-4 0-7-2-8-6Z" fill="#5a5e68" stroke="#2b2b30" stroke-width="2"/><ellipse cx="40" cy="26" rx="30" ry="7" fill="#bfe3ff" stroke="#7fb6e6" stroke-width="2"/><path d="M14 30l2 8 2-8M24 32l2 10 2-10M50 32l2 9 2-9M62 30l2 7 2-7" fill="#e6f5ff" stroke="#9cc9ee"/><path d="M22 22c4-4 10-4 14 0M44 20c4-3 9-3 12 1" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>${[12, 30, 52, 68].map((x, i) => `<text class="flake" x="${x}" y="10" font-size="9" fill="#9cc9ee" style="animation-delay:${i * .7}s">*</text>`).join('')}</svg>`;
+  return {
+    render() {
+      const el = $('#frozen'), st = streak();
+      if (st > 0) { if (data.stats.lastStreak !== st) { data.stats.lastStreak = st; save(); } el.hidden = true; return; }
+      if ((data.stats.lastStreak || 0) >= 2 && !practiced(today()) && !data.demo) {
+        el.hidden = false; el.classList.remove('thaw');
+        el.innerHTML = `${SVG}<div><b>Metalový kotel zamrzl.</b><div class="small muted">Série ${data.stats.lastStreak} ${dny(data.stats.lastStreak)} skončila. Žádný trest – jedno cvičení a kotel se zase rozpálí.</div></div>`;
+        data.stats.wasFrozen = true;
+      } else el.hidden = true;
+    },
+    thawIfNeeded() {
+      if (!data.stats.wasFrozen) return;
+      data.stats.wasFrozen = false; data.stats.lastStreak = 0; save();
+      setTimeout(() => { Eggs.firewall(2000); Actors.say('ramm', 'Kotel zase hoří! Nová série začíná právě teď.', 6000); }, 900);
+    }
+  };
+})();
+
+/* ---------- online záloha (Supabase) ---------- */
+const Cloud = (() => {
+  const URL_ = 'https://yhjaaxtafyvjtqidhdvt.supabase.co/rest/v1/saves', KEY = 'sb_publishable_WQsjMhRDUaDZdytbwsQBFw_U74mSSLn';
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let timer = 0, busy = false;
+  const hdr = code => ({apikey: KEY, 'x-save-code': code, 'Content-Type': 'application/json'});
+  function newCode() { const r = crypto.getRandomValues(new Uint8Array(16)); let s = 'METAL'; for (let i = 0; i < 16; i++) { if (i % 4 === 0) s += '-'; s += A[r[i] % A.length]; } return s; }
+  const norm = c => (c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^METAL/, '').replace(/(.{4})(?=.)/g, '$1-').replace(/^/, 'METAL-');
+  function ensure() {
+    if (!pid || data.demo) return null;
+    if (!data.cloud || !data.cloud.code) { data.cloud = {code: newCode(), last: 0}; lsSet(STORE + ':' + pid, JSON.stringify(data)); }
+    return data.cloud.code;
+  }
+  async function push() {
+    const code = ensure(); if (!code || busy || !navigator.onLine) return;
+    busy = true;
+    try {
+      const r = await fetch(URL_, {method: 'POST', headers: Object.assign(hdr(code), {Prefer: 'resolution=merge-duplicates,return=minimal'}),
+        body: JSON.stringify({code, name: (data.settings.name || '').slice(0, 40), data})});
+      if (r.ok) { data.cloud.last = Date.now(); lsSet(STORE + ':' + pid, JSON.stringify(data)); renderUi(); }
+    } catch (e) {}
+    busy = false;
+  }
+  async function fetchCode(code) {
+    const r = await fetch(`${URL_}?select=name,data,updated_at&code=eq.${encodeURIComponent(code)}`, {headers: hdr(code)});
+    if (!r.ok) throw new Error('net');
+    const j = await r.json();
+    return j[0] || null;
+  }
+  async function pullNewer() {
+    const code = ensure(); if (!code || !navigator.onLine) return;
+    try {
+      const row = await fetchCode(code);
+      if (row && row.data && (row.data.savedAt || 0) > (data.savedAt || 0) + 2000) {
+        const keep = pid;
+        lsSet(STORE + ':' + keep, JSON.stringify(row.data));
+        data = load(keep); applyTheme(); if (view() === 'home') renderHome();
+      } else if (!row || (data.savedAt || 0) > (row.data && row.data.savedAt || 0)) push();
+    } catch (e) {}
+  }
+  function schedule() { if (!pid || data.demo) return; clearTimeout(timer); timer = setTimeout(push, 6000); }
+  async function restore(input) {
+    const code = norm(input);
+    if (code.length < 20) { alert('Kód zálohy má tvar METAL-XXXX-XXXX-XXXX-XXXX. Zkontroluj ho prosím.'); return false; }
+    let row;
+    try { row = await fetchCode(code); } catch (e) { alert('Teď se nepodařilo spojit s online zálohou. Zkus to prosím za chvíli.'); return false; }
+    if (!row) { alert('Zálohu s tímto kódem jsem nenašel. Zkontroluj, jestli je kód opsaný správně.'); return false; }
+    const name = row.data.settings && row.data.settings.name || row.name || 'Hráčka';
+    let pr = profiles.list.find(x => x.name.toLowerCase() === name.toLowerCase());
+    if (pr && !confirm(`Na tomto počítači už je hráčka „${name}“. Nahradit její postup tím z online zálohy?`)) return false;
+    if (!pr) { pr = {id: 'p' + Date.now().toString(36) + rint(1000), name}; profiles.list.push(pr); }
+    row.data.cloud = {code, last: Date.now()};
+    lsSet(STORE + ':' + pr.id, JSON.stringify(row.data));
+    profiles.last = pr.id; saveProfiles();
+    useProfile(pr.id);
+    return true;
+  }
+  function renderUi() {
+    const on = !!(pid && !data.demo), code = on && data.cloud && data.cloud.code;
+    $('#cloudCode').hidden = $('#cloudCopy').hidden = $('#cloudNow').hidden = !code;
+    if (code) $('#cloudCode').textContent = code;
+    $('#cloudInfo').textContent = data.demo ? 'V demu se nic nezálohuje.' : code
+      ? `Postup se po každém cvičení sám zálohuje online. Tento kód si někam opiš – na jiném počítači s ním postup obnovíš.${data.cloud.last ? ' Naposledy zálohováno ' + new Date(data.cloud.last).toLocaleString('cs-CZ', {day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit'}) + '.' : ''}`
+      : 'Online záloha se zapne sama po prvním cvičení.';
+  }
+  $('#cloudCopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(data.cloud.code).then(() => { $('#cloudCopy').textContent = 'Zkopírováno'; setTimeout(() => { $('#cloudCopy').textContent = 'Zkopírovat kód'; }, 1800); }); };
+  $('#cloudNow').onclick = () => push();
+  const ask = async () => { const c = prompt('Opiš kód zálohy (METAL-XXXX-XXXX-XXXX-XXXX):'); if (c && await restore(c)) { $('#splash').hidden = true; spNew = false; enterApp(); } };
+  $('#cloudRestore').onclick = ask;
+  $('#spRestore').onclick = ask;
+  addEventListener('online', () => schedule());
+  return {schedule, pullNewer, renderUi, push, norm};
+})();
+window.Cloud = Cloud;
+
+/* ---------- diplom ---------- */
+function finaleDone() { return UNITS.find(u => u.t === 'Finále').nodes.every(nodeDone); }
+function openDiploma() {
+  const s = data.settings, name = data.demo ? 'Demo' : s.name || 'Hráčka';
+  const good = data.history.filter(h => h.acc >= 95 && h.cpm > 0 && h.cpm < 900);
+  const best = good.length ? Math.max(...good.map(h => h.cpm)) : 0;
+  const last = data.history.slice(0, 20), avgAcc = last.length ? Math.round(last.reduce((a, h) => a + h.acc, 0) / last.length) : 0;
+  const days = Object.values(data.days).filter(d => d.ex > 0).length;
+  const stars = Object.values(data.concerts).reduce((a, c) => a + (c.stars || 0), 0);
+  const rk = rankOf(data.xp).name, dt = new Date().toLocaleDateString('cs-CZ', {day: 'numeric', month: 'long', year: 'numeric'});
+  const badges = BADGES.filter(b => data.badges[b.id]), items = ITEMS.filter(i => (data.items || {})[i[0]]);
+  const w = window.open('', '_blank');
+  if (!w) { alert('Prohlížeč zablokoval nové okno. Povol prosím vyskakovací okna pro tuto stránku.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Diplom – Metal všemi deseti</title><style>
+  @page{size:A4;margin:12mm}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1b1b1f;background:#eee}
+  .pg{width:186mm;min-height:270mm;margin:10px auto;background:#fffdf7;box-sizing:border-box;padding:16mm 14mm;position:relative;page-break-after:always;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+  .pg:last-child{page-break-after:auto}
+  .frame{position:absolute;inset:6mm;border:3px double #8a4a1c;border-radius:6px;pointer-events:none}
+  .frame:after{content:'';position:absolute;inset:4mm;border:1px solid #c9a24a}
+  h1{font-size:44pt;margin:6mm 0 0;text-align:center;letter-spacing:.12em;color:#8a1a0a;font-variant:small-caps}
+  .app{text-align:center;font:700 13pt Arial,sans-serif;letter-spacing:.3em;color:#c0392b;margin-top:2mm}
+  .who{text-align:center;font-size:30pt;margin:14mm 0 4mm;font-style:italic;border-bottom:1px solid #c9a24a;padding-bottom:3mm}
+  .txt{text-align:center;font-size:14pt;line-height:1.6;margin:0 12mm}
+  .flame,.xhat,.lid,.xbow{display:none}
+  .stats{display:flex;justify-content:center;gap:3mm;margin:12mm 0;font-family:Arial,sans-serif}
+  .stats div{text-align:center;min-width:24mm}.stats b{display:block;font-size:22pt;color:#8a1a0a}.stats span{font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:#666}
+  .sig{display:flex;justify-content:space-around;margin-top:16mm;font-family:Arial,sans-serif;font-size:10pt;text-align:center}
+  .sig svg{width:28mm;height:36mm;display:block;margin:0 auto}.sig .ln{border-top:1px solid #333;padding-top:2mm;width:55mm}
+  .date{text-align:center;font:10pt Arial,sans-serif;color:#555;margin-top:8mm}
+  h2{font:700 16pt Arial,sans-serif;color:#8a1a0a;margin:2mm 0 4mm;letter-spacing:.06em}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;font:9pt Arial,sans-serif;text-align:center}
+  .grid svg{width:16mm;height:16mm;display:block;margin:0 auto 1mm}
+  .items{grid-template-columns:repeat(4,1fr)}
+  .items div{border:1px solid #e3d9c6;border-radius:4px;padding:2mm}.items small{display:block;color:#777;font-size:7.5pt;margin-top:1mm}
+  .bar{position:fixed;top:10px;right:10px;font:14px Arial,sans-serif}.bar button{padding:8px 16px;font-size:14px;border-radius:8px;border:0;background:#c0392b;color:#fff;cursor:pointer}
+  @media print{body{background:#fff}.pg{margin:0;box-shadow:none;width:auto;min-height:auto;height:270mm}.bar{display:none}}
+  </style></head><body>
+  <div class="bar"><button onclick="print()">Vytisknout / uložit jako PDF</button></div>
+  <div class="pg"><div class="frame"></div>
+    <div class="app">METAL VŠEMI DESETI</div>
+    <h1>Diplom</h1>
+    <div class="txt" style="margin-top:8mm">se uděluje</div>
+    <div class="who">${esc(name)}</div>
+    <div class="txt">za zvládnutí psaní všemi deseti na české klávesnici,<br>za odvahu na pódiu, trpělivost s háčky a čárkami<br>a za péči o Axel a Caspera.</div>
+    <div class="stats"><div><b>${best}</b><span>úhozů/min<br>nejlepší</span></div><div><b>${avgAcc} %</b><span>přesnost</span></div><div><b>${data.xp}</b><span>XP</span></div><div><b>${days}</b><span>dní psaní</span></div><div><b>${stars}</b><span>hvězd<br>z koncertů</span></div></div>
+    <div class="txt">Dosažená hodnost: <b>${esc(rk)}</b></div>
+    <div class="sig"><div>${mascotSVG(false)}<div class="ln">Ramm<br>kytara a pyrotechnika</div></div><div>${mascotSVG(true)}<div class="ln">Stein<br>bubny a přísnost</div></div></div>
+    <div class="date">V Praze dne ${dt}</div>
+  </div>
+  <div class="pg"><div class="frame"></div>
+    <h2>Odznaky (${badges.length} z ${BADGES.length})</h2>
+    <div class="grid">${badges.map(b => `<div>${Badges.medal(b, true)}${esc(b.n)}</div>`).join('') || '<div>Zatím žádné</div>'}</div>
+    <h2 style="margin-top:8mm">Sbírka kuriozit (${items.length} z ${ITEMS.length})</h2>
+    <div class="grid items">${items.map(i => `<div>${itemSvg(i)}<b>${esc(i[1])}</b><small>${esc(i[5])}</small></div>`).join('') || '<div>Zatím prázdná</div>'}</div>
+  </div></body></html>`);
+  w.document.close();
+}
+$('#dipBtn').onclick = () => { if (finaleDone() || data.demo) openDiploma(); };
+
 /* ---------- výběr webů ---------- */
 const SOURCES = [
   ['Věda a technika', [['21stoleti', '21. století'], ['vtm', 'VTM'], ['vedator', 'Vědátor'], ['osel', 'Osel.cz'], ['technet', 'Technet'], ['abc', 'ABC'], ['rozhlasveda', 'iROZHLAS Věda']]],
@@ -3823,10 +4200,10 @@ const Install = (() => {
       <div class="dwin"><div class="dbar"><span class="dots"><i></i><i></i><i></i></span>
         <div class="durl">${LOCK}<span class="u">zirk0n.github.io/psani</span><span class="dinst">${INST}</span></div>
         <span class="dmenu">${MENU[b]}</span></div>
-        <div class="dpage">${LOGO}<span class="t">Psaní všemi deseti</span></div></div>
+        <div class="dpage">${LOGO}<span class="t">Metal všemi deseti</span></div></div>
       <div class="ddrop" id="dDrop"></div>
       <div class="ddlg" id="dDlg"></div>
-      <div class="dshort" id="dShort">${LOGO}Psaní všemi deseti</div>
+      <div class="dshort" id="dShort">${LOGO}Metal všemi deseti</div>
       <div class="dghost" id="dGhost">${LOGO}</div>
       <div class="dtask"><i></i><i></i><i></i><span class="me" id="dMe">${LOGO}</span></div>
       <div class="dcap" id="dCap"></div>
@@ -3851,7 +4228,7 @@ const Install = (() => {
       cap('Najdi ikonu instalace v adresním řádku');
       T(() => cursorTo(at(q('.dinst'))), 500);
       T(() => { q('.dinst').classList.add('hl'); click(); }, 1500);
-      T(() => { const g = q('#dDlg'); g.innerHTML = `<b>Nainstalovat aplikaci?</b><div class="row2">${LOGO}<span>Psaní všemi deseti<br><small>zirk0n.github.io</small></span></div><div class="bt"><span>Zrušit</span><span class="p">Nainstalovat</span></div>`; g.classList.add('on'); cap('Potvrď Nainstalovat'); }, 1800);
+      T(() => { const g = q('#dDlg'); g.innerHTML = `<b>Nainstalovat aplikaci?</b><div class="row2">${LOGO}<span>Metal všemi deseti<br><small>zirk0n.github.io</small></span></div><div class="bt"><span>Zrušit</span><span class="p">Nainstalovat</span></div>`; g.classList.add('on'); cap('Potvrď Nainstalovat'); }, 1800);
       T(() => cursorTo(at(q('#dDlg .p'))), 2600);
       T(() => click(), 3500);
       T(() => { q('#dDlg').classList.remove('on'); q('.dinst').classList.remove('hl'); q('.dwin').classList.add('app'); q('#dMe').classList.add('on'); cap('Hotovo – psaní má vlastní okno a ikonu'); }, 3700);
@@ -3869,7 +4246,7 @@ const Install = (() => {
       T(() => { cursorTo(at(q('#dDrop .pick'))); cap('Vyber Přidat do Docku…'); }, 2000);
       T(() => { q('#dDrop .pick').classList.add('sel'); click(); }, 2900);
       T(() => { q('#dDrop').classList.remove('on'); q('.m-file').classList.remove('sel');
-        const g = q('#dDlg'); g.innerHTML = `<b>Přidat do Docku</b><div class="row2">${LOGO}<span>Psaní všemi deseti</span></div><div class="bt"><span>Zrušit</span><span class="p">Přidat</span></div>`; g.classList.add('on'); cap('Potvrď Přidat'); }, 3200);
+        const g = q('#dDlg'); g.innerHTML = `<b>Přidat do Docku</b><div class="row2">${LOGO}<span>Metal všemi deseti</span></div><div class="bt"><span>Zrušit</span><span class="p">Přidat</span></div>`; g.classList.add('on'); cap('Potvrď Přidat'); }, 3200);
       T(() => cursorTo(at(q('#dDlg .p'))), 3800);
       T(() => click(), 4600);
       T(() => { q('#dDlg').classList.remove('on'); q('#dMe').classList.add('on'); q('.dwin').classList.add('app'); cap('Hotovo – ikona je v Docku'); }, 4800);
@@ -3973,7 +4350,7 @@ function enterApp() {
 function startDemo() {
   const theme = data.settings.mode;
   pid = ''; data = defaults();
-  Object.assign(data, {demo: true, catsFound: true});
+  Object.assign(data, {demo: true, catsFound: true, chests: 3});
   data.settings.name = 'Demo'; data.settings.mode = theme;
   document.body.classList.add('demomode');
   applyTheme(); Weather.apply();
@@ -4419,6 +4796,9 @@ function finish() {
   if (mode.type === 'article') data.stats.articles = (data.stats.articles || 0) + 1;
   if (mode.type === 'concert' && mode.played && stars) { data.stats.genres = data.stats.genres || {}; data.stats.genres[mode.played] = 1; }
   Fade.stop(); Breaks.add(ms);
+  Loot.onFinish({type: mode.type, acc, stars, xp, correct: ex.correct, wrong: ex.wrong, maxRun: ex.maxRun, len: lastExText.length, pass: acc >= need});
+  if (nodeCompleted && mode.node != null) { const u = UNITS.find(u => u.nodes.includes(PATH[mode.node])); if (u && u.nodes.every(nodeDone)) { Loot.give(1); setTimeout(() => Actors.say('ramm', `Celá část „${u.t}“ je hotová! Za odměnu je na přehledu truhla.`, 7000), 3000); } }
+  Kettle.thawIfNeeded();
   save();
   setTimeout(() => Music.stop(), stars ? 1500 : 0);
   setTimeout(() => Badges.check({type: mode.type, special: !!mode.special, stars, cpm, acc, wrong: ex ? ex.wrong : 1, len: lastExText.length, game: gres}), 1200);
@@ -4563,6 +4943,7 @@ if (/[?&]demo\b/.test(location.search)) { history.replaceState(null, '', locatio
 else showSplash();
 loadNews();
 Weather.apply(); Weather.fetchNow(); renderMute(); Eggs.bind(); Tracks.load();
+if (pid && !data.demo) Cloud.pullNewer();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').then(() => { if (data.settings.notify) registerPeriodic(); }).catch(() => {});
 }
