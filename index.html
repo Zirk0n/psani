@@ -607,6 +607,20 @@ body.g-funk .ptitle{color:#ff5fb3!important}
 .dipprog{display:flex;align-items:center;gap:10px;margin:6px 0}.dipbar{flex:1;height:10px;border-radius:6px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
 .dipbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#e8a33c,#c0392b);transition:width .6s}
 .dipprog b{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.kmap{container-type:inline-size;margin:10px 0 6px}.kmrow{display:flex}
+.km{--w:1;width:calc(100cqw / 15 * var(--w) - 3px);height:calc(100cqw / 15 - 3px);margin:1.5px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-weight:600;font-size:calc(100cqw / 15 * .42);line-height:1;font-family:inherit;background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);cursor:pointer;padding:0}
+.km.lbl{cursor:default;opacity:.45}.km.nd{color:var(--muted)}
+.km.sel{outline:2px solid var(--text);outline-offset:1px}
+.km.heat{background:hsl(var(--hh) 72% 52% / .78);color:#16161a;border-color:hsl(var(--hh) 60% 40% / .5)}
+.kmleg{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.kmleg i{flex:0 0 90px;height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(130 72% 52%),hsl(60 72% 52%),hsl(0 72% 52%))}
+.kmleg em{font-style:normal;margin-left:auto;display:flex;align-items:center;gap:5px}.kmleg em b{width:12px;height:12px;border-radius:3px;background:color-mix(in srgb,var(--text) 7%,transparent);border:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+#kmInfo{min-height:1.3em;margin-bottom:6px}
+.certs{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.cert{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--text) 5%,transparent);border:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+.cert .nm{flex:1;font-weight:600;font-size:.92rem}.cert .nm small{display:block;font-weight:400;color:var(--muted)}
+.cert.off{opacity:.6}
 .cloudwarn{font-size:.88rem;color:#c0392b;margin:4px 0 6px}
 .codecard{max-width:520px}.codecard .cloudcode{font-size:1.5rem;padding:16px}
 .cloudcode{font:700 1.25rem ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:10px;margin:8px 0;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);user-select:all}
@@ -796,10 +810,16 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <div class="chestrow"><span id="chestIco"></span><div><b id="chestTxt"></b><div class="small muted" id="chestSub"></div></div><button class="btn ember" id="chestBtn" hidden>Otevřít truhlu</button></div>
         </div>
         <div class="panel glass" id="reviewPanel" hidden>
-          <h2>Doporučené opakování</h2>
-          <div class="small muted">Tahle písmena ti dělají potíže nebo je píšeš pomaleji:</div>
-          <div class="weak-keys" id="weakKeys"></div>
-          <button class="btn" id="reviewBtn">Procvičit je</button>
+          <h2>Mapa tvých kláves</h2>
+          <div class="small muted">Barva ukazuje, jak ti které písmeno jde. Klikni na klávesu a dozvíš se víc.</div>
+          <div class="kmap" id="kmap"></div>
+          <div class="kmleg"><span>jde samo</span><i></i><span>zlobí</span><em><b></b>málo dat</em></div>
+          <div class="small" id="kmInfo"></div>
+          <div id="weakWrap">
+            <div class="small muted">Nejvíc teď zlobí:</div>
+            <div class="weak-keys" id="weakKeys"></div>
+            <button class="btn" id="reviewBtn">Procvičit je</button>
+          </div>
         </div>
         <div class="panel glass xmas-only" id="xmasPanel">
           <h2>Vánoční speciál</h2>
@@ -820,6 +840,9 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <div class="dipprog" id="dipProg"><div class="dipbar"><i id="dipFill"></i></div><b id="dipPct">0 %</b></div>
           <div class="small muted" id="dipInfo"></div>
           <p><button class="btn ember" id="dipBtn">Zobrazit diplom</button></p>
+          <h3>Osvědčení za části</h3>
+          <div class="small muted">Za každou dokončenou část trasy dostaneš menší osvědčení na půl stránky.</div>
+          <div class="certs" id="certList"></div>
         </div>
         <div class="panel glass" id="newsPanel" hidden>
           <h2>Čtení z webu</h2>
@@ -2775,14 +2798,15 @@ function renderHome() {
   $('#continueBtn').onclick = () => openNode(allDone ? PATH.findIndex(n => n.kind === 'lesson' && n.i === 22) : cur);
   renderPath();
   const weak = weakKeys(6);
-  $('#reviewPanel').hidden = !weak.length;
+  $('#reviewPanel').hidden = !KeyMap.render();
+  $('#weakWrap').hidden = !weak.length;
   $('#weakKeys').innerHTML = weak.map(c => `<span class="cap">${esc(c.toUpperCase())}</span>`).join('');
   $('#reviewBtn').onclick = () => startMode({type: 'review', keys: weak});
   $('#catsPanel').hidden = !data.catsFound;
   Badges.render(); renderSpark(); renderSources(); renderMute(); renderMusicSrc(); Loot.render(); Kettle.render(); Cloud.renderUi(); setTimeout(Cloud.warn, 900);
   const fd = finaleDone() || data.demo, dp = data.demo ? 100 : diplomaPct();
   $('#dipFill').style.width = dp + '%'; $('#dipPct').textContent = dp + ' %';
-  $('#dipBtn').disabled = !fd;
+  $('#dipBtn').disabled = !fd; renderCerts();
   $('#dipInfo').textContent = fd ? 'Diplom s tvými výsledky, odznaky a sbírkou. Dá se vytisknout nebo uložit jako PDF.' : 'Diplom získáš po dokončení části Finále. Ukazatel výše říká, kolik cesty už máš za sebou. Další strany diplomu ukážou odznaky a sbírku kuriozit.';
   $('#setFade').checked = s.fade; $('#setBreaks').checked = s.breaks; $('#setWfx').checked = s.weatherFx;
   $('#setCity').value = s.city ? s.city.name : '';
@@ -4125,6 +4149,107 @@ function openDiploma() {
 }
 $('#dipBtn').onclick = () => { if (finaleDone() || data.demo) openDiploma(); };
 
+/* ---------- osvědčení za části ---------- */
+const CERT_UNITS = () => UNITS.filter(u => u.t !== 'Finále');
+function unitPct(u) { return Math.floor(u.nodes.filter(nodeDone).length / u.nodes.length * 100); }
+function renderCerts() {
+  $('#certList').innerHTML = CERT_UNITS().map((u, i) => {
+    const pc = unitPct(u), ok = pc === 100 || data.demo, when = (data.unitDone || {})[u.t];
+    const sub = ok ? (when ? 'Získáno ' + new Date(when).toLocaleDateString('cs-CZ') : 'Získáno') : `Hotovo ${pc} %`;
+    return `<div class="cert${ok ? '' : ' off'}"><div class="nm">${esc(u.t)}<small>${sub}</small></div>${ok ? `<button class="btn small" data-cert="${i}">Zobrazit</button>` : ''}</div>`;
+  }).join('');
+  $('#certList').querySelectorAll('[data-cert]').forEach(b => b.onclick = () => openCert(CERT_UNITS()[+b.dataset.cert], +b.dataset.cert));
+}
+function openCert(u, idx) {
+  const name = data.demo ? 'Demo' : data.settings.name || 'Hráčka';
+  const when = (data.unitDone || {})[u.t], dt = new Date(when || Date.now()).toLocaleDateString('cs-CZ', {day: 'numeric', month: 'long', year: 'numeric'});
+  const conc = u.nodes.filter(n => n.kind === 'concert'), stars = conc.reduce((a, n) => a + ((data.concerts[n.i] || {}).stars || 0), 0);
+  const les = u.nodes.filter(n => n.kind === 'lesson').map(n => data.lessons[n.i]).filter(r => r && r.last);
+  const speed = les.length ? Math.max(...les.map(r => r.last.cpm)) : 0;
+  const pet = [() => catSit('axel'), () => catSit('casper'), () => dogSit()][idx % 3](), petName = ['Axel', 'Casper', 'Arrow'][idx % 3];
+  const stats = [[u.nodes.length, 'zastávek na trase'], ...(conc.length ? [[stars + ' z ' + conc.length * 3, 'hvězd z koncertů']] : []), ...(speed ? [[speed, 'úhozů/min v lekcích']] : [])];
+  const w = window.open('', '_blank');
+  if (!w) { alert('Prohlížeč zablokoval nové okno. Povol prosím vyskakovací okna pro tuto stránku.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Osvědčení – ${esc(u.t)}</title><style>
+  @page{size:A5 landscape;margin:0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1b1b1f;background:#e9e6df}
+  .pg{width:210mm;height:148mm;margin:12px auto;background:#fffdf7;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+  .frame{position:absolute;inset:7mm;border:2px double #8a4a1c;border-radius:5px}.frame:after{content:'';position:absolute;inset:2.5mm;border:1px solid #c9a24a}
+  .in{position:absolute;inset:13mm 15mm;display:grid;grid-template-columns:1fr 38mm;gap:6mm;align-items:center;transform-origin:top center}
+  .flame,.xhat,.lid,.xbow,.zzz,.closed,.snack,.mopen,.gpaw,.tongue,.slipper{display:none}
+  .app{font:700 9pt Arial,sans-serif;letter-spacing:.3em;color:#c0392b}
+  h1{font-size:28pt;margin:2mm 0 1mm;color:#8a1a0a;font-variant:small-caps;letter-spacing:.08em}
+  .part{font:700 14pt Arial,sans-serif;color:#1b1b1f;margin-bottom:5mm}
+  .who{font-size:22pt;font-style:italic;border-bottom:1px solid #c9a24a;padding-bottom:1.5mm;margin:3mm 0;overflow-wrap:anywhere}
+  .txt{font-size:11pt;line-height:1.5}
+  .stats{display:flex;gap:8mm;margin:5mm 0 4mm;font-family:Arial,sans-serif}.stats b{display:block;font-size:16pt;color:#8a1a0a}.stats span{font-size:7.5pt;text-transform:uppercase;letter-spacing:.06em;color:#666}
+  .date{font:9pt Arial,sans-serif;color:#555}
+  .side{text-align:center;font:8.5pt Arial,sans-serif}.side svg{display:block;margin:0 auto}
+  .side .mas svg{width:30mm;height:37mm}.side .catsvg{width:24mm;height:29mm}.side .dogsvg{width:27mm;height:32mm}
+  .ln{border-top:1px solid #333;padding-top:1.5mm;margin:1mm 2mm 4mm}
+  .bar{position:fixed;top:10px;right:10px;font:14px Arial,sans-serif}.bar button{padding:8px 16px;font-size:14px;border-radius:8px;border:0;background:#c0392b;color:#fff;cursor:pointer}
+  @media print{body{background:#fff}.pg{margin:0;box-shadow:none}.bar{display:none}}
+  </style></head><body>
+  <div class="bar"><button onclick="print()">Vytisknout / uložit jako PDF</button></div>
+  <div class="pg"><div class="frame"></div><div class="in">
+    <div>
+      <div class="app">METAL VŠEMI DESETI</div>
+      <h1>Osvědčení</h1>
+      <div class="part">${UNITS.indexOf(u) + 1}. část: ${esc(u.t)}</div>
+      <div class="txt">Tímto potvrzujeme, že</div>
+      <div class="who">${esc(name)}</div>
+      <div class="txt">úspěšně prošla celou částí „${esc(u.t)}“. ${esc(u.d)}</div>
+      <div class="stats">${stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+      <div class="date">V Praze dne ${dt}</div>
+    </div>
+    <div class="side"><div class="mas">${mascotSVG(idx % 2 === 1)}</div><div class="ln">${idx % 2 ? 'Stein' : 'Ramm'}</div>${pet}<div class="ln">${petName}, ${idx % 3 ? 'svědek' : 'svědkyně'}</div></div>
+  </div></div>
+  <script>function fit(){const el=document.querySelector('.in');el.style.transform='';const h=el.scrollHeight,l=el.clientHeight;if(h>l+1)el.style.transform='scale('+(l/h).toFixed(3)+')';}fit();addEventListener('load',fit);<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+/* ---------- mapa kláves ---------- */
+const KeyMap = (() => {
+  let sel = null, stat = {};
+  function compute() {
+    const rows = Object.entries(data.keys).filter(([, r]) => r.n > 0);
+    const tAll = rows.reduce((a, [, r]) => a + r.t, 0), nAll = rows.reduce((a, [, r]) => a + r.tn, 0), avg = nAll ? tAll / nAll : 0;
+    stat = {};
+    for (const row of LAYOUT.slice(0, 4)) for (const k of row) {
+      if (k[4] !== undefined) continue;
+      const parts = [data.keys[k[0]], /\d/.test(k[1]) ? data.keys[k[1]] : null].filter(Boolean);
+      const n = parts.reduce((a, r) => a + r.n, 0), e = parts.reduce((a, r) => a + r.e, 0), t = parts.reduce((a, r) => a + r.t, 0), tn = parts.reduce((a, r) => a + r.tn, 0);
+      const slow = avg && tn > 8 ? t / tn / avg - 1 : 0;
+      stat[k[0]] = {n, er: n ? e / n : 0, slow, score: n ? e / n * 4 + Math.max(0, slow) : 0};
+    }
+    return rows.reduce((a, [, r]) => a + r.n, 0);
+  }
+  function info(id) {
+    const st = stat[id], ch = /^[a-z]$/.test(id) ? id.toUpperCase() : id;
+    if (!st || st.n < 15) return `${ch}: zatím málo dat (${st ? st.n : 0} úhozů).`;
+    const pct = Math.round(st.er * 1000) / 10;
+    const sp = st.slow > .1 ? `píšeš ho o ${Math.round(st.slow * 100)} % pomaleji než průměr` : st.slow < -.1 ? `píšeš ho rychleji než průměr` : 'tempo v pořádku';
+    return `${ch}: ${pct.toLocaleString('cs-CZ')} % chyb z ${st.n} úhozů, ${sp}.`;
+  }
+  function render() {
+    if (compute() < 80) return false;
+    $('#kmap').innerHTML = LAYOUT.slice(0, 4).map(row => '<div class="kmrow">' + row.map(k => {
+      const w = k[3] || 1;
+      if (k[4] !== undefined) return `<span class="km lbl" style="--w:${w}"></span>`;
+      const st = stat[k[0]], lab = /^[a-z]$/.test(k[0]) ? k[0].toUpperCase() : k[0];
+      if (!st || st.n < 15) return `<button class="km nd${sel === k[0] ? ' sel' : ''}" data-k="${esc(k[0])}">${esc(lab)}</button>`;
+      const hh = Math.round(130 * (1 - Math.min(1, st.score / .6)));
+      return `<button class="km heat${sel === k[0] ? ' sel' : ''}" style="--hh:${hh}" data-k="${esc(k[0])}" title="${esc(info(k[0]))}">${esc(lab)}</button>`;
+    }).join('') + '</div>').join('');
+    $('#kmap').querySelectorAll('button').forEach(b => b.onclick = () => { sel = b.dataset.k; $('#kmInfo').textContent = info(sel); $('#kmap').querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); });
+    $('#kmInfo').textContent = sel ? info(sel) : '';
+    return true;
+  }
+  return {render};
+})();
+
 /* ---------- výběr webů ---------- */
 const SOURCES = [
   ['Věda a technika', [['21stoleti', '21. století'], ['vtm', 'VTM'], ['vedator', 'Vědátor'], ['osel', 'Osel.cz'], ['technet', 'Technet'], ['abc', 'ABC'], ['rozhlasveda', 'iROZHLAS Věda']]],
@@ -4851,7 +4976,7 @@ function finish() {
   if (mode.type === 'concert' && mode.played && stars) { data.stats.genres = data.stats.genres || {}; data.stats.genres[mode.played] = 1; }
   Fade.stop(); Breaks.add(ms);
   Loot.onFinish({type: mode.type, acc, stars, xp, correct: ex.correct, wrong: ex.wrong, maxRun: ex.maxRun, len: lastExText.length, pass: acc >= need});
-  if (nodeCompleted && mode.node != null) { const u = UNITS.find(u => u.nodes.includes(PATH[mode.node])); if (u && u.nodes.every(nodeDone)) { Loot.give(1); setTimeout(() => Actors.say('ramm', `Celá část „${u.t}“ je hotová! Za odměnu je na přehledu truhla.`, 7000), 3000); } }
+  if (nodeCompleted && mode.node != null) { const u = UNITS.find(u => u.nodes.includes(PATH[mode.node])); if (u && u.nodes.every(nodeDone)) { Loot.give(1); data.unitDone = data.unitDone || {}; if (!data.unitDone[u.t]) data.unitDone[u.t] = Date.now(); save(); setTimeout(() => Actors.say('ramm', u.t === 'Finále' ? 'Finále je hotové! Na přehledu čeká truhla a velký diplom.' : `Celá část „${u.t}“ je hotová! Na přehledu čeká truhla a nové osvědčení.`, 7000), 3000); } }
   Kettle.thawIfNeeded();
   save();
   setTimeout(() => Music.stop(), stars ? 1500 : 0);
