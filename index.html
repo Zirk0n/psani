@@ -502,6 +502,69 @@ body.demomode .toast{top:44px}
 .egglist li.got .eico{background:#f2b53a;color:#5a3a00}
 .egglist .how{margin-top:4px;padding:6px 9px;border-radius:10px;background:color-mix(in srgb,#f2b53a 22%,transparent)}
 .egglist .ebtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.gpick{max-width:760px;width:100%}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.gcard{position:relative;text-align:left;border:1px solid color-mix(in srgb,var(--gc) 45%,transparent);border-radius:16px;padding:12px 14px 12px 46px;cursor:pointer;font:inherit;color:inherit;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 22%,transparent),color-mix(in srgb,var(--gc) 6%,transparent));transition:transform .12s,box-shadow .12s}
+.gcard:hover,.gcard:focus{transform:translateY(-2px);box-shadow:0 8px 24px color-mix(in srgb,var(--gc) 40%,transparent);outline:none}
+.gcard.on{box-shadow:0 0 0 2px var(--gc)}
+.gcard i{position:absolute;left:14px;top:14px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--gc) 55%,color-mix(in srgb,var(--gc) 60%,#000))}
+.gcard b{display:block;font-size:1.02rem}.gcard span{display:block;font-size:.82rem;opacity:.75;margin-top:2px}
+.gcard em{position:absolute;right:10px;top:9px;font-style:normal;color:#f5b100;font-size:.85rem}
+.stg .gfx{display:none}
+.stg .gtint{fill:transparent;pointer-events:none}
+body.g-electronic .stg .lasers,body.g-dubstep .stg .lasers{display:inline}
+body.g-funk .stg .discoball{display:inline}
+body.g-punk .stg .graffiti{display:inline}
+body.g-electronic .stg .sticks,body.g-dubstep .stg .sticks,body.g-funk .stg .sticks{display:inline}
+body.g-industrial .stg .gears{display:inline}
+.stg .laser{transform-box:view-box;animation:lsweep 2.2s ease-in-out infinite alternate}
+.stg .laser.l1{animation-duration:1.7s;animation-direction:alternate-reverse}.stg .laser.l2{animation-duration:2.9s}
+@keyframes lsweep{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.stg .ball{transform-box:fill-box;transform-origin:50% 50%;animation:fan 6s linear infinite}
+.stg .spot{animation:spotmove 3s ease-in-out infinite alternate}
+@keyframes spotmove{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.stg .gstick{transform-box:fill-box;transform-origin:50% 100%;animation:wave .6s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.stg .gear{transform-box:fill-box;transform-origin:50% 50%;animation:fan 8s linear infinite}
+.stg .gear.r{animation-direction:reverse}
+body.g-electronic .stg .gtint{fill:#0a3a9a;opacity:.4}
+body.g-dubstep .stg .gtint{fill:#4a0a8a;opacity:.45}
+body.g-punk .stg .gtint{fill:#0a5a2a;opacity:.3}
+body.g-funk .stg .gtint{fill:#c0307a;opacity:.32}
+body.g-industrial .stg .gtint{fill:#3a3a40;opacity:.35}
+body.g-rock .stg .gtint{fill:#8a4a00;opacity:.18}
+body.g-electronic .stg .beam,body.g-electronic .flames i{filter:hue-rotate(170deg) saturate(1.6)}
+body.g-dubstep .stg .beam,body.g-dubstep .flames i{filter:hue-rotate(250deg) saturate(1.7)}
+body.g-punk .stg .beam,body.g-punk .flames i{filter:hue-rotate(85deg) saturate(1.4)}
+body.g-funk .stg .beam,body.g-funk .flames i{filter:hue-rotate(300deg) saturate(1.3) brightness(1.15)}
+body.g-industrial .stg .beam{filter:saturate(.5) brightness(1.1)}
+body.g-electronic .stg .gtr,body.g-dubstep .stg .gtr{filter:hue-rotate(190deg) saturate(1.6)}
+body.g-punk .stg .gtr{filter:hue-rotate(110deg)}
+body.g-funk .stg .gtr{filter:hue-rotate(310deg) brightness(1.2)}
+body.concert.g-electronic .textbox,body.concert.g-dubstep .textbox{background:linear-gradient(180deg,rgba(4,8,30,.94),rgba(14,10,52,.94))}
+body.concert.g-electronic .ch.done{background:linear-gradient(180deg,#9ff4ff,#22c3ff 55%,#7a3cff);-webkit-background-clip:text;background-clip:text}
+body.concert.g-dubstep .ch.done{background:linear-gradient(180deg,#d9a8ff,#a34bff 55%,#36e07a);-webkit-background-clip:text;background-clip:text}
+body.concert.g-punk .ch.done{background:linear-gradient(180deg,#d6ffb0,#2fd16b 55%,#ff3fa0);-webkit-background-clip:text;background-clip:text}
+body.concert.g-funk .textbox{background:linear-gradient(180deg,rgba(40,8,30,.92),rgba(70,20,40,.92))}
+body.concert.g-funk .ch.done{background:linear-gradient(180deg,#ffe0f0,#ff5fb3 55%,#ffb000);-webkit-background-clip:text;background-clip:text}
+body.concert.g-electronic .ch.cur,body.concert.g-dubstep .ch.cur{background:#7a3cff;box-shadow:0 0 12px rgba(122,60,255,.8)}
+body.concert.g-punk .ch.cur{background:#ff3fa0}
+body.concert.g-funk .ch.cur{background:#ff5fb3}
+body.g-electronic .ptitle,body.g-dubstep .ptitle{color:#7fe8ff!important}
+body.g-punk .ptitle{color:#2fd16b!important}
+body.g-funk .ptitle{color:#ff5fb3!important}
+.stg.wob svg{animation:wob .18s}
+@keyframes wob{30%{transform:translateX(-3px) scaleY(1.01)}70%{transform:translateX(3px)}}
+.rsongs{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.rsong{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:12px;padding:8px 12px;font:inherit;color:inherit;cursor:pointer;background:color-mix(in srgb,var(--gc,#ff7a1a) 16%,rgba(255,255,255,.35))}
+.rsong:hover{background:color-mix(in srgb,var(--gc,#ff7a1a) 30%,rgba(255,255,255,.45))}
+.rsong .gch{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--gc);color:#fff;white-space:nowrap}
+.rsong b{font-size:1rem;flex:1}.rsong .yt{font-size:.8rem;opacity:.7}
+.lvlpick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}
+.lvlpick button{border:1px solid color-mix(in srgb,var(--text) 18%,transparent);background:transparent;color:inherit;font:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}
+.lvlpick button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#spLevelInfo{min-height:2.4em;max-width:420px;margin:0 auto}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .demobar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;background:#f5a524;color:#3a2600;font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:0 0 12px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;gap:10px;align-items:center}
 body.demomode .demobar{display:flex}
@@ -751,6 +814,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <div class="small muted">Vymysli si vlastní koncertní level – název a text, který chceš psát v plamenech a s kytarou.</div>
           <input type="text" class="cin" id="mcTitle" maxlength="40" placeholder="Název koncertu">
           <textarea class="custom" id="mcText" rows="4" placeholder="Text koncertu"></textarea>
+          <label class="field"><span>Hudba</span><select id="mcGenre"></select></label>
           <button class="btn" id="mcSave">Uložit koncert</button>
           <ul class="rewards" id="mcList"></ul>
         </div>
@@ -844,8 +908,7 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
         <button class="btn primary" id="rArtOpen">Přečíst celý článek</button>
       </div>
       <div class="reward" id="rReward" hidden>
-        <div class="txt"><div class="small muted" id="rRewardWhy"></div><b id="rSong"></b></div>
-        <button class="btn ember" id="rPlay">Pustit na YouTube</button>
+        <div class="txt"><div class="small muted" id="rRewardWhy"></div><div class="rsongs" id="rSongs"></div></div>
       </div>
       <div class="ractions">
         <button class="btn primary" id="rNext">Pokračovat (Enter)</button>
@@ -865,6 +928,14 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="toast glass" id="toast" hidden></div>
+<div class="modal" id="genreModal" hidden>
+  <div class="card glass inst gpick">
+    <h2 id="gpTitle">Vyber si žánr</h2>
+    <div class="muted">Na postup dál stačí odehrát koncert v jednom žánru. Ostatní si můžeš pustit pro radost – pódium se pokaždé promění.</div>
+    <div class="ggrid" id="gpGrid"></div>
+    <p style="text-align:right;margin:12px 0 0"><button class="btn" id="gpClose">Zpět</button></p>
+  </div>
+</div>
 <div class="modal" id="eggModal" hidden>
   <div class="card glass inst eggs">
     <h2>Skrytá překvapení</h2>
@@ -907,6 +978,8 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
     <p id="spText"></p>
     <div class="plist" id="spList"></div>
     <input id="spNick" maxlength="20" placeholder="tvoje přezdívka" autocomplete="off" spellcheck="false" hidden>
+    <div class="lvlpick" id="spLevel" hidden><button data-l="0" class="on">Začínám od nuly</button><button data-l="1">Něco umím</button><button data-l="2">Píšu všemi deseti</button></div>
+    <div class="small muted" id="spLevelInfo" hidden></div>
     <button class="btn primary big" id="spGo">Na pódium</button>
     <div><button class="linkbtn" id="spNew" hidden>Přidat novou hráčku</button></div>
     <div><button class="linkbtn" id="spDemo">Jen se podívat – demo, vše odemčené, nic se neukládá</button></div>
@@ -1064,7 +1137,17 @@ const SONGS = [
   ['Mutter'],['Mein Herz brennt'],['Radio'],['Ausländer'],['Keine Lust'],['Mein Land'],['Seemann'],['Benzin'],
   ['Ich tu dir weh'],['Zick Zack'],['Asche zu Asche'],['Du riechst so gut']
 ];
-const songUrl = s => s[1] ? `https://www.youtube.com/watch?v=${s[1]}`
+const MORE_SONGS = [
+  ['industrial', 'Oomph!', 'Augen auf!'], ['industrial', 'Eisbrecher', 'Was ist hier los?'], ['industrial', 'Nine Inch Nails', 'Head Like a Hole'], ['industrial', 'KMFDM', 'Megalomaniac'],
+  ['metal', 'Metallica', 'Enter Sandman'], ['metal', 'Iron Maiden', 'The Trooper'], ['metal', 'Sabaton', 'Primo Victoria'], ['metal', 'System of a Down', 'Chop Suey!'], ['metal', 'Judas Priest', 'Painkiller'],
+  ['rock', 'AC/DC', 'Thunderstruck'], ['rock', 'Queen', 'We Will Rock You'], ['rock', 'Kabát', 'Pohoda'], ['rock', 'Lucie', 'Amerika'], ['rock', 'Deep Purple', 'Smoke on the Water'], ['rock', "Guns N' Roses", 'Welcome to the Jungle'],
+  ['punk', 'The Offspring', "The Kids Aren't Alright"], ['punk', 'Green Day', 'Basket Case'], ['punk', 'Ramones', 'Blitzkrieg Bop'], ['punk', 'blink-182', 'All the Small Things'], ['punk', 'Visací zámek', 'Známka punku'], ['punk', 'Sum 41', 'Fat Lip'],
+  ['electronic', 'Daft Punk', 'One More Time'], ['electronic', 'The Prodigy', 'Breathe'], ['electronic', 'The Chemical Brothers', 'Galvanize'], ['electronic', 'Avicii', 'Levels'], ['electronic', 'Calvin Harris', 'Summer'],
+  ['dubstep', 'Skrillex', 'Bangarang'], ['dubstep', 'Skrillex', 'Scary Monsters and Nice Sprites'], ['dubstep', 'Knife Party', 'Bonfire'], ['dubstep', 'Flux Pavilion', 'Bass Cannon'],
+  ['funk', 'Mark Ronson & Bruno Mars', 'Uptown Funk'], ['funk', 'Daft Punk', 'Get Lucky'], ['funk', 'Earth, Wind & Fire', 'September'], ['funk', 'Pharrell Williams', 'Happy'], ['funk', 'Jamiroquai', 'Virtual Insanity'], ['funk', 'Kool & The Gang', 'Celebration'],
+  ['doom', 'Black Sabbath', 'Paranoid'], ['doom', 'Black Sabbath', 'Iron Man'], ['doom', 'Candlemass', 'Solitude'], ['doom', 'Mick Gordon', 'BFG Division']
+];
+const songUrl = s => s.a ? `https://www.youtube.com/results?search_query=${encodeURIComponent(s.a + ' ' + s.t + ' official')}` : s[1] ? `https://www.youtube.com/watch?v=${s[1]}`
   : `https://www.youtube.com/results?search_query=${encodeURIComponent('Rammstein ' + s[0] + ' official video')}`;
 
 const LESSONS = [
@@ -1097,12 +1180,19 @@ const CONCERTS = [
   {t:'Bouřka nad městem', after:22, text:'Nad městem se valí černé mraky a hrom duní mezi střechami. Blesk rozsvítí ulici jako reflektor. Déšť bubnuje do oken a město poslouchá.'},
   {t:'Pekelná brána', after:18, doom:true},
   {t:'Démoni v serverovně', after:22, doom:true, text:'Ve sklepě hučí servery a světla blikají rudě. Z ventilace stoupá pára a podlaha se chvěje. Nikdo neví, co se skrývá za posledními dveřmi. Bereš klávesnici jako zbraň a jdeš dál. Každé správné písmeno rozráží tmu, každá chyba přivolá další stín.'},
-  {t:'Ocelová pevnost', after:22, doom:true, text:'Brána pevnosti je z oceli a za ní hoří oheň. Stroje dupou v rytmu a vzduch voní spáleninou. Ramm drží kytaru jako štít a Stein bubnuje tak rychle, že se třesou zdi. Kdo vydrží až do konce, uvidí východ slunce nad mrtvou planinou.'}
+  {t:'Ocelová pevnost', after:22, doom:true, text:'Brána pevnosti je z oceli a za ní hoří oheň. Stroje dupou v rytmu a vzduch voní spáleninou. Ramm drží kytaru jako štít a Stein bubnuje tak rychle, že se třesou zdi. Kdo vydrží až do konce, uvidí východ slunce nad mrtvou planinou.'},
+  {t:'Praha', after:22, text:'Turné začíná v Praze. Karlův most spojuje Staré Město s Malou Stranou a stavět se začal už ve čtrnáctém století. Nad řekou svítí Pražský hrad a na náměstí se točí orloj. Dnes večer ale všichni míří na koncert.'},
+  {t:'Jihlava', after:22, text:'Druhá zastávka je na Vysočině. Masarykovo náměstí v Jihlavě patří k největším v Česku a pod městem se táhnou kilometry starých chodeb. Ramm tvrdí, že v podzemí je nejlepší akustika na světě.'},
+  {t:'Vídeň', after:22, text:'Vídeň je hlavní město Rakouska a protéká jí Dunaj. Je známá kavárnami, operou a obřím kolem v zábavním parku Prátr. Stein si objednal dort a tvrdí, že bubnuje lépe, když je sladký.'},
+  {t:'Berlín', after:22, text:'Berlín je hlavní město Německa a domov mnoha kapel. Braniborská brána stojí uprostřed města a kus zdi připomíná dobu, kdy bylo rozdělené. Publikum zpívá tak hlasitě, že Ramm ani nemusí zapínat aparát.'},
+  {t:'Paříž', after:22, text:'V Paříži stojí Eiffelova věž, postavená pro světovou výstavu v roce 1889. Večer se třpytí tisíci světly. Axel a Casper by tu nejradši zůstaly, protože francouzské piškoty jsou prý nejlepší.'},
+  {t:'Londýn', after:22, text:'Poslední zastávka turné je v Londýně. Městem teče řeka Temže a ve věži u parlamentu bije slavný zvon Big Ben. Světla zhasnou, publikum křičí a kapela se loučí velkým ohňostrojem.'}
 ];
-const CATLEVELS = [{t:'Hladová Axel', after:6}, {t:'Casperova miska', after:17}, {t:'Kočičí hostina', after:22}];
+const CATLEVELS = [{t:'Hladová Axel', after:6}, {t:'Casperova miska', after:17}, {t:'Kočičí hostina', after:22}, {t:'Piškoty v hotelu', after:22}];
 const GAMELEVELS = [
   {g:'pisk', t:'Zachraň piškoty', after:2}, {g:'tug', t:'Přetahovaná', after:7}, {g:'duvet', t:'Kde je Casper?', after:12},
-  {g:'tug', t:'Arrow nepustí', after:22}, {g:'pisk', t:'Axel má hlad', after:22}, {g:'duvet', t:'Casper v peřinách', after:22}
+  {g:'tug', t:'Arrow nepustí', after:22}, {g:'pisk', t:'Axel má hlad', after:22}, {g:'duvet', t:'Casper v peřinách', after:22},
+  {g:'pisk', t:'Piškoty na cestách', after:22}, {g:'tug', t:'Arrow na hranicích', after:22}, {g:'duvet', t:'Casper v kufru', after:22}
 ];
 const L_ = i => ({kind:'lesson', i}), C_ = i => ({kind:'concert', i}), K_ = i => ({kind:'cats', i}), G_ = i => ({kind:'game', i});
 const UNITS = [
@@ -1111,6 +1201,7 @@ const UNITS = [
   {t:'Dolní řada a interpunkce', d:'Spodní písmena, čárky a tečky.', nodes:[L_(10),L_(11),C_(2),L_(12),G_(2),L_(13),L_(14)]},
   {t:'Velká písmena a háčky', d:'Shift, háčky a čárky – čeština naplno.', nodes:[L_(15),C_(3),L_(16),L_(17),K_(1),L_(18),C_(10),L_(19),L_(20),C_(4)]},
   {t:'Finále', d:'Číslice, souvislý text a velký koncert.', nodes:[L_(21),L_(22),C_(5)]},
+  {t:'Turné po Evropě', d:'Šest měst, šest koncertů v libovolném žánru – a kočky jedou s kapelou.', nodes:[C_(13),G_(6),C_(14),K_(3),C_(15),G_(7),C_(16),C_(17),G_(8),C_(18)], fire:true},
   {t:'Přídavky', d:'Bonusové koncerty a kočičí hostina.', nodes:[C_(6),G_(3),C_(11),C_(7),K_(2),G_(4),C_(8),G_(5),C_(12),C_(9)], fire:true}
 ];
 const PATH = UNITS.flatMap(u => u.nodes);
@@ -1546,7 +1637,8 @@ const Music = (() => {
     get section() { return Track.active ? Track.section : timer ? sec() : ''; },
     async startConcert(cb, m) {
       const doom = m.idx != null && m.custom == null && !m.special && CONCERTS[m.idx] && CONCERTS[m.idx].doom;
-      const t = doom ? Tracks.pick('doom') : Tracks.pick();
+      const g = doom ? 'doom' : m.genre || (m.custom != null && data.myConcerts[m.custom] && data.myConcerts[m.custom].genre) || data.settings.musicSrc || 'any';
+      const t = g === 'gen' ? null : Tracks.pick(g);
       if (t && canPlay()) { const ok = await Track.start(cb, t); if (ok) return t; }
       if (!ex || ex.finished || mode !== m) return null;
       this.start(cb, this.styleFor(m)); return null;
@@ -1577,7 +1669,18 @@ const Music = (() => {
 
 /* ---------- Ramm a Stein ---------- */
 /* ---------- nahrané skladby: analýza beatu a přehrávání ---------- */
-const GENRES = {metal: 'Metal', rock: 'Rock', industrial: 'Industrial', punk: 'Punk', hardrock: 'Hard rock', doom: 'Doom metal'};
+const GENRE_INFO = {
+  gen: {n: 'Kapela Ramma a Steina', d: 'generovaný metal, kytara hraje podle tvých úhozů', c: '#ff7a1a'},
+  industrial: {n: 'Industrial', d: 'tvrdý a pochodový, jako Rammstein', c: '#c9a24a'},
+  metal: {n: 'Metal', d: 'rychlé kytary a dvojkopák', c: '#ff3b1f'},
+  rock: {n: 'Hard rock', d: 'poctivý rock na velkém pódiu', c: '#f2a03a'},
+  punk: {n: 'Punk', d: 'rychle, nahlas a s energií', c: '#2fd16b'},
+  electronic: {n: 'Elektronika', d: 'tanec, neony a lasery', c: '#22c3ff'},
+  dubstep: {n: 'Dubstep', d: 'basy, které vrčí jako u Skrillexe', c: '#a34bff'},
+  funk: {n: 'Funky pop', d: 'pozitivní, taneční a s diskokoulí', c: '#ff5fb3'},
+  doom: {n: 'Doom metal', d: 'pekelně těžký', c: '#c0140a'}
+};
+const GENRES = Object.fromEntries(Object.entries(GENRE_INFO).map(([k, v]) => [k, v.n]));
 const Tracks = {
   list: [],
   async load() {
@@ -2500,7 +2603,8 @@ function renderPath() {
       if (n.kind === 'concert') {
         const r = data.concerts[n.i]; prog = done ? 1 : 0; face = FLAME_ICON; lcls = 'cl';
         label = `<b>${esc(CONCERTS[n.i].t)}</b>`;
-        sub = r && r.stars ? `<span class="stars">${starStr(r.stars)}</span>` : `<span class="muted">${CONCERTS[n.i].doom ? 'Pekelný koncert' : 'Koncert'}</span>`;
+        const gn = r && r.genres ? Object.keys(r.genres).length : 0;
+        sub = r && r.stars ? `<span class="stars">${starStr(r.stars)}</span>${gn > 1 ? ` <span class="muted">· ${gn} žánry</span>` : ''}` : `<span class="muted">${CONCERTS[n.i].doom ? 'Pekelný koncert' : Tracks.list.length ? 'Koncert · vyber si žánr' : 'Koncert'}</span>`;
         if (CONCERTS[n.i].doom) { face = DOOM_ICON; lcls = 'dl'; }
       } else if (n.kind === 'game') {
         const gl = GAMELEVELS[n.i];
@@ -2530,6 +2634,31 @@ function renderPath() {
   });
   panel.querySelectorAll('.node').forEach(b => b.onclick = () => openNode(+b.dataset.idx, b));
 }
+function genrePicker(m) {
+  const avail = ['gen', ...Object.keys(GENRE_INFO).filter(g => g !== 'gen' && g !== 'doom' && Tracks.list.some(t => t.genre === g))];
+  const played = (m.idx != null && data.concerts[m.idx] && data.concerts[m.idx].genres) || {};
+  const last = data.settings.lastGenre && avail.includes(data.settings.lastGenre) ? data.settings.lastGenre : avail[1] || 'gen';
+  $('#gpTitle').textContent = m.idx != null ? `${CONCERTS[m.idx].t} – vyber si žánr` : 'Vyber si žánr';
+  $('#gpGrid').innerHTML = avail.map(g => {
+    const G = GENRE_INFO[g], n = Tracks.list.filter(t => t.genre === g).length;
+    return `<button class="gcard ${g === last ? 'on' : ''}" data-g="${g}" style="--gc:${G.c}"><i></i><b>${esc(G.n)}</b><span>${esc(G.d)}${n ? ` · ${n} ${n < 5 ? 'skladby' : 'skladeb'}` : ''}</span>${played[g] ? `<em>${starStr(played[g])}</em>` : ''}</button>`;
+  }).join('');
+  $('#gpGrid').querySelectorAll('.gcard').forEach(b => b.onclick = () => {
+    data.settings.lastGenre = b.dataset.g; save();
+    $('#genreModal').hidden = true;
+    startMode(Object.assign({}, m, {genre: b.dataset.g}));
+  });
+  $('#genreModal').hidden = false;
+  setTimeout(() => ($('#gpGrid .gcard.on') || $('#gpGrid .gcard')).focus(), 50);
+}
+$('#gpClose').onclick = () => { $('#genreModal').hidden = true; };
+$('#genreModal').addEventListener('click', e => { if (e.target.id === 'genreModal') $('#genreModal').hidden = true; });
+$('#genreModal').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { $('#genreModal').hidden = true; return; }
+  const all = [...document.querySelectorAll('#gpGrid .gcard')], i = all.indexOf(document.activeElement);
+  if (['ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); (all[i + 1] || all[0]).focus(); }
+  if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); (all[i - 1] || all[all.length - 1]).focus(); }
+});
 function openNode(idx, btn) {
   if (!nodeUnlocked(idx)) {
     if (btn) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); }
@@ -2537,7 +2666,7 @@ function openNode(idx, btn) {
   }
   const n = PATH[idx];
   if (n.kind === 'lesson') startMode({type: 'lesson', idx: n.i, node: idx});
-  else if (n.kind === 'concert') startMode({type: 'concert', idx: n.i, node: idx});
+  else if (n.kind === 'concert') { if (CONCERTS[n.i].doom || !Tracks.list.length) startMode({type: 'concert', idx: n.i, node: idx}); else genrePicker({type: 'concert', idx: n.i, node: idx}); }
   else if (n.kind === 'game') startMode({type: 'game', g: GAMELEVELS[n.i].g, idx: n.i, node: idx});
   else startMode({type: 'cats', idx: n.i, node: idx});
 }
@@ -2582,12 +2711,12 @@ function renderHome() {
   $('#setCity').value = s.city ? s.city.name : '';
   $('#cityInfo').textContent = s.city ? `Počasí se bere pro: ${s.city.name}${s.city.region ? ', ' + s.city.region : ''}` : 'Zadej obec a aplikace se bude měnit podle počasí venku.';
   const rl = $('#rewardList');
-  rl.innerHTML = data.rewards.length ? '' : '<li class="small muted">Zatím nic. Splň denní cíl nebo dokonči zastávku na trase a Ramm ti pustí Rammstein.</li>';
+  rl.innerHTML = data.rewards.length ? '' : '<li class="small muted">Zatím nic. Splň denní cíl nebo dokonči zastávku na trase a Ramm ti nabídne písničky k poslechu.</li>';
   data.rewards.slice(0, 8).forEach(r => {
-    const song = SONGS.find(x => x[0] === r.t) || [r.t];
+    const song = r.a ? {a: r.a, t: r.t} : SONGS.find(x => x[0] === r.t) || [r.t];
     const [, m, d] = r.d.split('-');
     const li = document.createElement('li');
-    li.innerHTML = `<span class="t">${esc(r.t)}</span><span class="d">${+d}. ${+m}.</span>`;
+    li.innerHTML = `<span class="t">${esc(r.a ? r.a + ' – ' + r.t : r.t)}</span><span class="d">${+d}. ${+m}.</span>`;
     const b = document.createElement('button'); b.className = 'btn small'; b.textContent = 'Pustit';
     b.onclick = () => window.open(songUrl(song), '_blank', 'noopener');
     li.appendChild(b); rl.appendChild(li);
@@ -2595,7 +2724,7 @@ function renderHome() {
   const ml = $('#mcList'); ml.innerHTML = '';
   data.myConcerts.forEach((c, i) => {
     const li = document.createElement('li');
-    li.innerHTML = `<span class="t">${esc(c.t)} <span class="stars small">${c.stars ? starStr(c.stars) : ''}</span></span>`;
+    li.innerHTML = `<span class="t">${esc(c.t)} <span class="stars small">${c.stars ? starStr(c.stars) : ''}</span><span class="small muted"> · ${esc(c.genre && GENRE_INFO[c.genre] ? GENRE_INFO[c.genre].n : 'náhodná hudba')}</span></span>`;
     const play = document.createElement('button'); play.className = 'btn small ember'; play.textContent = 'Hrát';
     play.onclick = () => startMode({type: 'concert', custom: i});
     const del = document.createElement('button'); del.className = 'btn small'; del.textContent = 'Smazat';
@@ -2662,7 +2791,7 @@ function renderHome() {
   $('#mcSave').onclick = () => {
     const t = $('#mcTitle').value.trim() || 'Můj koncert', tx = cleanCustom($('#mcText').value);
     if (tx.length < 10) { alert('Text koncertu je moc krátký.'); return; }
-    data.myConcerts.push({t, text: tx, stars: 0}); save();
+    data.myConcerts.push({t, text: tx, stars: 0, genre: $('#mcGenre').value || 'any'}); save();
     $('#mcTitle').value = ''; $('#mcText').value = ''; renderHome();
   };
 }
@@ -2850,6 +2979,7 @@ const BADGES = [
   {id: 'weekend', n: 'Víkendovka', d: 'Procvičit i o víkendu', i: 'V'},
   {id: 'early', n: 'Ranní ptáče', d: 'Psát před sedmou ráno', i: '7'},
   {id: 'owl', n: 'Noční sova', d: 'Psát po desáté večer', i: '22'},
+  {id: 'genres4', n: 'Žánrová turistka', d: 'Odehrát koncerty ve 4 různých žánrech', i: '4G'},
   {id: 'egg5', n: 'Lovkyně překvapení', d: 'Najít 5 skrytých překvapení', i: 'E5'},
   {id: 'egg15', n: 'Detektivka z Vysočiny', d: 'Najít 15 skrytých překvapení', i: 'E15'},
   {id: 'xmas', n: 'Vánoční přídavek', d: 'Odehrát vánoční koncert', i: '*'}
@@ -2895,6 +3025,7 @@ const Badges = (() => {
     if ((data.stats.pisk || 0) >= 50) give('pisk50');
     if ((data.stats.articles || 0) >= 5) give('reader');
     if ((data.stats.breaks || 0) >= 1) give('break');
+    if (Object.keys(data.stats.genres || {}).length >= 4) give('genres4');
     const eg = Object.keys(data.stats.eggs || {}).length;
     if (eg >= 5) give('egg5');
     if (eg >= 15) give('egg15');
@@ -3158,6 +3289,12 @@ const Stage = (() => {
       </g>
       ${beam(110, 'A', 'b1')}${beam(250, 'R', 'b2')}${beam(510, 'R', 'b3')}${beam(650, 'A', 'b4')}
       <polygon class="solo" points="170,16 105,200 245,200" fill="url(#bmW)"/>
+      <rect class="gtint" width="760" height="200"/>
+      <g class="gfx lasers">${[0, 1, 2, 3, 4, 5].map(i => `<line class="laser l${i % 3}" style="transform-origin:${150 + i * 92}px 16px" x1="${150 + i * 92}" y1="16" x2="${110 + i * 105}" y2="200" stroke="${i % 2 ? '#22e0ff' : '#ff3fd0'}" stroke-width="2.2" opacity=".75"/>`).join('')}</g>
+      <g class="gfx discoball"><line x1="380" y1="16" x2="380" y2="28" stroke="#888" stroke-width="1.5"/><g class="ball"><circle cx="380" cy="44" r="16" fill="#cfd6e2"/>${[0, 1, 2, 3].map(i => `<path d="M${366 + i * 7} 32 v24" stroke="#8a93a3" stroke-width=".8"/>`).join('')}${[0, 1, 2].map(i => `<path d="M365 ${37 + i * 7} h30" stroke="#8a93a3" stroke-width=".8"/>`).join('')}<circle cx="374" cy="38" r="3" fill="#fff"/></g>
+        ${[0, 1, 2, 3, 4].map(i => `<circle class="spot" cx="${130 + i * 120}" cy="${150 - (i % 2) * 40}" r="9" fill="${['#ff5fb3', '#ffd35c', '#5fe0ff', '#b38bff', '#7dff9a'][i]}" opacity=".55" style="animation-delay:${i * .4}s"/>`).join('')}</g>
+      <g class="gfx graffiti" font-family="Impact,Arial Black,sans-serif" font-weight="900"><text x="276" y="66" fill="#2fd16b" font-size="26" transform="rotate(-8 300 60)" opacity=".85">NAHLAS!</text><text x="430" y="40" fill="#ff3fa0" font-size="18" transform="rotate(6 450 35)" opacity=".8">PUNK</text><path d="M240 30 l14 10 l-6 2 l12 12" stroke="#ffe14a" stroke-width="3" fill="none"/></g>
+      <g class="gfx gears" fill="none" stroke="#5a5e68" stroke-width="5"><circle class="gear" cx="300" cy="44" r="16" stroke-dasharray="6 4"/><circle class="gear r" cx="460" cy="44" r="12" stroke-dasharray="5 4"/></g>
       <path d="M20 8h720M20 18h720" stroke="#55555c" stroke-width="2.5"/><path d="M20 8 ${Array.from({length: 36}, (_, i) => `L${30 + i * 20} ${i % 2 ? 8 : 18}`).join(' ')}" stroke="#55555c" stroke-width="1.5" fill="none"/>
       ${amp(10)}${amp(678)}
       ${pyro(46)}${pyro(714)}
@@ -3184,6 +3321,7 @@ const Stage = (() => {
       </g>
       <g class="crowd" id="stCrowd" fill="#08040a">${crowd}</g>
       <g id="stMon"></g>
+      <g class="gfx sticks">${Array.from({length: 10}, (_, i) => `<rect class="gstick" x="${55 + i * 70}" y="${146 - (i % 3) * 5}" width="4" height="18" rx="2" fill="${['#36ff9a', '#ff3fd0', '#22e0ff', '#ffe14a'][i % 4]}" style="animation-delay:${(i * .13).toFixed(2)}s"/>`).join('')}</g>
       <g fill="#ffd35c">${Array.from({length: 12}, (_, i) => `<ellipse class="lighter" cx="${40 + i * 62}" cy="${160 - (i % 3) * 6}" rx="2.6" ry="5" style="animation-delay:${(i * .07).toFixed(2)}s"/>`).join('')}</g>
       <text class="solo" x="170" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" letter-spacing="2">SÓLO!</text>
       </g></svg>`;
@@ -3261,7 +3399,7 @@ const Stage = (() => {
       if (!root || !ex) return;
       const svgEl = root.firstElementChild;
       if (sec !== lastSec) { lastSec = sec; root.classList.toggle('chorus', sec === 'chorus'); if (sec === 'chorus') this.pyro(); }
-      if (type === 'kick') { pulse(q('stBd')); if (sec === 'chorus') pulse(q('stCrowd'), 'jump', 110); }
+      if (type === 'kick') { pulse(q('stBd')); if (sec === 'chorus') pulse(q('stCrowd'), 'jump', 110); if (document.body.classList.contains('g-dubstep')) pulse(root, 'wob', 200); }
       else if (type === 'snare') { pulse(q('stSn')); pulse(q(stickSide++ % 2 ? 'stStR' : 'stStL'), 'hit', 140); pulse(q('stStein'), 'bob', 200); }
       else if (type === 'hat') pulse(q('stHat'), 'hit', 300);
       else if (type === 'crash') { pulse(q('stCrash'), 'hit', 350); pulse(q('stStR'), 'hit', 140); pulse(root, 'flash', 220); }
@@ -3578,6 +3716,8 @@ function renderSources() {
 const SPK_ON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3Z" fill="currentColor" stroke="none"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.8 5.2a6.8 6.8 0 0 1 0 9.6"/></svg>';
 const SPK_OFF = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3Z" fill="currentColor" stroke="none"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg>';
 function renderMusicSrc() {
+  const mg = $('#mcGenre');
+  if (mg) { const keep = mg.value; mg.innerHTML = `<option value="any">Náhodná nahraná skladba</option><option value="gen">${GENRE_INFO.gen.n}</option>` + Tracks.genres().map(g => `<option value="${g}">${esc(GENRES[g] || g)}</option>`).join(''); if (keep) mg.value = keep; }
   const sel = $('#setMusicSrc'); if (!sel) return;
   const gs = Tracks.genres(), cnt = g => Tracks.list.filter(t => t.genre === g).length;
   sel.innerHTML = `<option value="gen">Generovaný metal (hraje podle psaní)</option>` +
@@ -3761,6 +3901,7 @@ function showSplash(forceNew) {
   const list = $('#spList'); list.innerHTML = '';
   $('#spNick').hidden = !spNew; $('#spNick').value = '';
   $('#spGo').hidden = !spNew;
+  $('#spLevel').hidden = $('#spLevelInfo').hidden = !spNew; setLevel(0);
   $('#spNew').hidden = spNew;
   if (spNew) {
     $('#spTitle').textContent = 'Vítej na pódiu';
@@ -3793,12 +3934,29 @@ function showSplash(forceNew) {
   setTimeout(() => (spNew ? $('#spNick') : list.firstElementChild).focus(), 80);
 }
 function streakOf(d) { return streakCalc(d.days).n; }
+const LEVEL_INFO = ['Začneme úplně od začátku – prsty na základní řadu a pomalu dál.', 'Základní a horní řada budou rovnou hotové. Začneš dolní řadou a interpunkcí.', 'Odemkne se skoro celá trasa včetně háčků a čárek. Zbývá finále, turné a přídavky.'];
+let spLvl = 0;
+function setLevel(l) { spLvl = l; document.querySelectorAll('#spLevel button').forEach(b => b.classList.toggle('on', +b.dataset.l === l)); $('#spLevelInfo').textContent = LEVEL_INFO[l]; }
+document.querySelectorAll('#spLevel button').forEach(b => b.onclick = () => { setLevel(+b.dataset.l); $('#spNick').focus(); });
+function placement(l) {
+  if (!l) return;
+  const units = l === 1 ? 2 : 4;
+  UNITS.slice(0, units).forEach(u => u.nodes.forEach(n => {
+    if (n.kind === 'lesson') data.lessons[n.i] = {runs: PASSES, passes: PASSES};
+    else if (n.kind === 'concert') data.concerts[n.i] = {done: true, stars: 0};
+    else if (n.kind === 'cats') data.catLv[n.i] = {done: true};
+    else data.gameLv[n.i] = {done: true};
+  }));
+  data.level = l; if (l === 2) data.catsFound = true;
+  save();
+}
 function enterApp() {
   let first = false;
   if (spNew) {
     const nick = $('#spNick').value.trim();
     if (!nick) { const i = $('#spNick'); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake'); i.focus(); return; }
     first = addProfile(nick);
+    if (first) placement(spLvl);
   }
   Snd.ensure(); Music.jingle();
   $('#splash').hidden = true;
@@ -3937,6 +4095,7 @@ function startMode(m, repeatText) {
   $('#capsWarn').hidden = true; $('#layoutWarn').hidden = true;
   const concert = mode.type === 'concert', cats = mode.type === 'cats', game = mode.type === 'game';
   document.body.classList.toggle('concert', concert);
+  if (!concert) setGenreTheme('');
   document.body.classList.toggle('doom', concert && mode.idx != null && mode.custom == null && !mode.special && !!(CONCERTS[mode.idx] && CONCERTS[mode.idx].doom));
   document.body.classList.toggle('catmode', cats);
   document.body.classList.toggle('gamemode', game);
@@ -3970,8 +4129,10 @@ function startMode(m, repeatText) {
     };
     if (document.body.classList.contains('doom')) setTimeout(() => Stage.say('Stein', rnd(['Vítej v pekle. Tady se chyby trestají ohněm.', 'Pekelný koncert. Konečně hudba podle mého gusta.', 'Tady nejsou ovečky. Tady jsou démoni. A já.']), 5000), 5200);
     if ((data.settings.musicSrc || 'any') !== 'gen' && Tracks.list.length) Stage.say('Ramm', 'Ladím aparaturu… hned to začne.', 2500);
+    setGenreTheme(document.body.classList.contains('doom') ? 'doom' : mode.genre && mode.genre !== 'any' ? mode.genre : '');
     Music.startConcert(beatCb, m0).then(t => {
       if (mode !== m0) return;
+      if (t) { setGenreTheme(t.genre); mode.played = t.genre; } else mode.played = document.body.classList.contains('doom') ? 'doom' : 'gen';
       if (t) Stage.say('Ramm', `Hraje: ${t.title}${t.author ? ' – ' + t.author : ''}. Pojď na to!`, 5000);
       else Stage.say('Ramm', rnd(LINES.rammConcert), 5000);
     });
@@ -4231,6 +4392,7 @@ function finish() {
     stars = acc === 100 ? 3 : acc >= Math.max(need, 98) ? 2 : acc >= need ? 1 : 0;
     if (stars && !r.done) { r.done = true; nodeCompleted = true; }
     r.stars = Math.max(r.stars || 0, stars); r.last = {cpm, acc};
+    if (mode.played) { r.genres = r.genres || {}; r.genres[mode.played] = Math.max(r.genres[mode.played] || 0, stars); }
     data.concerts[mode.idx] = r;
     if (stars) Music.finale();
   } else if (mode.type === 'cats' && mode.idx != null) {
@@ -4255,6 +4417,7 @@ function finish() {
   const gres = mode.type === 'game' ? Game.result() : null;
   if (gres && gres.kind === 'pisk') data.stats.pisk = (data.stats.pisk || 0) + gres.eaten;
   if (mode.type === 'article') data.stats.articles = (data.stats.articles || 0) + 1;
+  if (mode.type === 'concert' && mode.played && stars) { data.stats.genres = data.stats.genres || {}; data.stats.genres[mode.played] = 1; }
   Fade.stop(); Breaks.add(ms);
   save();
   setTimeout(() => Music.stop(), stars ? 1500 : 0);
@@ -4307,9 +4470,18 @@ function showResult(r) {
   if (r.rankUp) $('#rRank').textContent = `Nová hodnost: ${r.rankUp}`;
   $('#rReward').hidden = !r.reward;
   if (r.reward) {
-    $('#rRewardWhy').textContent = r.why;
-    $('#rSong').textContent = 'Rammstein – ' + r.reward[0];
-    $('#rPlay').onclick = () => window.open(songUrl(r.reward), '_blank', 'noopener');
+    $('#rRewardWhy').textContent = r.why + ' Vyber si, co chceš slyšet:';
+    const g0 = mode.played && mode.played !== 'gen' && mode.played !== 'industrial' ? mode.played : null;
+    const others = MORE_SONGS.filter(x => x[0] !== g0);
+    const opts = [{g: 'industrial', a: 'Rammstein', t: r.reward[0], song: r.reward}];
+    if (g0) { const x = rnd(MORE_SONGS.filter(y => y[0] === g0)); opts.push({g: g0, a: x[1], t: x[2]}); }
+    while (opts.length < 4) { const x = rnd(others); if (!opts.some(o => o.t === x[2]) && !opts.some(o => o.g === x[0])) opts.push({g: x[0], a: x[1], t: x[2]}); }
+    $('#rSongs').innerHTML = opts.map((o, i) => `<button class="rsong" data-i="${i}" style="--gc:${GENRE_INFO[o.g].c}"><span class="gch">${esc(GENRE_INFO[o.g].n.replace('Kapela Ramma a Steina', 'Metal'))}</span><b>${esc(o.a)} – ${esc(o.t)}</b><span class="yt">YouTube ›</span></button>`).join('');
+    $('#rSongs').querySelectorAll('.rsong').forEach(b => b.onclick = () => {
+      const o = opts[+b.dataset.i];
+      window.open(o.song ? songUrl(o.song) : songUrl(o), '_blank', 'noopener');
+      if (!o.song && !data.rewards.some(x => x.t === o.t && x.d === today())) { data.rewards.unshift({t: o.t, a: o.a, g: o.g, d: today()}); save(); }
+    });
   }
   $('#rCats').hidden = !r.catOffer;
   $('#rArticle').hidden = t !== 'article';
@@ -4347,18 +4519,22 @@ $('#rCats').onclick = () => startMode({type: 'cats'});
 $('#rBack').onclick = goHome;
 $('#backBtn').onclick = goHome;
 $('#overlay').onclick = focusTrap;
+function setGenreTheme(g) {
+  [...document.body.classList].filter(c => c.startsWith('g-')).forEach(c => document.body.classList.remove(c));
+  if (g && g !== 'gen') document.body.classList.add('g-' + g);
+}
 function goHome() {
   Fade.stop();
   if (ex && !ex.finished && ex.active) { dayRec(today()).ms += ex.active; save(); }
   ex = null; Music.stop();
-  document.body.classList.remove('concert', 'catmode', 'gamemode', 'doom'); Game.stop();
+  document.body.classList.remove('concert', 'catmode', 'gamemode', 'doom'); Game.stop(); setGenreTheme('');
   $('#practice').hidden = true; $('#home').hidden = false;
   trap.blur(); fit(); renderHome(); homeChatter();
 }
 function goHomeQuiet() {
   if (ex && !ex.finished && ex.active) { dayRec(today()).ms += ex.active; save(); }
   ex = null; Music.stop();
-  document.body.classList.remove('concert', 'catmode', 'gamemode', 'doom'); Game.stop();
+  document.body.classList.remove('concert', 'catmode', 'gamemode', 'doom'); Game.stop(); setGenreTheme('');
   $('#practice').hidden = true; $('#home').hidden = false;
   trap.blur(); fit(); renderHome();
 }
