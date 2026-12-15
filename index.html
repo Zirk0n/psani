@@ -155,6 +155,8 @@ header.top h1{font-size:1.35rem;margin:0;font-weight:600;flex:1}
 .node.game{width:88px;height:88px}
 .node.game .face{background:radial-gradient(circle at 40% 30%,#e6f4ff,#5aa6e0 55%,#285b91 90%);box-shadow:inset 0 2px 3px rgba(255,255,255,.6),inset 0 -6px 8px rgba(0,30,70,.3),0 8px 22px rgba(40,100,170,.35)}
 .nlabel.gl b{color:#2f78c4}
+.nlabel.dl b{color:#c0140a}
+.node.doomn .face{background:radial-gradient(circle at 40% 30%,#ff8a6a,#c0140a 55%,#3a0000 90%)!important}
 [data-mode=dark] .nlabel.gl b{color:#8cc4f5}
 [data-mode=dark] .nlabel.kl b{color:#f0b37a}
 .nlabel.locked{opacity:.55}
@@ -381,6 +383,17 @@ body.concert .ptitle{font:400 1.7rem var(--metal);letter-spacing:.07em;text-tran
 .kibble{position:fixed;left:0;top:0;width:12px;height:10px;border-radius:45%;background:#8b5a2b;box-shadow:inset -2px -2px 0 rgba(0,0,0,.28);z-index:60;pointer-events:none}
 .kibble.pis{width:28px;height:10px;border-radius:5px;background:#f0c062;box-shadow:inset 0 -2px 0 #cf9638,inset 0 2px 0 #fff0c4}
 body.catmode .actor,body.gamemode .actor,body.concert .actor{display:none}
+body.doom .textbox{box-shadow:0 0 0 2px rgba(255,40,10,.5),0 10px 60px rgba(200,0,0,.45)}
+body.doom .ch.cur{background:#b80000}
+body.doom .ptitle{color:#ff3b1f!important;text-shadow:0 0 14px rgba(255,0,0,.55)}
+body.doom .stg svg{box-shadow:0 10px 50px rgba(220,0,0,.5)}
+.stg .doomfx{opacity:0}
+body.doom .stg .doomfx{opacity:1}
+body.doom .stg .beam{filter:hue-rotate(-25deg) saturate(1.6)}
+.stg .lava{animation:lava 2.4s ease-in-out infinite alternate}
+@keyframes lava{from{opacity:.55}to{opacity:.95}}
+.stg .rune{animation:rune 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes rune{from{opacity:.35;transform:scale(.94)}to{opacity:.9;transform:scale(1.04)}}
 #stageArea{position:relative}
 .stsay{position:absolute;left:50%;top:26px;transform:translateX(-50%);max-width:70%;background:rgba(255,255,255,.92);color:#1b1b1f;border-radius:14px;padding:6px 12px;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:2;animation:bcIn .25s}
 .stsay b{color:#c0392b;margin-right:6px;font-size:.75rem;letter-spacing:.06em}
@@ -1068,7 +1081,10 @@ const CONCERTS = [
   {t:'Kladivo a kovadlina', after:22, text:'Kovář zvedá kladivo a jiskry létají ke stropu. Rána za ranou, rytmus je přesný jako hodiny. Železo se ohýbá, ale srdce kováře ne.'},
   {t:'Noční vlak', after:22, text:'Noční vlak se řítí krajinou a koleje zpívají svou píseň. Za oknem blikají světla vesnic. Strojvedoucí přidává páru a míří k ránu.'},
   {t:'Ocelové srdce', after:22, text:'Mám ocelové srdce a prsty rychlé jako blesk. Každé písmeno je úder, každá věta je riff. Klávesnice hoří a já nepřestávám.'},
-  {t:'Bouřka nad městem', after:22, text:'Nad městem se valí černé mraky a hrom duní mezi střechami. Blesk rozsvítí ulici jako reflektor. Déšť bubnuje do oken a město poslouchá.'}
+  {t:'Bouřka nad městem', after:22, text:'Nad městem se valí černé mraky a hrom duní mezi střechami. Blesk rozsvítí ulici jako reflektor. Déšť bubnuje do oken a město poslouchá.'},
+  {t:'Pekelná brána', after:18, doom:true},
+  {t:'Démoni v serverovně', after:22, doom:true, text:'Ve sklepě hučí servery a světla blikají rudě. Z ventilace stoupá pára a podlaha se chvěje. Nikdo neví, co se skrývá za posledními dveřmi. Bereš klávesnici jako zbraň a jdeš dál. Každé správné písmeno rozráží tmu, každá chyba přivolá další stín.'},
+  {t:'Ocelová pevnost', after:22, doom:true, text:'Brána pevnosti je z oceli a za ní hoří oheň. Stroje dupou v rytmu a vzduch voní spáleninou. Ramm drží kytaru jako štít a Stein bubnuje tak rychle, že se třesou zdi. Kdo vydrží až do konce, uvidí východ slunce nad mrtvou planinou.'}
 ];
 const CATLEVELS = [{t:'Hladová Axel', after:6}, {t:'Casperova miska', after:17}, {t:'Kočičí hostina', after:22}];
 const GAMELEVELS = [
@@ -1080,9 +1096,9 @@ const UNITS = [
   {t:'Základní řada', d:'Prsty na výchozí pozici. Odsud se všechno rodí.', nodes:[L_(0),L_(1),L_(2),G_(0),L_(3),C_(0),L_(4)]},
   {t:'Horní řada', d:'Prsty vyjíždějí nahoru a vracejí se domů.', nodes:[L_(5),L_(6),K_(0),L_(7),G_(1),C_(1),L_(8),L_(9)]},
   {t:'Dolní řada a interpunkce', d:'Spodní písmena, čárky a tečky.', nodes:[L_(10),L_(11),C_(2),L_(12),G_(2),L_(13),L_(14)]},
-  {t:'Velká písmena a háčky', d:'Shift, háčky a čárky – čeština naplno.', nodes:[L_(15),C_(3),L_(16),L_(17),K_(1),L_(18),L_(19),L_(20),C_(4)]},
+  {t:'Velká písmena a háčky', d:'Shift, háčky a čárky – čeština naplno.', nodes:[L_(15),C_(3),L_(16),L_(17),K_(1),L_(18),C_(10),L_(19),L_(20),C_(4)]},
   {t:'Finále', d:'Číslice, souvislý text a velký koncert.', nodes:[L_(21),L_(22),C_(5)]},
-  {t:'Přídavky', d:'Bonusové koncerty a kočičí hostina.', nodes:[C_(6),G_(3),C_(7),K_(2),G_(4),C_(8),G_(5),C_(9)], fire:true}
+  {t:'Přídavky', d:'Bonusové koncerty a kočičí hostina.', nodes:[C_(6),G_(3),C_(11),C_(7),K_(2),G_(4),C_(8),G_(5),C_(12),C_(9)], fire:true}
 ];
 const PATH = UNITS.flatMap(u => u.nodes);
 const RANKS = [[0,'Roadie'],[150,'Technik u pódia'],[400,'Předskokan'],[900,'Klubová kapela'],[1800,'Hlavní hvězda'],[3500,'Legenda stadionů'],[6000,'Pyrotechnik']];
@@ -1406,6 +1422,8 @@ const Music = (() => {
     double: {bpm: 126, key: 40, kick: [0, 6, 8, 14], kickC: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], bass: [0, 2, 4, 6, 8, 10, 12, 14],
       verse: [0, 0, -2, -4], chorus: [0, -4, -2, 3], arp: false, lead: [12, 15, 19, 17, 15, 12, 15, 10]}
   };
+  STYLES.doom = {bpm: 138, key: 31, kick: [0, 3, 6, 8, 10, 11, 14], kickC: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], snare: [4, 12], hat: [0, 4, 8, 12],
+    bass: [0, 1, 3, 4, 6, 8, 9, 11, 12, 14], verse: [0, 0, 1, 0], chorus: [0, 3, 1, 6], arp: true, lead: [12, 13, 12, 10, 12, 15, 13, 10], doom: true};
   const STYLE_LIST = ['stomp', 'gallop', 'march', 'double'];
   function setup() {
     const ctx = Snd.ensure(); if (!ctx) return null;
@@ -1459,7 +1477,7 @@ const Music = (() => {
   }
   function bass(r, t, dur) {
     const ctx = Snd.ctx, o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-    o.type = 'sawtooth'; o.frequency.value = hz(r - 12); lp.type = 'lowpass'; lp.frequency.value = 420;
+    o.type = 'sawtooth'; o.frequency.value = hz(r >= 40 ? r - 12 : r); lp.type = 'lowpass'; lp.frequency.value = 420;
     g.gain.setValueAtTime(.32, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
     o.connect(lp).connect(g).connect(bus); o.start(t); o.stop(t + dur + .02);
   }
@@ -1514,12 +1532,13 @@ const Music = (() => {
     get running() { return !!timer || Track.active; },
     get section() { return Track.active ? Track.section : timer ? sec() : ''; },
     async startConcert(cb, m) {
-      const t = Tracks.pick();
+      const doom = m.idx != null && m.custom == null && !m.special && CONCERTS[m.idx] && CONCERTS[m.idx].doom;
+      const t = doom ? Tracks.pick('doom') : Tracks.pick();
       if (t && canPlay()) { const ok = await Track.start(cb, t); if (ok) return t; }
       if (!ex || ex.finished || mode !== m) return null;
       this.start(cb, this.styleFor(m)); return null;
     },
-    styleFor(m) { return m.special ? 'stomp' : m.idx != null && m.custom == null ? STYLE_LIST[m.idx % 4] : rnd(STYLE_LIST); },
+    styleFor(m) { if (m.idx != null && m.custom == null && !m.special && CONCERTS[m.idx] && CONCERTS[m.idx].doom) return 'doom'; return m.special ? 'stomp' : m.idx != null && m.custom == null ? STYLE_LIST[m.idx % 4] : rnd(STYLE_LIST); },
     start(cb, styleName = 'stomp') {
       const ctx = setup(); if (!ctx) return;
       audible = canPlay();
@@ -1545,7 +1564,7 @@ const Music = (() => {
 
 /* ---------- Ramm a Stein ---------- */
 /* ---------- nahrané skladby: analýza beatu a přehrávání ---------- */
-const GENRES = {metal: 'Metal', rock: 'Rock', industrial: 'Industrial', punk: 'Punk', hardrock: 'Hard rock'};
+const GENRES = {metal: 'Metal', rock: 'Rock', industrial: 'Industrial', punk: 'Punk', hardrock: 'Hard rock', doom: 'Doom metal'};
 const Tracks = {
   list: [],
   async load() {
@@ -1553,10 +1572,10 @@ const Tracks = {
     if (typeof renderMusicSrc === 'function') renderMusicSrc();
   },
   genres() { return [...new Set(this.list.map(t => t.genre))]; },
-  pick() {
-    const src = data.settings.musicSrc || 'gen';
+  pick(force) {
+    const src = force || data.settings.musicSrc || 'gen';
     if (src === 'gen') return null;
-    const pool = src === 'any' ? this.list : this.list.filter(t => t.genre === src);
+    const pool = src === 'any' ? this.list.filter(t => t.genre !== 'doom') : this.list.filter(t => t.genre === src);
     if (!pool.length) return null;
     const recent = data.stats.lastTracks || [];
     const fresh = pool.filter(t => !recent.includes(t.file));
@@ -2392,6 +2411,7 @@ function buildKeyboard() {
 /* ---------- přehled ---------- */
 const view = () => $('#practice').hidden ? 'home' : 'practice';
 const FLAME_ICON = '<svg class="fl" viewBox="0 0 32 32"><path d="M16 2c5 6 9 9.5 9 16a9 9 0 0 1-18 0c0-4 2-6.5 4-8.5 0 3 1.5 4.5 3 5-.5-5 0-8.5 2-12.5z" fill="#fff3c4"/><path d="M16 15c2.5 3 4 4.5 4 7.5a4 4 0 0 1-8 0c0-2.5 2-4.5 4-7.5z" fill="#ff7a1a"/></svg>';
+const DOOM_ICON = '<svg class="fl" viewBox="0 0 32 32"><path d="M7 4c-1 6 1 9 4 10M25 4c1 6-1 9-4 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 9c-6 0-9 4-9 9 0 3 2 5 4 6v3h10v-3c2-1 4-3 4-6 0-5-3-9-9-9Z" fill="#fff"/><circle cx="12.5" cy="18" r="2.4" fill="#b80000"/><circle cx="19.5" cy="18" r="2.4" fill="#b80000"/></svg>';
 const GAME_ICON = {
   pisk: '<svg class="fl" viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="9" rx="4.5" fill="#fff" transform="rotate(-18 16 13.5)"/><rect x="6" y="18" width="20" height="8" rx="4" fill="#fff" opacity=".8" transform="rotate(10 16 22)"/></svg>',
   tug: '<svg class="fl" viewBox="0 0 32 32"><path d="M3 18c4-5 7 5 11 0s7 5 11 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="17" r="3.4" fill="#fff"/></svg>',
@@ -2430,12 +2450,13 @@ function renderPath() {
       const top = j * STEP + 20, left = cx + x - size / 2;
       pts.push([cx + x, top + size / 2]);
       const done = nodeDone(n), unlocked = nodeUnlocked(idx), isCur = idx === cur && !done;
-      const cls = ['node', n.kind, done ? 'done' : '', !unlocked ? 'locked' : '', isCur ? 'cur' : ''].join(' ');
+      const cls = ['node', n.kind, n.kind === 'concert' && CONCERTS[n.i].doom ? 'doomn' : '', done ? 'done' : '', !unlocked ? 'locked' : '', isCur ? 'cur' : ''].join(' ');
       let prog = 0, label, sub, face, lcls = '';
       if (n.kind === 'concert') {
         const r = data.concerts[n.i]; prog = done ? 1 : 0; face = FLAME_ICON; lcls = 'cl';
         label = `<b>${esc(CONCERTS[n.i].t)}</b>`;
-        sub = r && r.stars ? `<span class="stars">${starStr(r.stars)}</span>` : '<span class="muted">Koncert</span>';
+        sub = r && r.stars ? `<span class="stars">${starStr(r.stars)}</span>` : `<span class="muted">${CONCERTS[n.i].doom ? 'Pekelný koncert' : 'Koncert'}</span>`;
+        if (CONCERTS[n.i].doom) { face = DOOM_ICON; lcls = 'dl'; }
       } else if (n.kind === 'game') {
         const gl = GAMELEVELS[n.i];
         prog = done ? 1 : 0; face = GAME_ICON[gl.g]; lcls = 'gl';
@@ -3076,12 +3097,20 @@ const Stage = (() => {
         <linearGradient id="bmR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a2a" stop-opacity=".9"/><stop offset="1" stop-color="#ff4a2a" stop-opacity="0"/></linearGradient>
         <linearGradient id="bmW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
         <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140806" stop-opacity=".2"/><stop offset="1" stop-color="#2b120a" stop-opacity=".95"/></linearGradient>
+ <radialGradient id="hell" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="#ff3a00" stop-opacity=".55"/><stop offset=".5" stop-color="#7a0600" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <linearGradient id="lavaG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a00"/><stop offset=".3" stop-color="#ffb000"/><stop offset=".6" stop-color="#ff2a00"/><stop offset="1" stop-color="#ff7a00"/></linearGradient>
         <pattern id="grill" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#141416"/><circle cx="3" cy="3" r="1.1" fill="#2d2d31"/></pattern>
         <clipPath id="stclip"><rect width="760" height="200" rx="18"/></clipPath>
       </defs>
       <g clip-path="url(#stclip)">
       <rect width="760" height="200" fill="url(#stbg)"/>
       <rect x="0" y="168" width="760" height="32" fill="#2a1209"/>
+      <g class="doomfx">
+        <rect width="760" height="200" fill="url(#hell)"/>
+        <rect class="lava" x="0" y="172" width="760" height="28" fill="url(#lavaG)"/>
+        <g class="rune" fill="none" stroke="#ff2a10" stroke-width="2.2"><circle cx="380" cy="70" r="34"/><circle cx="380" cy="70" r="26"/><path d="M380 38 L403 92 L350 56 L410 56 L357 92 Z"/></g>
+        <path d="M0 200 L0 150 L30 160 L55 138 L80 158 L110 146 L130 165 L0 200Z M760 200 L760 150 L730 160 L705 138 L680 158 L650 146 L630 165 Z" fill="#120404"/>
+      </g>
       ${beam(110, 'A', 'b1')}${beam(250, 'R', 'b2')}${beam(510, 'R', 'b3')}${beam(650, 'A', 'b4')}
       <polygon class="solo" points="170,16 105,200 245,200" fill="url(#bmW)"/>
       <path d="M20 8h720M20 18h720" stroke="#55555c" stroke-width="2.5"/><path d="M20 8 ${Array.from({length: 36}, (_, i) => `L${30 + i * 20} ${i % 2 ? 8 : 18}`).join(' ')}" stroke="#55555c" stroke-width="1.5" fill="none"/>
@@ -3794,6 +3823,7 @@ function startMode(m, repeatText) {
   $('#capsWarn').hidden = true; $('#layoutWarn').hidden = true;
   const concert = mode.type === 'concert', cats = mode.type === 'cats', game = mode.type === 'game';
   document.body.classList.toggle('concert', concert);
+  document.body.classList.toggle('doom', concert && mode.idx != null && mode.custom == null && !mode.special && !!(CONCERTS[mode.idx] && CONCERTS[mode.idx].doom));
   document.body.classList.toggle('catmode', cats);
   document.body.classList.toggle('gamemode', game);
   $('#catArea').hidden = !cats;
@@ -3824,6 +3854,7 @@ function startMode(m, repeatText) {
       if (type === 'kick') { const tb = $('#textbox'); tb.classList.add('beat'); setTimeout(() => tb.classList.remove('beat'), 90); }
       Stage.evt(type, sec);
     };
+    if (document.body.classList.contains('doom')) setTimeout(() => Stage.say('Stein', rnd(['Vítej v pekle. Tady se chyby trestají ohněm.', 'Pekelný koncert. Konečně hudba podle mého gusta.', 'Tady nejsou ovečky. Tady jsou démoni. A já.']), 5000), 5200);
     if ((data.settings.musicSrc || 'gen') !== 'gen' && Tracks.list.length) Stage.say('Ramm', 'Ladím aparaturu… hned to začne.', 2500);
     Music.startConcert(beatCb, m0).then(t => {
       if (mode !== m0) return;
@@ -4205,14 +4236,14 @@ function goHome() {
   Fade.stop();
   if (ex && !ex.finished && ex.active) { dayRec(today()).ms += ex.active; save(); }
   ex = null; Music.stop();
-  document.body.classList.remove('concert', 'catmode', 'gamemode'); Game.stop();
+  document.body.classList.remove('concert', 'catmode', 'gamemode', 'doom'); Game.stop();
   $('#practice').hidden = true; $('#home').hidden = false;
   trap.blur(); fit(); renderHome(); homeChatter();
 }
 function goHomeQuiet() {
   if (ex && !ex.finished && ex.active) { dayRec(today()).ms += ex.active; save(); }
   ex = null; Music.stop();
-  document.body.classList.remove('concert', 'catmode', 'gamemode'); Game.stop();
+  document.body.classList.remove('concert', 'catmode', 'gamemode', 'doom'); Game.stop();
   $('#practice').hidden = true; $('#home').hidden = false;
   trap.blur(); fit(); renderHome();
 }
