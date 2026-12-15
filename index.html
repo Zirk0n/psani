@@ -750,6 +750,8 @@ body.xmas .xhat,body.xmas .xbow{display:inline}
           <label class="field"><span>Zvuky úhozů</span><input type="checkbox" id="setKeys"></label>
           <label class="field"><span>Zvuk při chybě</span><input type="checkbox" id="setSound"></label>
           <label class="field"><span>Hudba v koncertech</span><input type="checkbox" id="setMusic"></label>
+          <label class="field"><span>Druh hudby v koncertech</span><select id="setMusicSrc"></select></label>
+          <div class="small muted" id="musicSrcInfo"></div>
           <label class="field"><span>Mňoukání a předení</span><input type="checkbox" id="setCatSnd"></label>
           <h3>Připomínky</h3>
           <div class="field"><span>Upozornění do systému</span><button class="btn small" id="notifyBtn">Zapnout</button></div>
@@ -1118,7 +1120,7 @@ const STORE = 'psani-vsemi-deseti-v1';
 const defaults = () => ({
   lessons: {}, concerts: {}, catLv: {}, gameLv: {}, demo: false, myConcerts: [], badges: {}, stats: {}, fadeSaid: false, keys: {}, days: {}, rewards: [], history: [], xp: 0, sinceReview: 0, sinceCats: 0, catsFound: false,
   settings: {mode: 'auto', name: '', goal: 50, hour: 18, big: false, keyboard: true, hands: true, mascots: true,
-    vol: 70, mute: false, welcome: true, keys: true, sound: true, music: true, catSnd: true, notify: false, notifiedDay: '',
+    vol: 70, musicSrc: 'gen', mute: false, welcome: true, keys: true, sound: true, music: true, catSnd: true, notify: false, notifiedDay: '',
     fade: true, breaks: true, weatherFx: true, city: null,
     sources: ['21stoleti', 'vtm', 'vedator', 'osel', 'abc', 'epocha', 'priroda', 'psikocky', 'apetit']}
 });
@@ -1508,9 +1510,15 @@ const Music = (() => {
   }
   const canPlay = () => data.settings.music && !data.settings.mute && data.settings.vol > 0;
   return {
-    get playing() { return !!timer && audible; },
-    get running() { return !!timer; },
-    get section() { return timer ? sec() : ''; },
+    get playing() { return (!!timer && audible) || Track.active; },
+    get running() { return !!timer || Track.active; },
+    get section() { return Track.active ? Track.section : timer ? sec() : ''; },
+    async startConcert(cb, m) {
+      const t = Tracks.pick();
+      if (t && canPlay()) { const ok = await Track.start(cb, t); if (ok) return t; }
+      if (!ex || ex.finished || mode !== m) return null;
+      this.start(cb, this.styleFor(m)); return null;
+    },
     styleFor(m) { return m.special ? 'stomp' : m.idx != null && m.custom == null ? STYLE_LIST[m.idx % 4] : rnd(STYLE_LIST); },
     start(cb, styleName = 'stomp') {
       const ctx = setup(); if (!ctx) return;
@@ -1519,12 +1527,12 @@ const Music = (() => {
       onEvt = cb; step = 0; bar = 0; riffI = 0; drop = 0; combo = 0; leadI = 0; nextT = ctx.currentTime + .08;
       clearInterval(timer); timer = setInterval(sched, 25);
     },
-    stop() { clearInterval(timer); timer = 0; onEvt = null; },
-    combo(n) { if (combo < 12 && n >= 12 && onEvt) onEvt('lead', sec()); combo = n; },
-    hit() { if (this.playing) { const r = root(), pm = sec() !== 'chorus'; chord(r + (riffI++ % 4 === 3 ? 7 : 0), Snd.ctx.currentTime, pm ? .1 : .16, pm ? .17 : .15, pm); } },
-    accent() { if (this.playing) { const t = Snd.ctx.currentTime; chord(root() + 12, t, .45, .14); hat(t, true); } },
-    scratch() { combo = 0; drop = 8; if (this.playing) { const t = Snd.ctx.currentTime; Snd.noise(t, .18, 'bandpass', 600, .5); chord(root() + 1, t, .12, .12); } },
-    finale() { if (this.playing) { const t = Snd.ctx.currentTime; chord(st.key, t, 1.6, .22); crash(t); kick(t); [0, .12, .24, .36].forEach((d, i) => tom(t + d, 220 - i * 35)); } },
+    stop() { clearInterval(timer); timer = 0; onEvt = null; Track.stop(); },
+    combo(n) { if (Track.active) return Track.combo(n); if (combo < 12 && n >= 12 && onEvt) onEvt('lead', sec()); combo = n; },
+    hit() { if (Track.active) return Track.hit(); if (this.playing) { const r = root(), pm = sec() !== 'chorus'; chord(r + (riffI++ % 4 === 3 ? 7 : 0), Snd.ctx.currentTime, pm ? .1 : .16, pm ? .17 : .15, pm); } },
+    accent() { if (Track.active) return Track.accent(); if (this.playing) { const t = Snd.ctx.currentTime; chord(root() + 12, t, .45, .14); hat(t, true); } },
+    scratch() { if (Track.active) return Track.scratch(); combo = 0; drop = 8; if (this.playing) { const t = Snd.ctx.currentTime; Snd.noise(t, .18, 'bandpass', 600, .5); chord(root() + 1, t, .12, .12); } },
+    finale() { if (Track.active) return Track.finale(); if (this.playing) { const t = Snd.ctx.currentTime; chord(st.key, t, 1.6, .22); crash(t); kick(t); [0, .12, .24, .36].forEach((d, i) => tom(t + d, 220 - i * 35)); } },
     jingle() {
       if (!data.settings.welcome || data.settings.mute || !data.settings.vol) return;
       const ctx = setup(); if (!ctx) return;
@@ -1536,6 +1544,158 @@ const Music = (() => {
 })();
 
 /* ---------- Ramm a Stein ---------- */
+/* ---------- nahrané skladby: analýza beatu a přehrávání ---------- */
+const GENRES = {metal: 'Metal', rock: 'Rock', industrial: 'Industrial', punk: 'Punk', hardrock: 'Hard rock'};
+const Tracks = {
+  list: [],
+  async load() {
+    try { const r = await fetch('music/tracks.json', {cache: 'no-cache'}); if (r.ok) { const j = await r.json(); this.list = (j.tracks || []).filter(t => t.file && t.genre); } } catch (e) {}
+    if (typeof renderMusicSrc === 'function') renderMusicSrc();
+  },
+  genres() { return [...new Set(this.list.map(t => t.genre))]; },
+  pick() {
+    const src = data.settings.musicSrc || 'gen';
+    if (src === 'gen') return null;
+    const pool = src === 'any' ? this.list : this.list.filter(t => t.genre === src);
+    if (!pool.length) return null;
+    const recent = data.stats.lastTracks || [];
+    const fresh = pool.filter(t => !recent.includes(t.file));
+    const t = rnd(fresh.length ? fresh : pool);
+    data.stats.lastTracks = [t.file, ...recent].slice(0, Math.min(3, pool.length - 1)); save();
+    return t;
+  }
+};
+function analyzeBeats(b) {
+  const sr = b.sampleRate, c0 = b.getChannelData(0), c1 = b.numberOfChannels > 1 ? b.getChannelData(1) : c0, N = c0.length, hop = 512;
+  const F = Math.floor(N / hop), eLow = new Float32Array(F), eAll = new Float32Array(F);
+  const a = Math.exp(-2 * Math.PI * 150 / sr);
+  let y = 0;
+  for (let f = 0; f < F; f++) {
+    let sl = 0, sa = 0;
+    for (let i = f * hop, e = i + hop; i < e; i++) { const x = (c0[i] + c1[i]) * .5; y = x + (y - x) * a; sl += y * y; sa += x * x; }
+    eLow[f] = Math.log(1e-7 + sl); eAll[f] = Math.log(1e-7 + sa);
+  }
+  const on = new Float32Array(F), onL = new Float32Array(F);
+  for (let f = 1; f < F; f++) { onL[f] = Math.max(0, eLow[f] - eLow[f - 1]); on[f] = onL[f] + .5 * Math.max(0, eAll[f] - eAll[f - 1]); }
+  const fps = sr / hop;
+  let best = 0, bestLag = fps / 2;
+  for (let bpm = 70; bpm <= 185; bpm += .5) {
+    const lag = 60 * fps / bpm, L = Math.floor(lag), fr = lag - L;
+    let sc = 0;
+    for (let f = 0; f + L + 1 < F; f += 2) sc += on[f] * (on[f + L] * (1 - fr) + on[f + L + 1] * fr);
+    sc *= Math.exp(-Math.pow(Math.log2(bpm / 125), 2) * .9);
+    if (sc > best) { best = sc; bestLag = lag; }
+  }
+  /* zpřesnění: hřebenový filtr přes celou skladbu, fáze podle basových úderů */
+  const pk = new Float32Array(F);
+  for (let f = 1; f < F - 1; f++) pk[f] = Math.max(onL[f - 1], onL[f], onL[f + 1]) + .25 * on[f];
+  const coarse = 60 * fps / bestLag;
+  let bestPh = 0, bestS = -1;
+  for (let bpm = coarse * .97; bpm <= coarse * 1.03; bpm += .02) {
+    const P = 60 * fps / bpm;
+    for (let ph = 0; ph < P; ph += 1) {
+      let sc = 0;
+      for (let k = ph; k < F; k += P) sc += pk[Math.round(k)] || 0;
+      if (sc > bestS) { bestS = sc; bestPh = ph; bestLag = P; }
+    }
+  }
+  const bpm = 60 * fps / bestLag;
+  const beats = [], strong = [], energy = [];
+  for (let k = bestPh; k < F - 1; k += bestLag) {
+    const f = Math.round(k); beats.push(f / fps);
+    let mx = 0; for (let j = Math.max(0, f - 2); j <= Math.min(F - 1, f + 2); j++) mx = Math.max(mx, on[j]);
+    strong.push(mx);
+    let e = 0, n = 0; for (let j = f; j < Math.min(F, f + bestLag); j++) { e += eAll[j]; n++; }
+    energy.push(n ? e / n : -20);
+  }
+  const sMed = [...strong].sort((x, z) => x - z)[Math.floor(strong.length * .5)] || 0;
+  let down = 0, dBest = -1;
+  for (let o = 0; o < 4; o++) { let sc = 0; for (let i = o; i < strong.length; i += 4) sc += strong[i]; if (sc > dBest) { dBest = sc; down = o; } }
+  const bars = [];
+  for (let i = down; i < beats.length; i += 4) bars.push(energy.slice(i, i + 4).reduce((x, z) => x + z, 0) / 4);
+  const bMed = [...bars].sort((x, z) => x - z)[Math.floor(bars.length * .5)] || 0;
+  const loud = bars.map(e => e > bMed + .35);
+  return {bpm: Math.round(bpm), beats, strong: strong.map(v => v > sMed * .8), down, loud, dur: b.duration};
+}
+const Track = (() => {
+  const cache = new Map();
+  let src = null, lp = null, g = null, an = null, t0 = 0, timer = 0, onEvt = null, active = false, combo = 0, nextBeat = 0, loopN = 0, half = false, cur = null;
+  async function get(t) {
+    if (cache.has(t.file)) return cache.get(t.file);
+    const ab = await (await fetch(t.file)).arrayBuffer();
+    const buf = await Snd.ctx.decodeAudioData(ab);
+    const r = {buf, an: analyzeBeats(buf)};
+    cache.set(t.file, r); return r;
+  }
+  const barOf = i => Math.floor((i - an.down) / 4);
+  const secOf = i => an.loud[Math.max(0, barOf(i))] ? 'chorus' : 'verse';
+  function emit(type, i, when) {
+    const cb = onEvt, sec = secOf(i);
+    setTimeout(() => { if (cb && onEvt === cb) cb(type, sec); }, Math.max(0, (when - Snd.ctx.currentTime) * 1000));
+  }
+  function sched() {
+    if (!an || an.beats.length < 8) return;
+    const now = Snd.ctx.currentTime, horizon = now + .15;
+    for (;;) {
+      if (nextBeat >= an.beats.length) { nextBeat = 0; loopN++; }
+      const when = t0 + loopN * an.dur + an.beats[nextBeat];
+      if (!half) {
+        const hb = an.beats[nextBeat + 1] != null ? (an.beats[nextBeat] + an.beats[nextBeat + 1]) / 2 : null;
+        if (when > horizon) break;
+        const i = nextBeat, pos = ((i - an.down) % 4 + 4) % 4, b = barOf(i);
+        if (when > now - .05) {
+          if (pos === 0) { emit('bar', i, when); if (an.loud[b] && (!an.loud[b - 1] || b % 4 === 0)) emit('crash', i, when); }
+          if (an.strong[i] || pos === 0 || pos === 2) emit('kick', i, when);
+          if (pos === 1 || pos === 3) emit('snare', i, when);
+          emit('hat', i, when);
+          if (hb != null) emit('hat', i, t0 + loopN * an.dur + hb);
+        }
+        nextBeat++;
+      }
+    }
+  }
+  return {
+    get active() { return active; },
+    get section() { return active && an ? secOf(Math.max(0, nextBeat - 1)) : ''; },
+    get current() { return cur; },
+    async start(cb, t) {
+      const ctx = Snd.ensure(); if (!ctx) return false;
+      this.stop();
+      const token = {}; this._tok = token;
+      let r;
+      try { r = await get(t); } catch (e) { return false; }
+      if (this._tok !== token || !ex || ex.finished || mode.type !== 'concert') return false;
+      an = r.an; cur = t;
+      lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 20000; lp.Q.value = .7;
+      g = ctx.createGain(); g.gain.value = .9;
+      src = ctx.createBufferSource(); src.buffer = r.buf; src.loop = true;
+      src.connect(lp).connect(g).connect(Snd.out);
+      t0 = ctx.currentTime + .08; src.start(t0);
+      onEvt = cb; active = true; combo = 0; loopN = 0; half = false;
+      nextBeat = 0;
+      clearInterval(timer); timer = setInterval(sched, 25);
+      return true;
+    },
+    stop() {
+      this._tok = null;
+      clearInterval(timer); timer = 0; onEvt = null;
+      if (src) { const s0 = src, g0 = g; try { g0.gain.setTargetAtTime(0, Snd.ctx.currentTime, .15); s0.stop(Snd.ctx.currentTime + .6); } catch (e) {} }
+      src = null; active = false;
+    },
+    combo(n) { if (combo < 12 && n >= 12 && onEvt) onEvt('lead', this.section); combo = n; },
+    hit() { if (!data.settings.keys) return; const t = Snd.ctx.currentTime; Snd.noise(t, .025, 'highpass', 6000, .06); },
+    accent() {},
+    scratch() {
+      combo = 0; if (!lp) return;
+      const t = Snd.ctx.currentTime;
+      lp.frequency.cancelScheduledValues(t); lp.frequency.setValueAtTime(lp.frequency.value, t);
+      lp.frequency.exponentialRampToValueAtTime(450, t + .05); lp.frequency.setTargetAtTime(20000, t + .45, .25);
+      Snd.noise(t, .14, 'bandpass', 700, .3);
+    },
+    finale() { if (!g) return; const t = Snd.ctx.currentTime; Snd.noise(t, 1.4, 'highpass', 4500, .2); g.gain.setTargetAtTime(0, t + 1.2, .6); }
+  };
+})();
+
 function mascotSVG(evil) {
   const wool = evil ? '#5a5a62' : '#f5f0e7', woolS = evil ? '#3d3d44' : '#d3c9b8';
   const face = evil ? '#9a948d' : '#ead8c1', faceS = evil ? '#6e6963' : '#c6ae8f';
@@ -2351,7 +2511,7 @@ function renderHome() {
   $('#weakKeys').innerHTML = weak.map(c => `<span class="cap">${esc(c.toUpperCase())}</span>`).join('');
   $('#reviewBtn').onclick = () => startMode({type: 'review', keys: weak});
   $('#catsPanel').hidden = !data.catsFound;
-  Badges.render(); renderSpark(); renderSources(); renderMute();
+  Badges.render(); renderSpark(); renderSources(); renderMute(); renderMusicSrc();
   $('#setFade').checked = s.fade; $('#setBreaks').checked = s.breaks; $('#setWfx').checked = s.weatherFx;
   $('#setCity').value = s.city ? s.city.name : '';
   $('#cityInfo').textContent = s.city ? `Počasí se bere pro: ${s.city.name}${s.city.region ? ', ' + s.city.region : ''}` : 'Zadej obec a aplikace se bude měnit podle počasí venku.';
@@ -2417,7 +2577,7 @@ function renderHome() {
   $('#gPisk').onclick = () => startMode({type: 'game', g: 'pisk'});
   $('#gTug').onclick = () => startMode({type: 'game', g: 'tug'});
   $('#gDuvet').onclick = () => startMode({type: 'game', g: 'duvet'});
-  bind('#setFade', 'fade'); bind('#setBreaks', 'breaks');
+  bind('#setFade', 'fade'); bind('#setBreaks', 'breaks'); bind('#setMusicSrc', 'musicSrc');
   $('#setWfx').addEventListener('change', e => { data.settings.weatherFx = e.target.checked; save(); Weather.apply(); });
   $('#setMute').addEventListener('change', e => { data.settings.mute = e.target.checked; save(); if (e.target.checked) Music.stop(); renderMute(); });
   $('#cityBtn').onclick = async () => {
@@ -3274,6 +3434,18 @@ function renderSources() {
 /* ---------- zvuky: hlavní vypínač ---------- */
 const SPK_ON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3Z" fill="currentColor" stroke="none"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.8 5.2a6.8 6.8 0 0 1 0 9.6"/></svg>';
 const SPK_OFF = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3Z" fill="currentColor" stroke="none"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg>';
+function renderMusicSrc() {
+  const sel = $('#setMusicSrc'); if (!sel) return;
+  const gs = Tracks.genres(), cnt = g => Tracks.list.filter(t => t.genre === g).length;
+  sel.innerHTML = `<option value="gen">Generovaný metal (hraje podle psaní)</option>` +
+    gs.map(g => `<option value="${g}">${esc(GENRES[g] || g)} – nahrané skladby (${cnt(g)})</option>`).join('') +
+    (gs.length > 1 ? `<option value="any">Náhodně ze všech nahraných</option>` : '');
+  const v = data.settings.musicSrc || 'gen';
+  sel.value = [...sel.options].some(o => o.value === v) ? v : 'gen';
+  $('#musicSrcInfo').textContent = gs.length
+    ? 'Nahrané skladby jsou z Pixabay. Aplikace si u nich sama najde rytmus a pódium hraje s nimi. Generovaný metal navíc hraje kytarou podle tvých úhozů.'
+    : 'Zatím tu nejsou žádné nahrané skladby, hraje generovaný metal.';
+}
 function renderMute() {
   $('#muteBtn').innerHTML = data.settings.mute ? SPK_OFF : SPK_ON;
   $('#muteBtn').title = data.settings.mute ? 'Zvuky jsou vypnuté – kliknutím zapneš' : 'Vypnout všechny zvuky';
@@ -3647,11 +3819,17 @@ function startMode(m, repeatText) {
   fit(); Fx.reset(); render(); focusTrap(); Fade.start(mode);
   if (concert) {
     Stage.setup();
-    Music.start((type, sec) => {
+    const m0 = mode;
+    const beatCb = (type, sec) => {
       if (type === 'kick') { const tb = $('#textbox'); tb.classList.add('beat'); setTimeout(() => tb.classList.remove('beat'), 90); }
       Stage.evt(type, sec);
-    }, Music.styleFor(mode));
-    Stage.say('Ramm', rnd(LINES.rammConcert), 5000);
+    };
+    if ((data.settings.musicSrc || 'gen') !== 'gen' && Tracks.list.length) Stage.say('Ramm', 'Ladím aparaturu… hned to začne.', 2500);
+    Music.startConcert(beatCb, m0).then(t => {
+      if (mode !== m0) return;
+      if (t) Stage.say('Ramm', `Hraje: ${t.title}${t.author ? ' – ' + t.author : ''}. Pojď na to!`, 5000);
+      else Stage.say('Ramm', rnd(LINES.rammConcert), 5000);
+    });
   } else if (mode.type === 'review') Actors.steinIn(fill(rnd(LINES.steinReview), {k: mode.keys.map(c => c.toUpperCase()).join(', ')}), 7000);
   else if (mode.type === 'lesson' && !(data.lessons[mode.idx] && data.lessons[mode.idx].runs)) Actors.say('ramm', newKeysLine(LESSONS[mode.idx]), 9000);
   else if (!cats && !game && Actors.ago('ramm') > 90000) Actors.say('ramm', fill(rnd(LINES.rammHello), {n: nameBit()}), 5000);
@@ -4062,7 +4240,7 @@ syncIdb();
 if (/[?&]demo\b/.test(location.search)) { history.replaceState(null, '', location.pathname); startDemo(); }
 else showSplash();
 loadNews();
-Weather.apply(); Weather.fetchNow(); renderMute(); Eggs.bind();
+Weather.apply(); Weather.fetchNow(); renderMute(); Eggs.bind(); Tracks.load();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').then(() => { if (data.settings.notify) registerPeriodic(); }).catch(() => {});
 }
