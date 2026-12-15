@@ -152,6 +152,10 @@ header.top h1{font-size:1.35rem;margin:0;font-weight:600;flex:1}
 .nlabel b{display:block;font-size:.95rem}
 .nlabel.cl b{font:400 1.08rem var(--metal);letter-spacing:.05em;text-transform:uppercase;background:linear-gradient(180deg,#ffcf5a,#ff6a1a 55%,#c9230c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nlabel.kl b{color:#b06a2c}
+.node.game{width:88px;height:88px}
+.node.game .face{background:radial-gradient(circle at 40% 30%,#e6f4ff,#5aa6e0 55%,#285b91 90%);box-shadow:inset 0 2px 3px rgba(255,255,255,.6),inset 0 -6px 8px rgba(0,30,70,.3),0 8px 22px rgba(40,100,170,.35)}
+.nlabel.gl b{color:#2f78c4}
+[data-mode=dark] .nlabel.gl b{color:#8cc4f5}
 [data-mode=dark] .nlabel.kl b{color:#f0b37a}
 .nlabel.locked{opacity:.55}
 .nlabel .stars{color:var(--gold);letter-spacing:.1em}
@@ -262,6 +266,8 @@ body.concert .ptitle{font:400 1.7rem var(--metal);letter-spacing:.07em;text-tran
 .reward{display:flex;align-items:center;gap:16px;padding:14px 18px;margin-top:14px;border-radius:20px;
   background:color-mix(in srgb,var(--ember) 14%,transparent);border:1px solid color-mix(in srgb,var(--ember) 40%,transparent)}
 .reward .txt{flex:1} .reward b{font-size:1.15rem}
+.saved{color:#2e9d57;margin-top:4px}
+[data-mode=dark] .saved{color:#5fd08a}
 .rankup{margin-top:12px;padding:12px 18px;border-radius:18px;background:#1d1e25;color:#ffb347;font:400 1.2rem var(--metal);letter-spacing:.05em;text-transform:uppercase}
 
 /* Ramm a Stein */
@@ -374,7 +380,28 @@ body.concert .ptitle{font:400 1.7rem var(--metal);letter-spacing:.07em;text-tran
 .catnews b{color:var(--text)}
 .kibble{position:fixed;left:0;top:0;width:12px;height:10px;border-radius:45%;background:#8b5a2b;box-shadow:inset -2px -2px 0 rgba(0,0,0,.28);z-index:60;pointer-events:none}
 .kibble.pis{width:28px;height:10px;border-radius:5px;background:#f0c062;box-shadow:inset 0 -2px 0 #cf9638,inset 0 2px 0 #fff0c4}
-body.catmode .actor{display:none}
+body.catmode .actor,body.gamemode .actor{display:none}
+.gstage{max-width:780px;margin:4px auto 0}
+.gstage svg.gsvg{width:100%;height:auto;display:block;overflow:visible}
+.gstage text{font-family:'Segoe UI',system-ui,sans-serif}
+.gstage .catsvg,.gstage .dogsvg{cursor:default}
+.lump{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s}
+.lump.poke{animation:gpoke .45s}
+.lump.flat{transform:scaleY(.3)}
+.lump.twitch{animation:gtwitch .55s}
+@keyframes gpoke{40%{transform:scaleY(.55) scaleX(1.12)}}
+@keyframes gtwitch{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+#gCas{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.duv.ripple{animation:gripple .8s}
+@keyframes gripple{30%{transform:translateY(-3px)}60%{transform:translateY(2px)}}
+.jarpop{animation:jarpop .35s}
+@keyframes jarpop{50%{transform:scale(1.18)}}
+.stolen{pointer-events:none;z-index:45}
+body.demomode .toast{top:44px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.demobar{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;background:#f5a524;color:#3a2600;font-weight:700;font-size:.85rem;padding:4px 14px;border-radius:0 0 12px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;gap:10px;align-items:center}
+body.demomode .demobar{display:flex}
+.demobar button{border:0;background:rgba(0,0,0,.15);color:inherit;font:inherit;border-radius:8px;padding:2px 10px;cursor:pointer}
 @media(max-width:1000px){.actor{width:84px}.actor .fig{width:84px;height:107px}.bubble{bottom:108px;width:210px;font-size:.88rem}}
 body.no-mascots .actor,body.no-mascots .cat{display:none}
 
@@ -460,6 +487,52 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
 .steps{margin:14px 0 0;padding-left:1.3em}
 .steps li{margin:.35em 0}
 #instBtn svg{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+
+/* počasí, odznaky, pauzy */
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.app{position:relative;z-index:1}
+body.w-clouds .wall{filter:saturate(.75) brightness(.96)}
+body.w-rain .wall,body.w-storm .wall{filter:saturate(.55) brightness(.86)}
+body.w-fog .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.12))}
+body.w-night .wall::before{content:"";position:absolute;inset:0;background:rgba(8,12,40,.22)}
+body.flash .wall{filter:brightness(1.8)!important;transition:none}
+.wchip{display:inline-flex;align-items:center;gap:6px;padding:.3em .9em;border-radius:999px;font-size:.88rem;white-space:nowrap}
+.wchip svg{width:18px;height:18px}
+.iconbtn{padding:.45em .7em;line-height:0}
+.iconbtn svg{width:18px;height:18px}
+.xmas-only{display:none}
+body.xmas .xmas-only{display:block}
+.xhat,.xbow{display:none}
+body.xmas .xhat,body.xmas .xbow{display:inline}
+.day.we i{border-style:dashed;opacity:.5}
+.day.sh i{background:radial-gradient(circle at 35% 30%,#bfe3ff,#4c8fd8);border-color:#4c8fd8}
+.spark{margin-top:10px;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.spark svg{width:170px;height:34px;overflow:visible}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.badge{text-align:center;font-size:.72rem;line-height:1.15;color:var(--muted)}
+.badge.on{color:var(--text)}
+.medal{width:46px;height:46px;display:block;margin:0 auto 4px}
+.medal text{font:800 13px var(--font)}
+.badge:not(.on) .medal{opacity:.45}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:999px}
+.toast.show{animation:tin .45s cubic-bezier(.3,1.5,.6,1)}
+@keyframes tin{from{transform:translate(-50%,-30px);opacity:0}}
+.toast div{display:flex;flex-direction:column;line-height:1.2}
+.toast small{color:var(--muted);font-size:.75rem}
+.toast span{font-size:.82rem;color:var(--muted)}
+.toast .medal{margin:0;width:42px;height:42px}
+.srcs{margin-top:10px}
+.srcs summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.srcs .grp{margin:8px 0 2px;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.srcs label{display:flex;align-items:center;gap:8px;padding:2px 0;font-size:.92rem}
+.srcs input{accent-color:var(--accent);width:16px;height:16px}
+.brk .steps li{margin:.6em 0}
+.brkbar{margin:14px 0 4px}
+.brkbar div{transition:width 60s linear}
+.kbwrap{--kbo:1}
+.kbwrap .key{transition:background .1s,transform .1s,box-shadow .1s,opacity .9s}
+.kbwrap .key:not(.on):not(.bad):not(.newk){opacity:var(--kbo)}
+.kbwrap .hands{opacity:var(--kbo);transition:opacity .9s}
 #trap{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0;resize:none}
 </style>
 </head>
@@ -471,6 +544,8 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
   <header class="top">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="#1d1e25"/><path d="M20 25c-9-6-14 3-10 9 3 4 9 2 7-3" fill="none" stroke="#c89b62" stroke-width="5" stroke-linecap="round"/><path d="M44 25c9-6 14 3 10 9-3 4-9 2-7-3" fill="none" stroke="#c89b62" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="12" ry="14" fill="#eadbc6"/><circle cx="27.5" cy="34" r="2.4" fill="#1b1b1f"/><circle cx="36.5" cy="34" r="2.4" fill="#1b1b1f"/><path d="M28 43q4 3 8 0" stroke="#6b5545" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M32 4c4 5 6 8 3.5 12.5-1.3 2.2-5.7 2.2-7 0C26 12 30 9 32 4z" fill="#ff7a1a"/></svg>
     <h1>Psaní všemi deseti</h1>
+    <span class="wchip glass" id="wchip" hidden></span>
+    <button class="btn iconbtn" id="muteBtn" title="Zvuky zapnout / vypnout"></button>
     <button class="btn" id="instBtn" title="Nainstalovat jako aplikaci"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Nainstalovat</button>
     <button class="btn" id="whoBtn" title="Přepnout uživatelku"></button>
     <div class="seg glass" id="segMode"><button data-v="light">Světlý</button><button data-v="dark">Tmavý</button><button data-v="auto">Auto</button></div>
@@ -489,6 +564,7 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
           <div class="xpnum"><div><b id="xpTotal">0</b><div class="small muted">XP celkem</div></div></div>
         </div>
         <div class="week" id="week"></div>
+        <div class="spark" id="spark"></div>
       </div>
       <div class="goalbox">
         <div class="goal-lbl"><span>Dnešní cíl</span><span id="goalTxt"></span></div>
@@ -507,10 +583,20 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
           <div class="weak-keys" id="weakKeys"></div>
           <button class="btn" id="reviewBtn">Procvičit je</button>
         </div>
+        <div class="panel glass xmas-only" id="xmasPanel">
+          <h2>Vánoční speciál</h2>
+          <div class="small muted">Do Tří králů je tu navíc vánoční koncert a vánoční zajímavosti.</div>
+          <p><button class="btn ember" id="xConcert">Vánoční koncert</button> <button class="btn" id="xFacts">Vánoční zajímavosti</button></p>
+        </div>
+        <div class="panel glass" id="badgePanel">
+          <h2>Odznaky <span class="small muted" id="badgeCount"></span></h2>
+          <div class="badges" id="badgeGrid"></div>
+        </div>
         <div class="panel glass" id="newsPanel" hidden>
           <h2>Čtení z webu</h2>
-          <div class="small muted">Nové články z 21. století, VTM a Vědátora. Přepíšeš nadpis a úvod, celý článek si pak otevřeš na webu.</div>
+          <div class="small muted">Nové články z webů, které si vybereš. Přepíšeš nadpis a úvod, celý článek si pak otevřeš na webu.</div>
           <ul class="rewards" id="newsList"></ul>
+          <details class="srcs"><summary>Vybrat weby</summary><div id="srcList"></div></details>
         </div>
         <div class="panel glass">
           <h2>Zajímavosti</h2>
@@ -518,9 +604,20 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
           <p><button class="btn" id="factBtn">Přepsat zajímavost</button></p>
         </div>
         <div class="panel glass" id="catsPanel" hidden>
-          <h2>Axel a Casper</h2>
+          <h2>Axel, Casper a Arrow</h2>
           <div class="small muted">Každé napsané slovo je jedna dobrota. Axel chce piškoty, Casper granule.</div>
           <p><button class="btn" id="catsBtn">Nakrmit kočky</button></p>
+          <div class="small muted">Hry na procvičení:</div>
+          <p class="btnrow"><button class="btn" id="gPisk">Zachraň piškoty</button><button class="btn" id="gTug">Přetahovaná</button><button class="btn" id="gDuvet">Kde je Casper?</button></p>
+        </div>
+        <div class="panel glass savebox">
+          <h2>Jak se ukládá postup</h2>
+          <ul class="tips small">
+            <li><b>Nemusíš nic dělat.</b> Po každém cvičení se postup uloží sám – XP, série, odměny i nastavení.</li>
+            <li>Ukládá se do tohoto prohlížeče na tomto počítači. Každá hráčka má svůj profil.</li>
+            <li>Na jiném počítači nebo telefonu začneš od nuly. Postup přeneseš přes <b>Nastavení → Záloha → Uložit do souboru</b> a na druhém počítači <b>Nahrát</b>.</li>
+            <li>Pozor na <b>vymazání dat prohlížeče</b> (historie, soubory cookie). Smaže i postup – předtím si udělej zálohu.</li>
+          </ul>
         </div>
         <div class="panel glass">
           <h2>Odměny od Ramma</h2>
@@ -560,7 +657,14 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
           <label class="field"><span>Zobrazovat klávesnici</span><input type="checkbox" id="setKb"></label>
           <label class="field"><span>Zobrazovat ruce</span><input type="checkbox" id="setHands"></label>
           <label class="field"><span>Ramm, Stein a kočky</span><input type="checkbox" id="setMascots"></label>
+          <label class="field"><span>Klávesnici postupně ztlumovat</span><input type="checkbox" id="setFade"></label>
+          <label class="field"><span>Připomínat pauzu na protažení</span><input type="checkbox" id="setBreaks"></label>
+          <h3>Počasí a roční období</h3>
+          <label class="field"><span>Sníh, déšť a vánoční výzdoba</span><input type="checkbox" id="setWfx"></label>
+          <div class="field"><input type="text" id="setCity" placeholder="Město nebo obec" style="flex:1;width:auto"><button class="btn small" id="cityBtn">Uložit</button></div>
+          <div class="small muted" id="cityInfo"></div>
           <h3>Zvuky</h3>
+          <label class="field"><span><b>Všechny zvuky vypnout</b></span><input type="checkbox" id="setMute"></label>
           <label class="field"><span>Hlasitost</span><input type="range" id="setVol" min="0" max="100" step="5"></label>
           <label class="field"><span>Uvítací znělka</span><input type="checkbox" id="setWelcome"></label>
           <label class="field"><span>Zvuky úhozů</span><input type="checkbox" id="setKeys"></label>
@@ -571,6 +675,7 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
           <div class="field"><span>Upozornění do systému</span><button class="btn small" id="notifyBtn">Zapnout</button></div>
           <div class="small muted" id="notifyInfo"></div>
           <h3>Záloha</h3>
+          <div class="small muted">Postup se ukládá sám do tohoto prohlížeče. Záloha do souboru se hodí pro přenos na jiný počítač nebo pro jistotu před mazáním dat prohlížeče.</div>
           <div class="field"><span>Postup všech hráček</span><span><button class="btn small" id="expBtn">Uložit do souboru</button> <button class="btn small" id="impBtn">Nahrát</button></span></div>
           <input type="file" id="impFile" accept=".json,application/json" hidden>
           <p><button class="linkbtn" id="resetBtn">Smazat veškerý postup</button> · <button class="linkbtn" id="delProfile">Odstranit tento profil</button></p>
@@ -607,11 +712,16 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
         </div>
         <div class="catnews" id="catNews"></div>
       </div>
+      <div id="gameArea" hidden>
+        <div class="gstage" id="gStage"></div>
+        <div class="catnews" id="gNews"></div>
+      </div>
       <div class="kbcenter"><div class="kbwrap glass" id="kbwrap"><div class="kb" id="kb"></div><div class="hands" id="hands"></div></div></div>
     </div>
     <div class="result glass" id="result" hidden>
       <div class="rhead"><h2 id="rTitle"></h2><span class="stars" id="rStars"></span><span class="xpgain" id="rXp"></span></div>
       <div class="muted" id="rMsg"></div>
+      <div class="saved small">✓ Postup uložen automaticky</div>
       <div class="rgrid">
         <div><span>Rychlost</span><b id="rSpeed"></b><span>úhozů za minutu</span></div>
         <div><span>Přesnost</span><b id="rAcc"></b></div>
@@ -644,6 +754,21 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
 <div class="cat" id="actCasper"><div class="bubble glass" hidden></div><div class="fig"></div></div>
 <div class="cat" id="actArrow"><div class="bubble glass" hidden></div><div class="fig"></div></div>
 
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast glass" id="toast" hidden></div>
+<div class="modal" id="breakModal" hidden>
+  <div class="card glass inst brk">
+    <h2>Pauza na protažení</h2>
+    <div class="muted">Dvacet minut psaní je za tebou. Minutka pro ruce a oči udělá víc než další cvičení.</div>
+    <ol class="steps">
+      <li><b>Zápěstí:</b> natáhni ruku před sebe dlaní ven a druhou rukou jemně přitáhni prsty k sobě. Asi 15 vteřin, pak druhá ruka.</li>
+      <li><b>Prsty:</b> pevně zatni pěsti a pak prsty co nejvíc roztáhni. Desetkrát.</li>
+      <li><b>Ramena a oči:</b> desetkrát zakruž rameny dozadu a pak se chvíli dívej z okna do dálky.</li>
+    </ol>
+    <div class="meter blue brkbar"><div id="brkBar"></div></div>
+    <p><button class="btn primary" id="breakDone">Hotovo, protaženo</button> <button class="btn" id="breakSkip">Teď ne</button></p>
+  </div>
+</div>
 <div class="modal" id="instModal" hidden>
   <div class="card glass inst">
     <button class="x" id="instClose" aria-label="Zavřít">✕</button>
@@ -655,6 +780,7 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
     <ol class="steps" id="instSteps"></ol>
   </div>
 </div>
+<div class="demobar" id="demoBar">DEMO · vše odemčené, nic se neukládá ani nepočítá <button id="demoExit">Ukončit demo</button></div>
 <div class="splash" id="splash" hidden>
   <div class="card glass">
     <div class="duo"><div id="spRamm"></div><div id="spStein"></div></div>
@@ -664,6 +790,7 @@ body.no-mascots .actor,body.no-mascots .cat{display:none}
     <input id="spNick" maxlength="20" placeholder="tvoje přezdívka" autocomplete="off" spellcheck="false" hidden>
     <button class="btn primary big" id="spGo">Na pódium</button>
     <div><button class="linkbtn" id="spNew" hidden>Přidat novou hráčku</button></div>
+    <div><button class="linkbtn" id="spDemo">Jen se podívat – demo, vše odemčené, nic se neukládá</button></div>
     <div class="small muted" id="spHint">Stačí stisknout Enter</div>
   </div>
 </div>
@@ -785,8 +912,31 @@ const FACTS = [
   'Nejstarší známé recepty jsou zapsané na hliněných tabulkách ze starověké Mezopotámie.',
   'Sklo vyrábějí lidé už přes čtyři tisíce let. Nejstarší skleněné korálky pocházejí z Mezopotámie a Egypta.',
   'Karlův most se začal stavět v roce 1357 za vlády Karla IV. a dlouho byl jediným mostem přes Vltavu v Praze.',
-  'Mravenci nespí jako lidé. Během dne si dopřávají stovky krátkých zdřímnutí.'
+  'Mravenci nespí jako lidé. Během dne si dopřávají stovky krátkých zdřímnutí.',
+  'Vysoké Studnice leží na Vysočině nedaleko Jihlavy. První písemná zmínka o obci pochází z roku 1342.',
+  'Ve Vysokých Studnicích žije zhruba čtyři sta lidí. Obec leží ve výšce kolem 568 metrů nad mořem.',
+  'Dominantou Vysokých Studnic je kostel Nejsvětější Trojice.',
+  'Jihlava je nejstarší horní město v českých zemích. Její příběh začíná na konci 12. století a bohatství jí přineslo stříbro.',
+  'Jihlavě se kdysi říkalo stříbrná pokladnice českého království.',
+  'Pod Jihlavou se táhne zhruba pětadvacet kilometrů chodeb. Jihlavské katakomby patří k největším městským podzemím v Česku.',
+  'Chodby jihlavského podzemí vznikaly od 14. století jako sklepy a sklady měšťanských domů. Návštěvníci projdou okruh dlouhý asi 400 metrů.',
+  'V části jihlavského podzemí jsou stěny pokryté bělavou vrstvou, která po nasvícení zeleně světélkuje.',
+  'Skladatel Gustav Mahler prožil v Jihlavě dětství a mládí. Jeho rodina se sem přestěhovala z nedalekého Kaliště.',
+  'Jihlavská zoo se specializuje mimo jiné na kočkovité šelmy. Axel a Casper by tam měli spoustu vzdálených příbuzných.',
+  'Kostel svatého Jakuba Většího v Jihlavě byl založen už v roce 1243.',
+  'V historickém centru Jihlavy je přes dvě stě chráněných památek.',
+  'Kašny na jihlavském náměstí nahradily v roce 1797 dvě dřevěné studny.',
+  'Jihlava leží na staré hranici mezi Čechami a Moravou. Německy se jmenovala Iglau.'
 ];
+const XFACTS = [
+  'Vánoční stromek se v českých domácnostech začal rozšiřovat v 19. století. Za prvního, kdo ho u nás ozdobil, se považuje Jan Karel Liebich.',
+  'Na Štědrý den se dřív jedla hlavně kuba z krup a hub. Kapr se na sváteční stůl dostal až mnohem později.',
+  'Rozkrojené jablko s hvězdičkou ze semínek má podle tradice slibovat zdraví po celý příští rok.',
+  'Lodičky ze skořápek ořechů se svíčkou se pouštějí na vodu, aby ukázaly, kam koho zavane nový rok.',
+  'Kdo se na Štědrý den postí až do večera, má podle pověsti uvidět zlaté prasátko.',
+  'Sněhové vločky mají obvykle šest ramen. Žádné dvě prý nejsou úplně stejné.'
+];
+const XMAS_CONCERT = {t: 'Vánoční přídavek', text: 'Za oknem padá sníh a v kuchyni voní cukroví. Na stromku blikají světla, kočky honí ozdoby a pes čeká na kousek vánočky. Ramm ladí kytaru a Stein potichu brouká koledu.'};
 const CAT_WORDS = 'granule miska mňau mňam předení myška klubíčko ocásek tlapka vousky mlsná hladový kocour kočka pelíšek škrabadlo polštář okno ptáček drbání spánek rybička konzerva krmení packa čumáček piškot piškoty gauč deka fousky'.split(' ');
 const SONGS = [
   ['Sonne','StZcUAPRRac'],['Du hast','W3q8Od5qJio'],['Deutschland','NeQM1c-XCDc'],['Ich will','EOnSh3QlpbQ'],
@@ -828,14 +978,18 @@ const CONCERTS = [
   {t:'Bouřka nad městem', after:22, text:'Nad městem se valí černé mraky a hrom duní mezi střechami. Blesk rozsvítí ulici jako reflektor. Déšť bubnuje do oken a město poslouchá.'}
 ];
 const CATLEVELS = [{t:'Hladová Axel', after:6}, {t:'Casperova miska', after:17}, {t:'Kočičí hostina', after:22}];
-const L_ = i => ({kind:'lesson', i}), C_ = i => ({kind:'concert', i}), K_ = i => ({kind:'cats', i});
+const GAMELEVELS = [
+  {g:'pisk', t:'Zachraň piškoty', after:2}, {g:'tug', t:'Přetahovaná', after:7}, {g:'duvet', t:'Kde je Casper?', after:12},
+  {g:'tug', t:'Arrow nepustí', after:22}, {g:'pisk', t:'Axel má hlad', after:22}, {g:'duvet', t:'Casper v peřinách', after:22}
+];
+const L_ = i => ({kind:'lesson', i}), C_ = i => ({kind:'concert', i}), K_ = i => ({kind:'cats', i}), G_ = i => ({kind:'game', i});
 const UNITS = [
-  {t:'Základní řada', d:'Prsty na výchozí pozici. Odsud se všechno rodí.', nodes:[L_(0),L_(1),L_(2),L_(3),C_(0),L_(4)]},
-  {t:'Horní řada', d:'Prsty vyjíždějí nahoru a vracejí se domů.', nodes:[L_(5),L_(6),K_(0),L_(7),C_(1),L_(8),L_(9)]},
-  {t:'Dolní řada a interpunkce', d:'Spodní písmena, čárky a tečky.', nodes:[L_(10),L_(11),C_(2),L_(12),L_(13),L_(14)]},
+  {t:'Základní řada', d:'Prsty na výchozí pozici. Odsud se všechno rodí.', nodes:[L_(0),L_(1),L_(2),G_(0),L_(3),C_(0),L_(4)]},
+  {t:'Horní řada', d:'Prsty vyjíždějí nahoru a vracejí se domů.', nodes:[L_(5),L_(6),K_(0),L_(7),G_(1),C_(1),L_(8),L_(9)]},
+  {t:'Dolní řada a interpunkce', d:'Spodní písmena, čárky a tečky.', nodes:[L_(10),L_(11),C_(2),L_(12),G_(2),L_(13),L_(14)]},
   {t:'Velká písmena a háčky', d:'Shift, háčky a čárky – čeština naplno.', nodes:[L_(15),C_(3),L_(16),L_(17),K_(1),L_(18),L_(19),L_(20),C_(4)]},
   {t:'Finále', d:'Číslice, souvislý text a velký koncert.', nodes:[L_(21),L_(22),C_(5)]},
-  {t:'Přídavky', d:'Bonusové koncerty a kočičí hostina.', nodes:[C_(6),C_(7),K_(2),C_(8),C_(9)], fire:true}
+  {t:'Přídavky', d:'Bonusové koncerty a kočičí hostina.', nodes:[C_(6),G_(3),C_(7),K_(2),G_(4),C_(8),G_(5),C_(9)], fire:true}
 ];
 const PATH = UNITS.flatMap(u => u.nodes);
 const RANKS = [[0,'Roadie'],[150,'Technik u pódia'],[400,'Předskokan'],[900,'Klubová kapela'],[1800,'Hlavní hvězda'],[3500,'Legenda stadionů'],[6000,'Pyrotechnik']];
@@ -871,9 +1025,11 @@ const nameBit = () => data.settings.name ? ', ' + data.settings.name : '';
 /* ---------- data ---------- */
 const STORE = 'psani-vsemi-deseti-v1';
 const defaults = () => ({
-  lessons: {}, concerts: {}, catLv: {}, myConcerts: [], keys: {}, days: {}, rewards: [], history: [], xp: 0, sinceReview: 0, sinceCats: 0, catsFound: false,
+  lessons: {}, concerts: {}, catLv: {}, gameLv: {}, demo: false, myConcerts: [], badges: {}, stats: {}, fadeSaid: false, keys: {}, days: {}, rewards: [], history: [], xp: 0, sinceReview: 0, sinceCats: 0, catsFound: false,
   settings: {mode: 'auto', name: '', goal: 50, hour: 18, big: false, keyboard: true, hands: true, mascots: true,
-    vol: 70, welcome: true, keys: true, sound: true, music: true, catSnd: true, notify: false, notifiedDay: ''}
+    vol: 70, mute: false, welcome: true, keys: true, sound: true, music: true, catSnd: true, notify: false, notifiedDay: '',
+    fade: true, breaks: true, weatherFx: true, city: null,
+    sources: ['21stoleti', 'vtm', 'vedator', 'osel', 'abc', 'epocha', 'priroda', 'psikocky', 'apetit']}
 });
 const PKEY = 'psani-profily';
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -904,7 +1060,7 @@ function load(id) {
   return defaults();
 }
 function save() { if (!pid) return; lsSet(STORE + ':' + pid, JSON.stringify(data)); syncIdb(); }
-function useProfile(id) { pid = id; data = load(id); profiles.last = id; saveProfiles(); applyTheme(); }
+function useProfile(id) { document.body.classList.remove('demomode'); pid = id; data = load(id); profiles.last = id; saveProfiles(); applyTheme(); if (window.Weather) Weather.fetchNow(); }
 function addProfile(name) {
   const ex1 = profiles.list.find(x => x.name.toLowerCase() === name.toLowerCase());
   if (ex1) { useProfile(ex1.id); return false; }
@@ -917,12 +1073,23 @@ function addProfile(name) {
 const today = () => dayKey(new Date());
 const dayRec = k => data.days[k] || (data.days[k] = {ms: 0, ex: 0, xp: 0, goal: false});
 const practiced = k => data.days[k] && data.days[k].ex > 0;
-function streak() {
-  const d = new Date(); let n = 0;
-  if (!practiced(dayKey(d))) d.setDate(d.getDate() - 1);
-  while (practiced(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
-  return n;
+const isWeekend = d => d.getDay() === 0 || d.getDay() === 6;
+function weekId(d) { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return dayKey(m); }
+function streakCalc(days) {
+  const has = k => days && days[k] && days[k].ex > 0;
+  const d = new Date(), shields = new Set(), used = {}; let n = 0, pend = [];
+  if (!has(dayKey(d))) d.setDate(d.getDate() - 1);
+  for (let i = 0; i < 500; i++) {
+    const k = dayKey(d);
+    if (has(k)) { n++; pend.forEach(x => shields.add(x)); pend = []; }
+    else if (isWeekend(d)) { /* víkend se nepočítá */ }
+    else if (!used[weekId(d)] && n > 0) { used[weekId(d)] = 1; pend.push(k); }
+    else break;
+    d.setDate(d.getDate() - 1);
+  }
+  return {n, shields};
 }
+function streak() { return streakCalc(data.days).n; }
 const dny = n => n === 1 ? 'den' : (n >= 2 && n <= 4 ? 'dny' : 'dní');
 function rankOf(xp) {
   let i = 0; while (i + 1 < RANKS.length && xp >= RANKS[i + 1][0]) i++;
@@ -946,9 +1113,10 @@ function weakKeys(limit = 5, allowed) {
 function nodeDone(n) {
   if (n.kind === 'lesson') return !!(data.lessons[n.i] && data.lessons[n.i].passes >= PASSES);
   if (n.kind === 'concert') return !!(data.concerts[n.i] && data.concerts[n.i].done);
+  if (n.kind === 'game') return !!(data.gameLv[n.i] && data.gameLv[n.i].done);
   return !!(data.catLv[n.i] && data.catLv[n.i].done);
 }
-const nodeUnlocked = idx => idx === 0 || nodeDone(PATH[idx - 1]);
+const nodeUnlocked = idx => !!data.demo || idx === 0 || nodeDone(PATH[idx - 1]) || nodeDone(PATH[idx]);
 function currentNode() { const i = PATH.findIndex(n => !nodeDone(n)); return i < 0 ? PATH.length - 1 : i; }
 function maxLessonIdx() {
   let last = 0;
@@ -957,8 +1125,9 @@ function maxLessonIdx() {
 }
 function needFor(m) {
   if (m.type === 'lesson') return passAccL(m.idx);
-  if (m.type === 'concert') return m.custom != null ? passAccL(maxLessonIdx()) : passAccL(CONCERTS[m.idx].after);
+  if (m.type === 'concert') return (m.custom != null || m.special) ? passAccL(maxLessonIdx()) : passAccL(CONCERTS[m.idx].after);
   if (m.type === 'cats') return passAccL(m.idx != null ? CATLEVELS[m.idx].after : maxLessonIdx());
+  if (m.type === 'game') return passAccL(m.idx != null ? GAMELEVELS[m.idx].after : maxLessonIdx());
   return 95;
 }
 
@@ -1027,7 +1196,7 @@ function genSentences(target = 140) {
   for (const x of s) { out.push(x); len += x.length + 1; if (len >= target) break; }
   return out.join(' ');
 }
-function genFacts() { const a = [...FACTS].sort(() => Math.random() - .5); return a[0] + ' ' + a[1]; }
+function genFacts(set) { const a = [...(set === 'xmas' ? XFACTS : FACTS)].sort(() => Math.random() - .5); return a[0] + ' ' + a[1]; }
 function genReview(keys) {
   const all = LESSONS[maxLessonIdx()].learned;
   const letters = [...all].filter(isLetter);
@@ -1091,7 +1260,7 @@ const Snd = (() => {
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
     o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
   }
-  const on = k => data.settings[k] && data.settings.vol > 0 && ensure();
+  const on = k => data.settings[k] && !data.settings.mute && data.settings.vol > 0 && ensure();
   return {
     ensure, noise, osc, get out() { return out; }, get ctx() { return ctx; },
     key(space) { if (!on('keys')) return; const t = ctx.currentTime; noise(t, .03, 'bandpass', space ? 1100 : 2300 + Math.random() * 900, space ? .22 : .3, 1.2); osc('sine', space ? 110 : 170, 70, t, .045, .15); },
@@ -1172,7 +1341,7 @@ const Music = (() => {
   return {
     get playing() { return !!timer; },
     start(cb) {
-      if (!data.settings.music || !data.settings.vol) return;
+      if (!data.settings.music || data.settings.mute || !data.settings.vol) return;
       const ctx = setup(); if (!ctx) return;
       onBeat = cb; step = 0; riffI = 0; nextT = ctx.currentTime + .08;
       clearInterval(timer); timer = setInterval(sched, 25);
@@ -1183,7 +1352,7 @@ const Music = (() => {
     scratch() { if (timer) { Snd.noise(Snd.ctx.currentTime, .18, 'bandpass', 600, .5); chord(41, Snd.ctx.currentTime, .12, .12); } },
     finale() { if (timer) { const t = Snd.ctx.currentTime; chord(40, t, 1.4, .22); Snd.noise(t, 1.2, 'highpass', 4000, .25); kick(t); } },
     jingle() {
-      if (!data.settings.welcome || !data.settings.vol) return;
+      if (!data.settings.welcome || data.settings.mute || !data.settings.vol) return;
       const ctx = setup(); if (!ctx) return;
       const t = ctx.currentTime + .05;
       kick(t); chord(40, t, .22, .2); chord(40, t + .3, .18, .2); kick(t + .6); chord(43, t + .6, .22, .2);
@@ -1225,6 +1394,7 @@ function mascotSVG(evil) {
       ${brows}
       <ellipse cx="60" cy="62" rx="6.5" ry="4.2" fill="${snout}"/><circle cx="57.5" cy="61.5" r="1.1" fill="#5d4a3d"/><circle cx="62.5" cy="61.5" r="1.1" fill="#5d4a3d"/>
       ${mouth}
+      <g class="xhat"><path d="M36 30 Q52 -14 88 16 Q60 14 36 30Z" fill="#d42a2a"/><path d="M34 30 Q60 16 86 22" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="89" cy="14" r="6" fill="#fff"/></g>
     </g>
     <g class="flame"><path d="M60 -14 C67 -5 71 0 67 8 C64.5 13 55.5 13 53 8 C49 0 56 -3 60 -14 Z" fill="#ff6a13"/><path d="M60 -4 C63.5 0 65 3 63 7.5 C61.8 10 58.2 10 57 7.5 C55.5 3.5 58.5 1 60 -4 Z" fill="#ffd35c"/></g>
   </g></svg>`;
@@ -1342,6 +1512,7 @@ function catSit(kind) {
     <ellipse class="mopen" cx="50" cy="49" rx="4.2" ry="3.8" fill="#7a3b3b"/>
     <g stroke="${c.wh}" stroke-width=".7" stroke-linecap="round" opacity=".85"><path d="M39 43 L20 40 M39 45 L20 47 M39 47 L22 52 M61 43 L80 40 M61 45 L80 47 M61 47 L78 52"/></g>
   </g>
+  <g class="xbow" transform="translate(50 57) scale(1)"><path d="M-8 -5 L0 0 L-8 5Z M8 -5 L0 0 L8 5Z" fill="#d42a2a" stroke="#8e1a1a" stroke-width=".8"/><circle r="2.3" fill="#b01f1f"/></g>
   ${ZZZ(70, 4)}
   </svg>`;
 }
@@ -1369,6 +1540,7 @@ function catWalk(kind) {
     <ellipse class="mopen" cx="148" cy="44" rx="3.6" ry="3.2" fill="#7a3b3b"/>
     <g stroke="${c.wh}" stroke-width=".7" stroke-linecap="round" opacity=".85"><path d="M147 38 L164 34 M147 40 L164 41 M147 42 L162 47"/></g>
   </g>
+  <g class="xbow" transform="translate(122 50) scale(1)"><path d="M-8 -5 L0 0 L-8 5Z M8 -5 L0 0 L8 5Z" fill="#d42a2a" stroke="#8e1a1a" stroke-width=".8"/><circle r="2.3" fill="#b01f1f"/></g>
   ${ZZZ(140, 0)}
   </svg>`;
 }
@@ -1438,7 +1610,7 @@ function dogHead(g) {
     <g class="open"><ellipse cx="153" cy="26" rx="2.9" ry="2.6" fill="#3b2412"/><circle class="pupil" cx="153" cy="26" r="1.6" fill="#000"/><circle cx="152.2" cy="25.2" r=".7" fill="#fff"/></g>
     <path d="M161 42 Q167 46 173 41" stroke="#120e0c" stroke-width="1.3" fill="none" stroke-linecap="round"/>
     <path class="tongue" d="M163 42 Q164 56 170 53 Q171 47 168 42Z" fill="#e5707f" stroke="#b9485a" stroke-width=".9"/>
-    <path d="M136 41 Q143 50 154 46" stroke="#b8322e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M136 41 Q143 50 154 46" stroke="#b8322e" stroke-width="3.2" fill="none" stroke-linecap="round"/><g class="xbow" transform="translate(144 48) scale(1.2)"><path d="M-8 -5 L0 0 L-8 5Z M8 -5 L0 0 L8 5Z" fill="#d42a2a" stroke="#8e1a1a" stroke-width=".8"/><circle r="2.3" fill="#b01f1f"/></g>
     <g class="slipper"><path d="M156 44 Q150 39 160 37 L180 39 Q186 41 182 46 L162 50 Q155 50 156 44Z" fill="#5b8ee0" stroke="#3a64a8" stroke-width="1.3"/><circle cx="166" cy="42" r="1.4" fill="#3a64a8"/><circle cx="173" cy="42" r="1.4" fill="#3a64a8"/></g>`;
 }
 function dogDefs(g) {
@@ -1491,7 +1663,7 @@ function dogSit() {
       <ellipse cx="60" cy="51" rx="5.5" ry="3.8" fill="#0d0d0d"/>
       <path d="M54 63 Q60 67 66 63" stroke="#0d0d0d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <path d="M61 64 Q63 80 70 76 Q70 68 66 63Z" fill="#e5707f" stroke="#b9485a" stroke-width="1"/>
-      <path d="M40 66 Q60 76 80 66" stroke="#b8322e" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M40 66 Q60 76 80 66" stroke="#b8322e" stroke-width="3.4" fill="none" stroke-linecap="round"/><g class="xbow" transform="translate(60 71) scale(1.3)"><path d="M-8 -5 L0 0 L-8 5Z M8 -5 L0 0 L8 5Z" fill="#d42a2a" stroke="#8e1a1a" stroke-width=".8"/><circle r="2.3" fill="#b01f1f"/></g>
       <g class="slipper"><path d="M36 64 Q30 58 40 56 L66 58 Q74 60 70 66 L42 70 Q34 70 36 64Z" fill="#5b8ee0" stroke="#3a64a8" stroke-width="1.4"/><circle cx="46" cy="62" r="1.6" fill="#3a64a8"/><circle cx="54" cy="61" r="1.6" fill="#3a64a8"/><circle cx="62" cy="62" r="1.6" fill="#3a64a8"/></g>
     </g>
   </svg>`;
@@ -1542,17 +1714,56 @@ const Cats = (() => {
   }
   function found() { if (!data.catsFound) { data.catsFound = true; save(); if (view() === 'home') renderHome(); } }
   function start() {
-    if (active || !data.settings.mascots || document.body.classList.contains('catmode') || document.body.classList.contains('concert')) return false;
+    if (active || !data.settings.mascots || document.body.classList.contains('catmode') || document.body.classList.contains('gamemode') || document.body.classList.contains('concert')) return false;
     if (view() === 'practice' && ex && !ex.finished) return false;
     active = true; Actors.hide(); return true;
   }
   function end() {
-    timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(chase); chase = 0;
+    timers.forEach(clearTimeout); timers = []; giveBack(); cancelAnimationFrame(chase); chase = 0;
     st.arrow.carry = false;
     for (const w of ['axel', 'casper', 'arrow']) { place(w, -300); el[w].querySelector('.bubble').hidden = true; }
     active = false; Actors.show();
   }
   function walkOut(who, ms = 4000) { move(who, W() + 80, ms, 'sit'); }
+  let stolen = null;
+  function giveBack() { if (stolen) { stolen.cl.remove(); stolen.src.style.visibility = ''; stolen = null; } }
+  function grab(who, sel, take, backTxt) {
+    const src = document.querySelector(sel);
+    const r0 = src && src.getBoundingClientRect();
+    if (view() !== 'home' || !r0 || !r0.width || r0.top < 0 || r0.bottom > innerHeight - 170) { SCENES[who === 'arrow' ? 'arrowSlipper' : 'theft'](); return; }
+    const tx = Math.max(10, Math.min(W() - 130, r0.left + r0.width / 2 - 59)), fast = who === 'arrow';
+    const d1 = Math.round((tx + 160) * (fast ? 1.6 : 3.4)), mouthY = who === 'arrow' ? 62 : 54;
+    pose(who, 'sit'); place(who, -160); move(who, tx, d1);
+    T(() => {
+      const a = el[who].getBoundingClientRect(), sc = Math.min(.6, 80 / r0.width);
+      const cl = src.cloneNode(true); cl.removeAttribute('id'); cl.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+      cl.classList.add('stolen');
+      Object.assign(cl.style, {position: 'fixed', left: r0.left + 'px', top: r0.top + 'px', width: r0.width + 'px', height: r0.height + 'px', margin: 0, boxSizing: 'border-box'});
+      document.body.appendChild(cl); src.style.visibility = 'hidden'; stolen = {cl, src};
+      const mx = a.left + 59 - (r0.left + r0.width / 2), my = a.top + mouthY - (r0.top + r0.height / 2);
+      Actors.moodEl(svg(who), 'pounce', 520); if (fast) Snd.bark(); else Snd.meow(who === 'axel' ? 1 : 1.3);
+      cl.animate([{transform: 'none'}, {transform: `translate(${mx}px,${my}px) scale(${sc}) rotate(-10deg)`}], {duration: 650, easing: 'cubic-bezier(.5,0,.4,1)'}).onfinish = () => {
+        if (!stolen || stolen.cl !== cl) return;
+        Object.assign(cl.style, {position: 'absolute', left: (59 - r0.width / 2) + 'px', top: (mouthY - r0.height / 2) + 'px', transform: `scale(${sc}) rotate(-10deg)`});
+        el[who].appendChild(cl);
+      };
+      say(who, take, 3800);
+    }, d1 + 200);
+    T(() => walkOut(who, fast ? 1400 : 3200), d1 + 2600);
+    const back = d1 + 12000, d2 = fast ? 1500 : 3000;
+    T(() => { place(who, W() + 60); move(who, tx, d2); }, back);
+    T(() => {
+      if (!stolen) return;
+      const {cl} = stolen, r = cl.getBoundingClientRect();
+      const sc = r.width / r0.width;
+      document.body.appendChild(cl);
+      Object.assign(cl.style, {position: 'fixed', left: r0.left + 'px', top: r0.top + 'px', transform: `translate(${r.left + r.width / 2 - r0.left - r0.width / 2}px,${r.top + r.height / 2 - r0.top - r0.height / 2}px) scale(${sc}) rotate(-10deg)`});
+      cl.animate([{transform: cl.style.transform}, {transform: 'none'}], {duration: 600, easing: 'ease-out'}).onfinish = giveBack;
+      say(who, backTxt, 4200);
+    }, back + d2 + 200);
+    T(() => walkOut(who, fast ? 1600 : 3600), back + d2 + 3500);
+    T(end, back + d2 + 3500 + (fast ? 1800 : 3800));
+  }
   function bark(text) { Snd.bark(); Actors.moodEl(svg('arrow'), 'tilt', 900); if (text) say('arrow', text, 4000); }
   const SCENES = {
     nap() {
@@ -1671,6 +1882,35 @@ const Cats = (() => {
       T(() => { svg('arrow').classList.remove('tilt'); bark(); }, 9500);
       T(() => walkOut('arrow', 3000), 14000); T(end, 17500);
     },
+    stealStreak() { grab('axel', '#streakBox', 'Axel si odnesla tvou sérii. Prý se na ní dobře spí.', 'Axel sérii vrací. Je trochu zmuchlaná, ale pořád platí.'); },
+    stealXp() { grab('casper', '.xpnum', 'Casper ukradl tvoje XP. Tváří se, že to tak bylo vždycky.', 'Casper XP vrátil. Asi nebyly k jídlu.'); },
+    stealBtn() { grab('arrow', '#continueBtn', 'Arrow ukradl tlačítko Pokračovat! Haf!', 'Arrow vrací tlačítko. Trochu oslintané, ale funguje.'); },
+    snowWatch() {
+      pose('axel', 'sit'); place('axel', -170); move('axel', W() * .3, 3200, 'sit');
+      T(() => { say('axel', 'Axel kouká na sníh za oknem a nechápe, kdo to tam pořád sype.', 4500); Snd.meow(.95); }, 3400);
+      T(() => svg('axel').classList.add('yawn'), 8200);
+      T(() => pose('axel', 'lie', 'sleep'), 9600);
+      T(() => walkOut('axel'), 17000); T(end, 21500);
+    },
+    snowCatch() {
+      pose('casper', 'sit'); place('casper', -170); move('casper', W() * .34, 2800, 'sit');
+      T(() => say('casper', 'Casper loví sněhové vločky. Zatím vedou vločky.', 4500), 3000);
+      [3600, 4700, 5900, 7000].forEach((t, i) => T(() => { Actors.moodEl(svg('casper'), 'pounce', 520); if (i === 3) Snd.meow(1.5); }, t));
+      T(() => walkOut('casper', 3500), 9500); T(end, 13500);
+    },
+    arrowSnow() {
+      pose('arrow', 'sit'); place('arrow', -220);
+      T(() => move('arrow', W() + 40, 1100), 100);
+      T(() => { bark('Arrow chce ven do sněhu. Okamžitě!'); move('arrow', W() * .4, 1200); }, 1300);
+      T(() => { svg('arrow').classList.add('pant'); bark(); }, 2700);
+      T(() => walkOut('arrow', 2500), 8000); T(end, 11000);
+    },
+    rainSulk() {
+      pose('casper', 'sit'); place('casper', -170); move('casper', W() * .34, 3000, 'sit');
+      T(() => { pose('casper', 'ball'); say('casper', 'Casper nesnáší déšť. Ani když prší jen za oknem.', 4500); }, 3100);
+      T(() => svg('casper').classList.add('sleep'), 6500);
+      T(() => walkOut('casper', 3500), 15000); T(end, 19000);
+    },
     hungry() {
       pose('axel', 'sit'); pose('casper', 'sit'); place('axel', -120); place('casper', -230);
       move('axel', W() * .3, 3200); move('casper', W() * .3 + 110, 3700);
@@ -1682,6 +1922,10 @@ const Cats = (() => {
   };
   function scene(name) {
     if (!start()) return;
+    const wk = window.Weather && Weather.state ? Weather.state.kind : '';
+    const wpool = {snow: ['snowWatch', 'snowCatch', 'arrowSnow'], rain: ['rainSulk'], storm: ['rainSulk']}[wk];
+    if (!SCENES[name] && wpool && Math.random() < .6) name = rnd(wpool);
+    if (!SCENES[name] && view() === 'home' && Math.random() < .3) name = rnd(['stealStreak', 'stealXp', 'stealBtn']);
     (SCENES[name] || SCENES[rnd(['nap', 'ball', 'tail', 'cursor', 'theft', 'groom', 'stretch', 'milk', 'arrowTail', 'arrowSlipper', 'arrowCats', 'zoomies', 'arrowLie'])])();
   }
   function scoot(force) {
@@ -1814,6 +2058,16 @@ function buildKeyboard() {
 /* ---------- přehled ---------- */
 const view = () => $('#practice').hidden ? 'home' : 'practice';
 const FLAME_ICON = '<svg class="fl" viewBox="0 0 32 32"><path d="M16 2c5 6 9 9.5 9 16a9 9 0 0 1-18 0c0-4 2-6.5 4-8.5 0 3 1.5 4.5 3 5-.5-5 0-8.5 2-12.5z" fill="#fff3c4"/><path d="M16 15c2.5 3 4 4.5 4 7.5a4 4 0 0 1-8 0c0-2.5 2-4.5 4-7.5z" fill="#ff7a1a"/></svg>';
+const GAME_ICON = {
+  pisk: '<svg class="fl" viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="9" rx="4.5" fill="#fff" transform="rotate(-18 16 13.5)"/><rect x="6" y="18" width="20" height="8" rx="4" fill="#fff" opacity=".8" transform="rotate(10 16 22)"/></svg>',
+  tug: '<svg class="fl" viewBox="0 0 32 32"><path d="M3 18c4-5 7 5 11 0s7 5 11 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="17" r="3.4" fill="#fff"/></svg>',
+  duvet: '<svg class="fl" viewBox="0 0 32 32"><path d="M3 25h26c0-6-3-9-6-9-2 0-3 2-4 2s-2-6-6-6-6 5-7 8c-2 0-3 2-3 5Z" fill="#fff"/></svg>'
+};
+const GAME_INFO = {
+  pisk: {sub: 'Hra s Axel', intro: 'Axel jde po piškotech. Každé napsané slovo zachrání jeden piškot do tvé dózy. Když nepíšeš, Axel čeká – je to férová kočka.'},
+  tug: {sub: 'Hra s Arrowem', intro: 'Arrow drží lano a nepustí. Každé správné písmeno táhne uzel k tobě, chyba dá Arrowovi šanci. Dotáhni uzel až k zelené čáře.'},
+  duvet: {sub: 'Hra s Casperem', intro: 'Casper se schoval pod peřinu. Každé napsané slovo prohmatá jeden hrbol. Pozor, umí se nenápadně přesunout.'}
+};
 const PAW_ICON = '<svg class="fl" viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="7" ry="6" fill="#fff"/><circle cx="8" cy="13.5" r="3" fill="#fff"/><circle cx="13" cy="8.5" r="3" fill="#fff"/><circle cx="19" cy="8.5" r="3" fill="#fff"/><circle cx="24" cy="13.5" r="3" fill="#fff"/></svg>';
 function faceOf(L) {
   if (L.shift) return '⇧';
@@ -1848,6 +2102,10 @@ function renderPath() {
         const r = data.concerts[n.i]; prog = done ? 1 : 0; face = FLAME_ICON; lcls = 'cl';
         label = `<b>${esc(CONCERTS[n.i].t)}</b>`;
         sub = r && r.stars ? `<span class="stars">${starStr(r.stars)}</span>` : '<span class="muted">Koncert</span>';
+      } else if (n.kind === 'game') {
+        const gl = GAMELEVELS[n.i];
+        prog = done ? 1 : 0; face = GAME_ICON[gl.g]; lcls = 'gl';
+        label = `<b>${esc(gl.t)}</b>`; sub = `<span class="muted">${GAME_INFO[gl.g].sub}</span>`;
       } else if (n.kind === 'cats') {
         prog = done ? 1 : 0; face = PAW_ICON; lcls = 'kl';
         label = `<b>${esc(CATLEVELS[n.i].t)}</b>`; sub = '<span class="muted">Krmení koček</span>';
@@ -1863,7 +2121,7 @@ function renderPath() {
         <span class="face">${face}</span></button>`;
       const lx = x <= 0 ? left + size + 12 : left - 12 - 170;
       html += `<div class="nlabel ${lcls} ${unlocked ? '' : 'locked'}" style="left:${lx}px;top:${top + size / 2 - 20}px;${x > 0 ? 'text-align:right' : ''}">${label}${sub}</div>`;
-      if (isCur) html += `<div class="startpill" style="left:${cx + x}px;top:${top - 18}px">${n.kind === 'concert' ? 'KONCERT' : n.kind === 'cats' ? 'KRMENÍ' : 'ZAČÍT'}</div>`;
+      if (isCur) html += `<div class="startpill" style="left:${cx + x}px;top:${top - 18}px">${n.kind === 'concert' ? 'KONCERT' : n.kind === 'cats' ? 'KRMENÍ' : n.kind === 'game' ? 'HRA' : 'ZAČÍT'}</div>`;
     });
     let d = '';
     pts.forEach(([x, y], i) => { d += i ? ` Q ${pts[i - 1][0]} ${(pts[i - 1][1] + y) / 2} ${x} ${y}` : `M ${x} ${y}`; });
@@ -1880,11 +2138,12 @@ function openNode(idx, btn) {
   const n = PATH[idx];
   if (n.kind === 'lesson') startMode({type: 'lesson', idx: n.i, node: idx});
   else if (n.kind === 'concert') startMode({type: 'concert', idx: n.i, node: idx});
+  else if (n.kind === 'game') startMode({type: 'game', g: GAMELEVELS[n.i].g, idx: n.i, node: idx});
   else startMode({type: 'cats', idx: n.i, node: idx});
 }
 function renderHome() {
   const s = data.settings, t = dayRec(today()), st = streak();
-  $('#greet').textContent = s.name ? `Ahoj, ${s.name}!` : 'Ahoj!';
+  $('#greet').textContent = data.demo ? 'Ahoj! Tohle je demo.' : s.name ? `Ahoj, ${s.name}!` : 'Ahoj!';
   $('#whoBtn').textContent = s.name || 'Hráčka';
   $('#whoBtn').hidden = profiles.list.length < 1;
   const rk = rankOf(data.xp);
@@ -1892,21 +2151,24 @@ function renderHome() {
   $('#rankBar').style.width = rk.to ? ((data.xp - rk.from) / (rk.to - rk.from) * 100) + '%' : '100%';
   $('#rankTxt').textContent = rk.to ? `${rk.to - data.xp} XP do hodnosti ${RANKS[rk.i + 1][1]}` : 'Nejvyšší hodnost';
   $('#streakNum').textContent = st;
-  $('#streakLbl').textContent = `${dny(st)} v řadě`;
+  $('#streakLbl').textContent = `${dny(st)} v řadě · víkendy volno`;
   $('#streakBox').classList.toggle('cold', !practiced(today()));
   $('#xpTotal').textContent = data.xp;
   const names = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
   let w = '';
+  const sc = streakCalc(data.days);
   for (let i = 6; i >= 0; i--) {
-    const d = new Date(); d.setDate(d.getDate() - i); const r = data.days[dayKey(d)];
-    w += `<div class="day ${r && r.goal ? 'g' : (r && r.ex ? 'p' : '')} ${i === 0 ? 'today' : ''}"><i></i><span>${names[d.getDay()]}</span></div>`;
+    const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d), r = data.days[k];
+    const cls = r && r.goal ? 'g' : (r && r.ex ? 'p' : sc.shields.has(k) ? 'sh' : isWeekend(d) ? 'we' : '');
+    const tip = cls === 'sh' ? 'Den zachránil Rammův štít' : cls === 'we' ? 'Víkend – volno' : '';
+    w += `<div class="day ${cls} ${i === 0 ? 'today' : ''}" title="${tip}"><i></i><span>${names[d.getDay()]}</span></div>`;
   }
   $('#week').innerHTML = w;
   $('#goalTxt').textContent = t.goal ? `splněno · ${t.xp} XP` : `${t.xp} / ${s.goal} XP`;
   $('#goalBar').style.width = Math.min(100, t.xp / s.goal * 100) + '%';
   const cur = currentNode(), cn = PATH[cur];
   const allDone = PATH.every(nodeDone);
-  const what = cn.kind === 'lesson' ? `Lekce ${cn.i + 1} – ${esc(LESSONS[cn.i].t)}` : cn.kind === 'concert' ? `Koncert – ${esc(CONCERTS[cn.i].t)}` : `Krmení – ${esc(CATLEVELS[cn.i].t)}`;
+  const what = cn.kind === 'lesson' ? `Lekce ${cn.i + 1} – ${esc(LESSONS[cn.i].t)}` : cn.kind === 'concert' ? `Koncert – ${esc(CONCERTS[cn.i].t)}` : cn.kind === 'game' ? `Hra – ${esc(GAMELEVELS[cn.i].t)}` : `Krmení – ${esc(CATLEVELS[cn.i].t)}`;
   $('#nextLbl').innerHTML = allDone ? 'Celé turné je za tebou. Opakuj, co chceš, nebo si dej vlastní text.' : `Na řadě: <b>${what}</b>`;
   $('#continueBtn').onclick = () => openNode(allDone ? PATH.findIndex(n => n.kind === 'lesson' && n.i === 22) : cur);
   renderPath();
@@ -1915,6 +2177,10 @@ function renderHome() {
   $('#weakKeys').innerHTML = weak.map(c => `<span class="cap">${esc(c.toUpperCase())}</span>`).join('');
   $('#reviewBtn').onclick = () => startMode({type: 'review', keys: weak});
   $('#catsPanel').hidden = !data.catsFound;
+  Badges.render(); renderSpark(); renderSources(); renderMute();
+  $('#setFade').checked = s.fade; $('#setBreaks').checked = s.breaks; $('#setWfx').checked = s.weatherFx;
+  $('#setCity').value = s.city ? s.city.name : '';
+  $('#cityInfo').textContent = s.city ? `Počasí se bere pro: ${s.city.name}${s.city.region ? ', ' + s.city.region : ''}` : 'Zadej obec a aplikace se bude měnit podle počasí venku.';
   const rl = $('#rewardList');
   rl.innerHTML = data.rewards.length ? '' : '<li class="small muted">Zatím nic. Splň denní cíl nebo dokonči zastávku na trase a Ramm ti pustí Rammstein.</li>';
   data.rewards.slice(0, 8).forEach(r => {
@@ -1974,6 +2240,24 @@ function renderHome() {
     startMode({type: 'custom', text: t});
   };
   $('#catsBtn').onclick = () => startMode({type: 'cats'});
+  $('#gPisk').onclick = () => startMode({type: 'game', g: 'pisk'});
+  $('#gTug').onclick = () => startMode({type: 'game', g: 'tug'});
+  $('#gDuvet').onclick = () => startMode({type: 'game', g: 'duvet'});
+  bind('#setFade', 'fade'); bind('#setBreaks', 'breaks');
+  $('#setWfx').addEventListener('change', e => { data.settings.weatherFx = e.target.checked; save(); Weather.apply(); });
+  $('#setMute').addEventListener('change', e => { data.settings.mute = e.target.checked; save(); if (e.target.checked) Music.stop(); renderMute(); });
+  $('#cityBtn').onclick = async () => {
+    const q = $('#setCity').value.trim();
+    if (!q) { data.settings.city = null; save(); Weather.fetchNow(); renderHome(); return; }
+    $('#cityInfo').textContent = 'Hledám…';
+    try {
+      const c = await Weather.geocode(q);
+      if (!c) { $('#cityInfo').textContent = 'Tuhle obec jsem nenašel. Zkus to napsat jinak.'; return; }
+      data.settings.city = c; save(); await Weather.fetchNow(); renderHome();
+    } catch (e) { $('#cityInfo').textContent = 'Počasí teď nejde načíst. Zkus to později.'; }
+  };
+  $('#xConcert').onclick = () => startMode({type: 'concert', special: XMAS_CONCERT});
+  $('#xFacts').onclick = () => startMode({type: 'fact', set: 'xmas'});
   $('#factBtn').onclick = () => startMode({type: 'fact'});
   $('#mcSave').onclick = () => {
     const t = $('#mcTitle').value.trim() || 'Můj koncert', tx = cleanCustom($('#mcText').value);
@@ -1982,6 +2266,468 @@ function renderHome() {
     $('#mcTitle').value = ''; $('#mcText').value = ''; renderHome();
   };
 }
+
+/* ---------- počasí a roční období ---------- */
+const FX = (() => {
+  const cv = $('#fx'), g = cv.getContext('2d');
+  let parts = [], kind = '', dens = 1, raf = 0, W = 0, H = 0;
+  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  addEventListener('resize', size); size();
+  function spawn(init) {
+    const p = {x: Math.random() * W, y: init ? Math.random() * H : -20, ph: Math.random() * 6};
+    if (kind === 'snow') { p.r = 1.2 + Math.random() * 2.8; p.vy = .35 + Math.random() * .9; }
+    else if (kind === 'rain') { p.l = 10 + Math.random() * 12; p.vy = 9 + Math.random() * 5; }
+    else { p.r = 4 + Math.random() * 4; p.vy = .5 + Math.random() * .8; p.rot = Math.random() * 6; p.vr = (Math.random() - .5) * .05;
+      p.c = kind === 'leaves' ? rnd(['#d9822b', '#c45b1d', '#e0a83a', '#a8521c']) : rnd(['#f7c6d9', '#fbe0ea', '#f3a8c4']); }
+    return p;
+  }
+  function target() { const b = {snow: 90, rain: 130, leaves: 22, petals: 26}[kind] || 0; return Math.round(b * dens * (view() === 'practice' ? .35 : 1)); }
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    if (document.hidden) return;
+    g.clearRect(0, 0, W, H);
+    const n = target();
+    while (parts.length < n) parts.push(spawn(true));
+    if (parts.length > n) parts.length = n;
+    for (const p of parts) {
+      if (kind === 'snow') {
+        p.y += p.vy; p.x += Math.sin(t / 1100 + p.ph) * .45;
+        g.globalAlpha = .85; g.fillStyle = '#fff'; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill();
+      } else if (kind === 'rain') {
+        p.y += p.vy; p.x -= 1.4;
+        g.globalAlpha = .5; g.strokeStyle = '#b9cbe6'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - 2.5, p.y + p.l); g.stroke();
+      } else {
+        p.y += p.vy; p.x += Math.sin(t / 900 + p.ph) * .8 + .3; p.rot += p.vr;
+        g.globalAlpha = .9; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.c;
+        g.beginPath(); g.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.283); g.fill(); g.restore();
+      }
+      if (p.y > H + 20 || p.x < -30 || p.x > W + 30) Object.assign(p, spawn(false));
+    }
+    g.globalAlpha = 1;
+  }
+  return {
+    set(k, d = 1) {
+      dens = d; if (k === kind) return;
+      kind = k; parts = []; cancelAnimationFrame(raf); g.clearRect(0, 0, W, H);
+      if (k) raf = requestAnimationFrame(loop);
+    }
+  };
+})();
+const Weather = (() => {
+  let state = null, flashT = 0;
+  const LABEL = {clear: 'jasno', clouds: 'oblačno', fog: 'mlha', rain: 'déšť', snow: 'sníh', storm: 'bouřka'};
+  const ICON = {
+    clear: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5" fill="#f5b100"/><g stroke="#f5b100" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></g></svg>',
+    clouds: '<svg viewBox="0 0 20 20"><path d="M6 15h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A3 3 0 0 0 6 15Z" fill="#9aa6b8"/></svg>',
+    fog: '<svg viewBox="0 0 20 20"><g stroke="#9aa6b8" stroke-width="2" stroke-linecap="round"><path d="M3 7h14M2 11h16M4 15h12"/></g></svg>',
+    rain: '<svg viewBox="0 0 20 20"><path d="M6 11h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A3 3 0 0 0 6 11Z" fill="#8a97ab"/><g stroke="#4c8fd8" stroke-width="1.6" stroke-linecap="round"><path d="M7 13l-1 3M11 13l-1 3M15 13l-1 3"/></g></svg>',
+    snow: '<svg viewBox="0 0 20 20"><path d="M6 11h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A3 3 0 0 0 6 11Z" fill="#a9b4c6"/><g fill="#7fb2ea"><circle cx="7" cy="15" r="1.3"/><circle cx="11" cy="17" r="1.3"/><circle cx="15" cy="15" r="1.3"/></g></svg>',
+    storm: '<svg viewBox="0 0 20 20"><path d="M6 11h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A3 3 0 0 0 6 11Z" fill="#6f7b8f"/><path d="M11 11 8 15.5h3l-1.5 3.5L14 14h-3l1.5-3Z" fill="#f5b100"/></svg>'
+  };
+  const kindOf = c => c <= 1 ? 'clear' : c <= 3 ? 'clouds' : (c === 45 || c === 48) ? 'fog' : ((c >= 71 && c <= 77) || c === 85 || c === 86) ? 'snow' : c >= 95 ? 'storm' : 'rain';
+  function season() {
+    const d = new Date(), m = d.getMonth() + 1;
+    return {s: (m === 12 || m <= 2) ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn', xmas: m === 12 || (m === 1 && d.getDate() <= 6)};
+  }
+  async function fetchNow() {
+    const c = data.settings.city;
+    if (!c || c.lat == null || !/^https?:$/.test(location.protocol) && !navigator.onLine) { state = null; apply(); return; }
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=weather_code,temperature_2m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=2`);
+      const j = await r.json();
+      state = {kind: kindOf(j.current.weather_code), temp: Math.round(j.current.temperature_2m), day: !!j.current.is_day,
+        tom: {kind: kindOf(j.daily.weather_code[1]), max: Math.round(j.daily.temperature_2m_max[1]), min: Math.round(j.daily.temperature_2m_min[1])}};
+    } catch (e) { state = null; }
+    apply();
+  }
+  async function geocode(name) {
+    const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=cs&format=json`);
+    const j = await r.json();
+    if (!j.results || !j.results.length) return null;
+    const x = j.results[0];
+    return {name: x.name, lat: x.latitude, lon: x.longitude, region: x.admin1 || ''};
+  }
+  function apply() {
+    const {s, xmas} = season(), on = data.settings.weatherFx, b = document.body;
+    [...b.classList].filter(c => /^(w|s)-/.test(c)).forEach(c => b.classList.remove(c));
+    b.classList.toggle('xmas', on && xmas);
+    let fx = '', dens = 1;
+    if (on) {
+      b.classList.add('s-' + s);
+      if (state) { b.classList.add('w-' + state.kind); if (!state.day) b.classList.add('w-night'); }
+      const k = state ? state.kind : '';
+      if (k === 'snow') fx = 'snow';
+      else if (k === 'rain' || k === 'storm') fx = 'rain';
+      else if (xmas) { fx = 'snow'; dens = .35; }
+      else if (s === 'autumn' && k !== 'fog') { fx = 'leaves'; }
+      else if (s === 'spring' && k !== 'fog') { fx = 'petals'; dens = .7; }
+    }
+    FX.set(fx, dens);
+    clearInterval(flashT);
+    if (on && state && state.kind === 'storm') flashT = setInterval(() => { if (Math.random() < .5) { b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 120); } }, 9000);
+    const chip = $('#wchip');
+    if (state && data.settings.city) {
+      chip.hidden = false;
+      chip.innerHTML = `${ICON[state.kind]}<span>${esc(data.settings.city.name)} · ${state.temp} °C · ${LABEL[state.kind]}</span>`;
+      chip.title = `Zítra: ${LABEL[state.tom.kind]}, ${state.tom.min} až ${state.tom.max} °C`;
+    } else chip.hidden = true;
+  }
+  setInterval(fetchNow, 30 * 60 * 1000);
+  return {fetchNow, geocode, apply, season, LABEL, get state() { return state; }};
+})();
+window.Weather = Weather;
+
+/* ---------- pozvolné ztlumení klávesnice ---------- */
+const Fade = (() => {
+  let base = 1, helpT = 0, hesT = 0;
+  function level() {
+    if (!data.settings.fade) return 1;
+    const i = maxLessonIdx();
+    let b = i <= 6 ? 1 : Math.max(.45, 1 - (i - 6) * .035);
+    const h = data.history.filter(x => x.m === 'lesson').slice(0, 5);
+    if (h.length >= 3 && h.reduce((a, x) => a + x.acc, 0) / h.length < 92) b = Math.min(1, b + .15);
+    return b;
+  }
+  const setVar = v => $('#kbwrap').style.setProperty('--kbo', v);
+  function markNew(m) {
+    document.querySelectorAll('.key.newk').forEach(k => k.classList.remove('newk'));
+    if (m.type !== 'lesson') return;
+    for (const c of LESSONS[m.idx].keys) (stepsFor(c) || []).forEach(x => { const el = document.querySelector(`.key[data-id="${CSS.escape(x.key)}"]`); if (el) el.classList.add('newk'); });
+  }
+  function help() { clearTimeout(helpT); setVar(1); }
+  function arm() { clearTimeout(hesT); hesT = setTimeout(help, 1500); }
+  return {
+    start(m) {
+      base = (m.type === 'concert' || m.type === 'cats' || m.type === 'game') ? Math.max(level(), .65) : level();
+      setVar(base); markNew(m); arm();
+      if (base < 1 && !data.fadeSaid) {
+        data.fadeSaid = true; save();
+        setTimeout(() => Actors.say('ramm', 'Klávesnice na obrazovce začne pomalu blednout. Prsty už vědí, kudy kam – a když zaváháš, hned se zase rozsvítí.', 9000), 1500);
+      }
+    },
+    ok() { clearTimeout(helpT); helpT = setTimeout(() => setVar(base), 2000); arm(); },
+    bad() { help(); arm(); },
+    stop() { clearTimeout(hesT); clearTimeout(helpT); setVar(1); }
+  };
+})();
+
+/* ---------- pauzy na protažení ---------- */
+const Breaks = (() => {
+  let sess = 0;
+  function open() {
+    $('#breakModal').hidden = false;
+    const b = $('#brkBar'); b.style.transition = 'none'; b.style.width = '0'; void b.offsetWidth; b.style.transition = ''; b.style.width = '100%';
+    Actors.say('ramm', 'Pauza! I kytaristi si mezi písněmi protahují prsty.', 6000);
+  }
+  $('#breakDone').onclick = () => { $('#breakModal').hidden = true; data.stats.breaks = (data.stats.breaks || 0) + 1; save(); Badges.check(); };
+  $('#breakSkip').onclick = () => { $('#breakModal').hidden = true; };
+  return {
+    add(ms) { sess += ms; },
+    check() { if (!data.settings.breaks || sess < 20 * 60000) return; sess = 0; setTimeout(open, 1800); }
+  };
+})();
+
+/* ---------- odznaky ---------- */
+const BADGES = [
+  {id: 'first', n: 'Na pódiu', d: 'První dokončené cvičení', i: '1'},
+  {id: 'clean', n: 'Bez chyby', d: 'Cvičení bez jediné chyby', i: '✓'},
+  {id: 'streak5', n: 'Pracovní týden', d: 'Série 5 dní', i: '5'},
+  {id: 'streak20', n: 'Vytrvalost', d: 'Série 20 dní', i: '20'},
+  {id: 'row1', n: 'Základní řada', d: 'Hotová první část trasy', i: 'ASDF'},
+  {id: 'caps', n: 'Háčky a čárky', d: 'Hotová část s velkými písmeny a háčky', i: 'ˇ´'},
+  {id: 'concert', n: 'První koncert', d: 'Odehraný koncert', i: '♪'},
+  {id: 'stars3', n: 'Tři hvězdy', d: 'Koncert bez jediné chyby', i: '★'},
+  {id: 'cats', n: 'Kočičí kuchař', d: 'Nakrmit Axel a Caspera', i: 'K'},
+  {id: 'pisk50', n: 'Piškotový mistr', d: 'Axel snědla 50 piškotů', i: '50'},
+  {id: 'pisk10', n: 'Zachránkyně piškotů', d: 'Zachránit 10 piškotů v jedné hře', i: 'P10'},
+  {id: 'tugwin', n: 'Silná ruka', d: 'Vyhrát kolo přetahované s Arrowem', i: 'TAH'},
+  {id: 'hide5', n: 'Detektivka', d: 'Najít Caspera 5× v jedné hře', i: '5×'},
+  {id: 'speed100', n: 'Stovka', d: '100 úhozů za minutu s přesností aspoň 95 %', i: '100'},
+  {id: 'speed150', n: 'Rychloprsty', d: '150 úhozů za minutu s přesností aspoň 95 %', i: '150'},
+  {id: 'xp1000', n: 'Tisícovka', d: 'Nasbírat 1000 XP', i: '1K'},
+  {id: 'reader', n: 'Čtenářka', d: 'Přepsat 5 článků z webu', i: 'R'},
+  {id: 'break', n: 'Protažená', d: 'Udělat pauzu na protažení', i: 'P'},
+  {id: 'weekend', n: 'Víkendovka', d: 'Procvičit i o víkendu', i: 'V'},
+  {id: 'early', n: 'Ranní ptáče', d: 'Psát před sedmou ráno', i: '7'},
+  {id: 'owl', n: 'Noční sova', d: 'Psát po desáté večer', i: '22'},
+  {id: 'xmas', n: 'Vánoční přídavek', d: 'Odehrát vánoční koncert', i: '*'}
+];
+const Badges = (() => {
+  let queue = [], busy = false;
+  const medal = (b, on) => `<svg class="medal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="${on ? '#f2b53a' : '#c9ccd3'}" stroke="${on ? '#b37a12' : '#9a9ea8'}" stroke-width="2"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="${on ? '#ffe08a' : '#e3e5ea'}" stroke-width="1.5"/><path d="M12 14 Q24 6 36 14" stroke="rgba(255,255,255,.55)" stroke-width="3" fill="none" stroke-linecap="round"/><text x="24" y="28.5" text-anchor="middle" fill="${on ? '#5a3a00' : '#6b6f78'}" font-size="${b.i.length > 2 ? 10 : 14}">${esc(b.i)}</text></svg>`;
+  function give(id) { if (!data.badges[id]) { data.badges[id] = today(); queue.push(id); } }
+  function toast(b) {
+    const t = $('#toast');
+    t.innerHTML = `${medal(b, true)}<div><small>Nový odznak</small><b>${esc(b.n)}</b><span>${esc(b.d)}</span></div>`;
+    t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+    clearTimeout(t._t); t._t = setTimeout(() => { t.hidden = true; }, 3200);
+  }
+  function flush() {
+    if (busy || !queue.length) return;
+    busy = true;
+    const id = queue.shift(), b = BADGES.find(x => x.id === id);
+    if (!b) { busy = false; return flush(); }
+    toast(b); Snd.win();
+    setTimeout(() => { busy = false; flush(); }, 3500);
+  }
+  function check(r) {
+    if (r) {
+      give('first');
+      if (r.wrong === 0 && r.len >= 40) give('clean');
+      if (r.cpm >= 100 && r.acc >= 95 && r.len >= 60) give('speed100');
+      if (r.cpm >= 150 && r.acc >= 95 && r.len >= 60) give('speed150');
+      const now = new Date(), h = now.getHours();
+      if (h < 7) give('early');
+      if (h >= 22) give('owl');
+      if (isWeekend(now)) give('weekend');
+      if (r.type === 'concert' && r.stars) { give('concert'); if (r.stars === 3) give('stars3'); if (r.special) give('xmas'); }
+      if (r.type === 'cats') give('cats');
+      if (r.game) { if (r.game.saved >= 10) give('pisk10'); if (r.game.wins >= 1) give('tugwin'); if (r.game.found >= 5) give('hide5'); }
+    }
+    const st = streak();
+    if (st >= 5) give('streak5');
+    if (st >= 20) give('streak20');
+    if (data.xp >= 1000) give('xp1000');
+    if ((data.stats.pisk || 0) >= 50) give('pisk50');
+    if ((data.stats.articles || 0) >= 5) give('reader');
+    if ((data.stats.breaks || 0) >= 1) give('break');
+    if (UNITS[0].nodes.every(nodeDone)) give('row1');
+    if (UNITS[3].nodes.every(nodeDone)) give('caps');
+    if (queue.length) { save(); flush(); }
+  }
+  function render() {
+    const got = BADGES.filter(b => data.badges[b.id]).length;
+    $('#badgeCount').textContent = `${got} z ${BADGES.length}`;
+    $('#badgeGrid').innerHTML = BADGES.map(b => `<div class="badge ${data.badges[b.id] ? 'on' : ''}" title="${esc(b.d)}">${medal(b, !!data.badges[b.id])}${esc(b.n)}</div>`).join('');
+  }
+  return {check, render};
+})();
+
+/* ---------- malý graf pokroku ---------- */
+function renderSpark() {
+  const by = {};
+  data.history.forEach(h => { if (h.cpm > 0 && h.cpm < 600) (by[h.d] = by[h.d] || []).push(h.cpm); });
+  const days = Object.keys(by).sort().slice(-14);
+  const el = $('#spark');
+  if (days.length < 2) { el.innerHTML = ''; return; }
+  const v = days.map(d => by[d].reduce((a, b) => a + b, 0) / by[d].length);
+  const max = Math.max(...v) * 1.1, min = Math.min(...v) * .9, Wd = 170, Hd = 34;
+  const pts = v.map((y, i) => [i / (v.length - 1) * Wd, Hd - (y - min) / Math.max(1, max - min) * Hd]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  el.innerHTML = `<svg viewBox="0 0 ${Wd} ${Hd}"><path d="${d} L${Wd} ${Hd} L0 ${Hd}Z" fill="color-mix(in srgb,var(--accent) 15%,transparent)"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="var(--accent)"/></svg><span>Rychlost za posledních ${days.length} dní<br><b>${Math.round(v[v.length - 1])}</b> úhozů/min</span>`;
+}
+
+/* ---------- hry se zvířaty ---------- */
+const Game = (() => {
+  let g = null, timer = 0;
+  const stage = () => $('#gStage');
+  const news = h => { $('#gNews').innerHTML = h; };
+  const active = () => ex && !ex.finished && ex.tLast && performance.now() - ex.tLast < 2500;
+  const sized = (svgStr, w, h) => svgStr.replace('<svg ', `<svg width="${w}" height="${h}" `);
+  function userCps() {
+    const h = data.history.filter(x => x.cpm > 0 && x.cpm < 600).slice(0, 6);
+    const c = h.length ? h.reduce((a, x) => a + x.cpm, 0) / h.length : 45;
+    return Math.max(.6, Math.min(6, c / 60));
+  }
+  const PISK = (x, y, r = 0) => `<rect x="${x}" y="${y}" width="26" height="9" rx="4.5" fill="#f0c062" stroke="#c98f35" stroke-width="1.2" transform="rotate(${r} ${x + 13} ${y + 4.5})"/>`;
+
+  /* --- Zachraň piškoty --- */
+  function pSetup() {
+    const words = ex.text.split(' ').length;
+    Object.assign(g, {left: words, total: words, saved: 0, eaten: 0, acc: 0, eatMs: 1000 * 6.2 / userCps() / .72});
+    stage().innerHTML = `<svg class="gsvg" viewBox="0 0 760 170">
+      <g id="gJar"><path d="M30 52h86v8c8 4 10 10 10 18v62c0 12-8 18-20 18H40c-12 0-20-6-20-18V78c0-8 2-14 10-18Z" fill="rgba(200,225,255,.35)" stroke="#9fb6cf" stroke-width="2.5"/>
+        <rect x="26" y="40" width="94" height="14" rx="5" fill="#b5462f"/><g id="gJarIn"></g>
+        <text id="gJarN" x="73" y="118" text-anchor="middle" font-size="30" font-weight="700" fill="#7a4d12">0</text></g>
+      <ellipse cx="380" cy="128" rx="210" ry="24" fill="#f6f3ee" stroke="#c9c2b6" stroke-width="2"/>
+      <ellipse cx="380" cy="125" rx="160" ry="13" fill="#ebe6de"/>
+      <g id="gTray"></g><text id="gMore" x="380" y="166" text-anchor="middle" font-size="13" fill="currentColor" opacity=".6"></text>
+      <g id="gAx" transform="translate(616,18)">${sized(catSit('axel'), 120, 148)}</g></svg>`;
+    pDraw();
+  }
+  function pDraw() {
+    const n = Math.min(g.left, 14), w = 380 / 14;
+    let h = '';
+    for (let i = 0; i < n; i++) h += PISK(200 + i * w, 112 - (i % 2) * 5, i % 2 ? 10 : -8);
+    $('#gTray').innerHTML = h;
+    $('#gMore').textContent = g.left > 14 ? `a dalších ${g.left - 14} na talíři` : g.left ? '' : 'talíř je prázdný';
+    let j = '';
+    for (let i = 0; i < Math.min(g.saved, 12); i++) j += PISK(36 + (i % 3) * 25, 140 - Math.floor(i / 3) * 10, (i * 37) % 30 - 15);
+    $('#gJarIn').innerHTML = j;
+    $('#gJarN').textContent = g.saved;
+  }
+  function pWord(rect) {
+    if (g.left <= 0) return;
+    g.left--; g.saved++;
+    const k = document.createElement('div'); k.className = 'kibble pis'; document.body.appendChild(k);
+    const tgt = $('#gJar').getBoundingClientRect();
+    const x0 = rect.left + rect.width / 2, y0 = rect.top, x1 = tgt.left + tgt.width / 2, y1 = tgt.top + 30;
+    k.animate([{transform: `translate(${x0}px,${y0}px)`}, {transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 60}px) rotate(160deg)`, offset: .4}, {transform: `translate(${x1}px,${y1}px) rotate(400deg)`}],
+      {duration: 650, easing: 'ease-in'}).onfinish = () => { k.remove(); if (!g || g.kind !== 'pisk') return; pDraw(); const jr = $('#gJar'); jr.classList.remove('jarpop'); void jr.getBoundingClientRect(); jr.classList.add('jarpop'); };
+    if (g.left === 0) pEnd();
+  }
+  function pTick(dt) {
+    if (g.left <= 0 || !active()) return;
+    g.acc += dt;
+    if (g.acc < g.eatMs) return;
+    g.acc = 0; g.left--; g.eaten++;
+    const ax = $('#gAx svg'); Actors.moodEl(ax, 'eating', 1300); Snd.crunch();
+    if (g.eaten === 1) news('Axel snědla první piškot. Křup. Piš, ať jich zachráníš víc!');
+    else if (g.eaten > g.saved + 2 && Math.random() < .5) { Snd.meow(1); news('Axel je napřed. Nespěchej na chyby, ale nezastavuj se.'); }
+    else if (Math.random() < .25) news(rnd(['Křup, křup. Axel nic neřeší.', 'Axel se olízla a míří pro další.', 'Axel: „Mňau. Ty jsou nejlepší.“']));
+    pDraw();
+    if (g.left === 0) pEnd();
+  }
+  function pEnd() {
+    news(g.saved >= g.eaten ? `Talíř je prázdný a <b>vyhrála jsi</b> – v dóze máš ${g.saved}, Axel snědla ${g.eaten}. Dopiš text do konce.` : `Talíř je prázdný. Axel snědla ${g.eaten}, ty máš ${g.saved}. Dopiš text do konce.`);
+  }
+
+  /* --- Přetahovaná s Arrowem --- */
+  function tSetup() {
+    Object.assign(g, {p: 0, wins: 0, losses: 0, lock: 0, gain: .06, pull: .06 * userCps() * .45, yank: 6000 + rint(3000)});
+    stage().innerHTML = `<svg class="gsvg" viewBox="0 0 760 170">
+      <rect x="20" y="146" width="720" height="5" rx="2.5" fill="currentColor" opacity=".12"/>
+      <line x1="252" y1="40" x2="252" y2="150" stroke="#2e9d57" stroke-width="3" stroke-dasharray="6 5"/><text x="252" y="32" text-anchor="middle" font-size="13" fill="#2e9d57" font-weight="700">TVOJE</text>
+      <line x1="342" y1="60" x2="342" y2="150" stroke="currentColor" opacity=".25" stroke-width="2" stroke-dasharray="3 5"/>
+      <line x1="432" y1="40" x2="432" y2="150" stroke="#d9822b" stroke-width="3" stroke-dasharray="6 5"/><text x="432" y="32" text-anchor="middle" font-size="13" fill="#d9822b" font-weight="700">ARROWOVA</text>
+      <g><circle cx="60" cy="100" r="18" fill="none" stroke="#a0763f" stroke-width="7"/><text x="60" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" opacity=".7">ty</text></g>
+      <path id="gRope" d="" fill="none" stroke="#b88a4e" stroke-width="7" stroke-linecap="round"/>
+      <path id="gRope2" d="" fill="none" stroke="#7d5a2c" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 9"/>
+      <g id="gKnot"><circle r="10" fill="#c0392b"/><path d="M-4-2-16-12M4-2 16-12" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/></g>
+      <g id="gDog">${sized(dogSit(), 110, 132)}</g>
+      <text id="gScore" x="740" y="24" text-anchor="end" font-size="15" font-weight="700" fill="currentColor">0 : 0</text></svg>`;
+    tDraw();
+  }
+  function tDraw() {
+    const dx = 560 - g.p * 200, mx = dx + 55, my = 84, kx = (78 + mx) / 2, ky = (100 + my) / 2 + 6;
+    const d = `M78 100 Q${kx} ${ky + 8} ${mx} ${my}`;
+    $('#gRope').setAttribute('d', d); $('#gRope2').setAttribute('d', d);
+    $('#gKnot').setAttribute('transform', `translate(${kx} ${ky + 4})`);
+    $('#gDog').setAttribute('transform', `translate(${dx} 20)`);
+    $('#gScore').textContent = `${g.wins} : ${g.losses}`;
+  }
+  function tRound(win) {
+    g.lock = 1;
+    const dog = $('#gDog svg');
+    if (win) { g.wins++; Snd.win(); Actors.moodEl(dog, 'tilt', 1200); news(rnd(['<b>Arrow pustil!</b> Kolo pro tebe. Okamžitě chce hrát znovu.', '<b>Vyhráno!</b> Arrow se tváří, že to byla jeho taktika.', '<b>Přetaženo!</b> Arrow vrtí ocasem, prohra ho vůbec netrápí.'])); }
+    else { g.losses++; Snd.bark(); Actors.moodEl(dog, 'spin', 1400); news(rnd(['Arrow tě přetáhl a oběhl vítězné kolečko. Další kolo!', 'Kolo pro Arrowa. Chyby mu dávají sílu – piš klidně a přesně.'])); }
+    tDraw();
+    setTimeout(() => { if (g && g.kind === 'tug') { g.p = 0; g.lock = 0; tDraw(); } }, 1100);
+  }
+  function tChar(ok) {
+    if (g.lock) return;
+    if (ok) g.p += g.gain;
+    else { g.p -= .1; Actors.moodEl($('#gDog svg'), 'tilt', 600); if (Math.random() < .4) Snd.bark(); }
+    if (g.p >= 1) tRound(true); else if (g.p <= -1) tRound(false); else tDraw();
+  }
+  function tTick(dt) {
+    if (g.lock || !active()) return;
+    g.p -= g.pull * dt / 1000;
+    g.yank -= dt;
+    if (g.yank <= 0) { g.yank = 6000 + rint(4000); g.p -= .09; Snd.bark(); Actors.moodEl($('#gDog svg'), 'pant', 900); if (Math.random() < .5) news(rnd(['Arrow zabral! Grrr… ale hravě.', 'Arrow zatáhl a tváří se strašně důležitě.', 'Haf! Arrow si zavrtěl hlavou a cukl lanem.'])); }
+    if (g.p <= -1) tRound(false); else tDraw();
+  }
+
+  /* --- Kde je Casper? --- */
+  const LX = i => 230 + i * 110;
+  function dSetup() {
+    Object.assign(g, {hide: rint(5), poked: new Set(), found: 0, since: 0, lock: 0, tw: 2500});
+    let lumps = '';
+    for (let i = 0; i < 5; i++) { const x = LX(i); lumps += `<path class="lump" data-i="${i}" d="M${x - 52} 104 C${x - 44} 58 ${x + 44} 58 ${x + 52} 104 Z" fill="url(#duvG)" stroke="#6f8fb8" stroke-width="1.5"/>`; }
+    stage().innerHTML = `<svg class="gsvg" viewBox="0 0 760 170">
+      <defs><linearGradient id="duvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9dcf2"/><stop offset="1" stop-color="#93b2d8"/></linearGradient>
+      <pattern id="duvP" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="2.2" fill="#fff" opacity=".55"/></pattern></defs>
+      <rect x="18" y="96" width="724" height="56" rx="10" fill="#8a5a33"/><rect x="18" y="140" width="724" height="18" rx="6" fill="#6d4424"/>
+      <rect x="44" y="52" width="120" height="50" rx="22" fill="#f4f1ea" stroke="#d4cbbd" stroke-width="2"/>
+      <g id="gCas" style="opacity:0">${sized(catSit('casper'), 92, 112)}</g>
+      <g class="duv"><rect x="150" y="96" width="590" height="50" rx="16" fill="url(#duvG)"/><rect x="150" y="96" width="590" height="50" rx="16" fill="url(#duvP)"/>${lumps}</g>
+      <text id="gFound" x="740" y="26" text-anchor="end" font-size="15" font-weight="700" fill="currentColor">Nalezeno: 0×</text></svg>`;
+  }
+  const lump = i => stage().querySelector(`.lump[data-i="${i}"]`);
+  function dWord() {
+    if (g.lock) return;
+    let cand = [0, 1, 2, 3, 4].filter(i => !g.poked.has(i));
+    if (!cand.length) { g.poked.clear(); stage().querySelectorAll('.lump').forEach(l => l.classList.remove('flat')); cand = [0, 1, 2, 3, 4]; }
+    const i = rnd(cand), l = lump(i);
+    g.poked.add(i); l.classList.remove('poke'); void l.getBoundingClientRect(); l.classList.add('poke');
+    if (i === g.hide) {
+      g.lock = 1; g.found++; g.since = 0;
+      const c = $('#gCas'); c.setAttribute('transform', `translate(${LX(i) - 46} 70)`); c.style.opacity = 1; void c.getBoundingClientRect();
+      c.setAttribute('transform', `translate(${LX(i) - 46} -6)`); l.classList.add('flat');
+      Snd.meow(1.35); $('#gFound').textContent = `Nalezeno: ${g.found}×`;
+      news(rnd(['<b>Casper nalezen!</b> Tváří se, že tam vůbec nebyl.', '<b>Mám tě!</b> Casper je uražený a jde se schovat znovu.', '<b>Našla jsi ho!</b> Casper prý jen kontroloval kvalitu peřiny.']));
+      setTimeout(() => {
+        if (!g || g.kind !== 'duvet') return;
+        c.setAttribute('transform', `translate(${LX(i) - 46} 70)`); c.style.opacity = 0;
+        g.poked.clear(); stage().querySelectorAll('.lump').forEach(x => x.classList.remove('flat'));
+        g.hide = rint(5); g.lock = 0; news('Casper se zase zahrabal. Kde je teď?');
+      }, 1700);
+      return;
+    }
+    setTimeout(() => l.classList.add('flat'), 300);
+    g.since++;
+    const free = [0, 1, 2, 3, 4].filter(x => !g.poked.has(x) && x !== g.hide);
+    if (g.since >= 2 && free.length && Math.random() < .3) {
+      g.hide = rnd(free); const d = stage().querySelector('.duv'); d.classList.remove('ripple'); void d.getBoundingClientRect(); d.classList.add('ripple');
+      news('Pod peřinou se něco nenápadně přesunulo…');
+    } else news(rnd(['Tady je jen peřina.', 'Nic. Jen teplé místo – tady před chvílí byl!', 'Prázdno. Casper je mistr schovávané.', 'Tady ne. Něco se ale zavrtělo opodál.']));
+  }
+  function dTick(dt) {
+    if (g.lock) return;
+    g.tw -= dt;
+    if (g.tw > 0) return;
+    g.tw = 2500 + rint(2500);
+    const l = lump(g.hide); if (!l || g.poked.has(g.hide)) return;
+    l.classList.remove('twitch'); void l.getBoundingClientRect(); l.classList.add('twitch');
+  }
+
+  return {
+    setup(kind) {
+      clearInterval(timer); g = {kind};
+      ({pisk: pSetup, tug: tSetup, duvet: dSetup})[kind]();
+      news(GAME_INFO[kind].intro);
+      let last = performance.now();
+      timer = setInterval(() => {
+        const now = performance.now(), dt = now - last; last = now;
+        if (!g || !ex || ex.finished) return;
+        if (g.kind === 'pisk') pTick(dt); else if (g.kind === 'tug') tTick(dt); else dTick(dt);
+      }, 100);
+    },
+    word(rect) { if (!g) return; if (g.kind === 'pisk') pWord(rect); else if (g.kind === 'duvet') dWord(); },
+    char(ok) { if (g && g.kind === 'tug') tChar(ok); },
+    stop() { clearInterval(timer); },
+    result() { return g ? {kind: g.kind, saved: g.saved || 0, eaten: g.eaten || 0, wins: g.wins || 0, losses: g.losses || 0, found: g.found || 0} : null; }
+  };
+})();
+
+/* ---------- výběr webů ---------- */
+const SOURCES = [
+  ['Věda a technika', [['21stoleti', '21. století'], ['vtm', 'VTM'], ['vedator', 'Vědátor'], ['osel', 'Osel.cz'], ['technet', 'Technet'], ['abc', 'ABC'], ['rozhlasveda', 'iROZHLAS Věda']]],
+  ['Historie', [['epocha', 'Epocha']]],
+  ['Příroda a zvířata', [['priroda', 'Příroda.cz'], ['psikocky', 'Psi a kočky']]],
+  ['Vaření a hobby', [['apetit', 'Apetit'], ['hobby', 'Hobby iDNES']]],
+  ['Zprávy', [['ct24', 'ČT24'], ['irozhlas', 'iROZHLAS'], ['novinky', 'Novinky'], ['idnes', 'iDNES'], ['seznam', 'Seznam Zprávy'], ['aktualne', 'Aktuálně'], ['lidovky', 'Lidovky']]]
+];
+function renderSources() {
+  const sel = new Set(data.settings.sources);
+  $('#srcList').innerHTML = SOURCES.map(([g, list]) => `<div class="grp">${esc(g)}</div>` + list.map(([id, n]) => `<label><input type="checkbox" data-sid="${id}" ${sel.has(id) ? 'checked' : ''}>${esc(n)}</label>`).join('')).join('');
+  $('#srcList').querySelectorAll('input').forEach(i => i.onchange = () => {
+    const set = new Set(data.settings.sources);
+    i.checked ? set.add(i.dataset.sid) : set.delete(i.dataset.sid);
+    data.settings.sources = [...set]; save(); renderNews();
+  });
+}
+
+/* ---------- zvuky: hlavní vypínač ---------- */
+const SPK_ON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3Z" fill="currentColor" stroke="none"/><path d="M13.5 7.5a3.5 3.5 0 0 1 0 5M15.8 5.2a6.8 6.8 0 0 1 0 9.6"/></svg>';
+const SPK_OFF = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l4-3.5v11L6 12H3Z" fill="currentColor" stroke="none"/><path d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg>';
+function renderMute() {
+  $('#muteBtn').innerHTML = data.settings.mute ? SPK_OFF : SPK_ON;
+  $('#muteBtn').title = data.settings.mute ? 'Zvuky jsou vypnuté – kliknutím zapneš' : 'Vypnout všechny zvuky';
+  $('#setMute').checked = data.settings.mute;
+}
+$('#muteBtn').onclick = () => { data.settings.mute = !data.settings.mute; save(); if (data.settings.mute) Music.stop(); renderMute(); };
 
 /* ---------- čtení z webu ---------- */
 let NEWS = [];
@@ -1992,7 +2738,10 @@ function articleText(it) {
 function renderNews() {
   const ul = $('#newsList'); ul.innerHTML = '';
   $('#newsPanel').hidden = !NEWS.length;
-  NEWS.slice(0, 8).forEach(it => {
+  const sel = new Set(data.settings.sources);
+  const list = NEWS.filter(it => sel.has(it.sid));
+  if (!list.length) ul.innerHTML = '<li class="small muted">Vyber dole aspoň jeden web.</li>';
+  list.slice(0, 8).forEach(it => {
     const li = document.createElement('li');
     li.innerHTML = `<span class="t">${esc(it.title)}<br><span class="d">${esc(it.source)}</span></span>`;
     const b = document.createElement('button'); b.className = 'btn small'; b.textContent = 'Přepsat';
@@ -2005,7 +2754,7 @@ function loadNews() {
   fetch('feeds.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !Array.isArray(j.items)) return;
     const per = {};
-    NEWS = j.items.filter(it => it.title && it.perex && it.link).filter(it => (per[it.source] = (per[it.source] || 0) + 1) <= 4);
+    NEWS = j.items.filter(it => it.title && it.perex && it.link).map(it => Object.assign({sid: it.sid || it.source}, it)).filter(it => (per[it.sid] = (per[it.sid] || 0) + 1) <= 4);
     NEWS.sort(() => Math.random() - .5);
     renderNews();
   }).catch(() => {});
@@ -2150,7 +2899,7 @@ function showSplash(forceNew) {
     $('#spTitle').textContent = 'Vítej na pódiu';
     $('#spText').textContent = profiles.list.length
       ? 'Nová hráčka na pódiu! Jak ti máme říkat?'
-      : 'Já jsem Ramm a tohle je moje zlé dvojče Stein. Naučíme tě psát všemi deseti – úplně od začátku. Jak ti máme říkat?';
+      : 'Já jsem Ramm a tohle je moje zlé dvojče Stein. Naučíme tě psát všemi deseti – úplně od začátku. Postup se ukládá sám, nemusíš nic hlídat. Jak ti máme říkat?';
     $('#spGo').textContent = 'Vstoupit';
     $('#spHint').textContent = 'Stačí stisknout Enter';
   } else {
@@ -2176,13 +2925,7 @@ function showSplash(forceNew) {
   $('#splash').hidden = false;
   setTimeout(() => (spNew ? $('#spNick') : list.firstElementChild).focus(), 80);
 }
-function streakOf(d) {
-  const has = k => d.days && d.days[k] && d.days[k].ex > 0;
-  const x = new Date(); let n = 0;
-  if (!has(dayKey(x))) x.setDate(x.getDate() - 1);
-  while (has(dayKey(x))) { n++; x.setDate(x.getDate() - 1); }
-  return n;
-}
+function streakOf(d) { return streakCalc(d.days).n; }
 function enterApp() {
   let first = false;
   if (spNew) {
@@ -2194,11 +2937,30 @@ function enterApp() {
   $('#splash').hidden = true;
   goHomeQuiet();
   setTimeout(() => {
-    Actors.say('ramm', fill(rnd(first ? LINES.rammFirst : LINES.rammHello), {n: nameBit()}), first ? 10000 : 6000);
+    const wl = Weather.state && {snow: ' Venku sněží – ideální čas na psaní.', rain: ' Venku prší, tak ať to aspoň hřmí na klávesnici.', storm: ' Venku je bouřka. My máme vlastní.'}[Weather.state.kind];
+    const xl = document.body.classList.contains('xmas') && !first ? ' Fröhliche Weihnachten! Mrkni na vánoční koncert.' : '';
+    Actors.say('ramm', fill(rnd(first ? LINES.rammFirst : LINES.rammHello), {n: nameBit()}) + (first ? '' : (wl || xl || '')), first ? 10000 : 7000);
     Actors.mood('ramm', 'bang', 1800); Actors.mood('ramm', 'hot', 2500);
   }, 500);
   if (!first) setTimeout(homeChatter, 2500);
 }
+function startDemo() {
+  const theme = data.settings.mode;
+  pid = ''; data = defaults();
+  Object.assign(data, {demo: true, catsFound: true});
+  data.settings.name = 'Demo'; data.settings.mode = theme;
+  document.body.classList.add('demomode');
+  applyTheme(); Weather.apply();
+  spNew = false; enterApp();
+}
+function leaveDemo() {
+  document.body.classList.remove('demomode');
+  pid = ''; data = load(''); goHomeQuiet();
+  if (profiles.list.some(x => x.id === profiles.last)) useProfile(profiles.last);
+  showSplash();
+}
+$('#spDemo').onclick = startDemo;
+$('#demoExit').onclick = leaveDemo;
 $('#spGo').onclick = enterApp;
 $('#spNew').onclick = () => showSplash(true);
 $('#spNick').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); enterApp(); } });
@@ -2250,7 +3012,7 @@ function reminderTick() {
   const s = data.settings;
   if (!s.notify || !canNotify() || Notification.permission !== 'granted') return;
   const now = new Date(), k = dayKey(now);
-  if (practiced(k) || now.getHours() < s.hour || s.notifiedDay === k) return;
+  if (practiced(k) || isWeekend(now) || now.getHours() < s.hour || s.notifiedDay === k) return;
   s.notifiedDay = k; save();
   const st = streak();
   notify('Stein', st ? fill(rnd(LINES.steinRisk), {s: `${st} ${dny(st)}`, n: nameBit()}) : 'Dneska ještě žádné psaní. Ramm je smutný, já spokojený.');
@@ -2292,10 +3054,11 @@ function startMode(m, repeatText) {
   if (!text) {
     if (mode.type === 'lesson') text = genLesson(mode.idx);
     else if (mode.type === 'review') text = genReview(mode.keys);
-    else if (mode.type === 'concert') text = mode.custom != null ? data.myConcerts[mode.custom].text : genConcert(mode.idx);
-    else if (mode.type === 'fact') text = genFacts();
+    else if (mode.type === 'concert') text = mode.special ? mode.special.text : mode.custom != null ? data.myConcerts[mode.custom].text : genConcert(mode.idx);
+    else if (mode.type === 'fact') text = genFacts(mode.set);
     else if (mode.type === 'article') text = articleText(mode.item);
     else if (mode.type === 'cats') text = genCats(mode.idx != null ? CATLEVELS[mode.idx].after : maxLessonIdx());
+    else if (mode.type === 'game') text = genCats(mode.idx != null ? GAMELEVELS[mode.idx].after : maxLessonIdx());
     else text = mode.text;
   }
   lastExText = text;
@@ -2304,16 +3067,20 @@ function startMode(m, repeatText) {
     words: 0, plate: 0, bowl: 0, fedA: 0, fedC: 0, stealCd: 0};
   $('#home').hidden = true; $('#practice').hidden = false; $('#work').hidden = false; $('#result').hidden = true;
   $('#capsWarn').hidden = true; $('#layoutWarn').hidden = true;
-  const concert = mode.type === 'concert', cats = mode.type === 'cats';
+  const concert = mode.type === 'concert', cats = mode.type === 'cats', game = mode.type === 'game';
   document.body.classList.toggle('concert', concert);
   document.body.classList.toggle('catmode', cats);
+  document.body.classList.toggle('gamemode', game);
   $('#catArea').hidden = !cats;
+  $('#gameArea').hidden = !game;
+  Game.stop();
   $('#combo').textContent = '';
   let title;
   if (mode.type === 'lesson') title = `Lekce ${mode.idx + 1}: ${LESSONS[mode.idx].t}`;
   else if (mode.type === 'review') title = `Opakování: ${mode.keys.map(c => c.toUpperCase()).join(', ')}`;
-  else if (concert) title = `Koncert · ${mode.custom != null ? data.myConcerts[mode.custom].t : CONCERTS[mode.idx].t}`;
+  else if (concert) title = `Koncert · ${mode.special ? mode.special.t : mode.custom != null ? data.myConcerts[mode.custom].t : CONCERTS[mode.idx].t}`;
   else if (cats) title = mode.idx != null ? `Krmení · ${CATLEVELS[mode.idx].t}` : 'Krmení: Axel a Casper';
+  else if (game) title = 'Hra · ' + (mode.idx != null ? GAMELEVELS[mode.idx].t : {pisk: 'Zachraň piškoty', tug: 'Přetahovaná', duvet: 'Kde je Casper?'}[mode.g]);
   else if (mode.type === 'fact') title = 'Zajímavosti';
   else if (mode.type === 'article') title = `Čtení · ${mode.item.source}`;
   else title = 'Vlastní text';
@@ -2321,13 +3088,14 @@ function startMode(m, repeatText) {
   window.scrollTo(0, 0);
   Music.stop();
   if (cats) setupCatStage();
-  fit(); Fx.reset(); render(); focusTrap();
+  if (game) Game.setup(mode.g);
+  fit(); Fx.reset(); render(); focusTrap(); Fade.start(mode);
   if (concert) {
     Music.start(() => { const tb = $('#textbox'); tb.classList.add('beat'); setTimeout(() => tb.classList.remove('beat'), 90); });
     Actors.say('ramm', rnd(LINES.rammConcert), 5000); Actors.mood('ramm', 'hot', 5000);
   } else if (mode.type === 'review') Actors.steinIn(fill(rnd(LINES.steinReview), {k: mode.keys.map(c => c.toUpperCase()).join(', ')}), 7000);
   else if (mode.type === 'lesson' && !(data.lessons[mode.idx] && data.lessons[mode.idx].runs)) Actors.say('ramm', newKeysLine(LESSONS[mode.idx]), 9000);
-  else if (!cats && Actors.ago('ramm') > 90000) Actors.say('ramm', fill(rnd(LINES.rammHello), {n: nameBit()}), 5000);
+  else if (!cats && !game && Actors.ago('ramm') > 90000) Actors.say('ramm', fill(rnd(LINES.rammHello), {n: nameBit()}), 5000);
 }
 function focusTrap() { if (view() === 'practice') trap.focus({preventScroll: true}); }
 function fit() {
@@ -2466,6 +3234,7 @@ function updateFed() { $('#catNews').dataset.fed = `${ex.fedA}/${ex.fedC}`; }
 function onWord(rect) {
   if (mode.type === 'concert') { Fx.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22); Music.accent(); }
   if (mode.type === 'cats') { ex.words++; flyFood(rect, ex.words % 2 === 1); }
+  if (mode.type === 'game') Game.word(rect);
 }
 function typeChar(c) {
   const now = performance.now();
@@ -2479,7 +3248,7 @@ function typeChar(c) {
   }
   if (c === exp) {
     const rect = curCharRect();
-    ex.correct++; ex.pos++; ex.stage = 0; ex.run++; ex.maxRun = Math.max(ex.maxRun, ex.run); ex.recent.push(1);
+    ex.correct++; ex.pos++; ex.stage = 0; ex.run++; ex.maxRun = Math.max(ex.maxRun, ex.run); ex.recent.push(1); Fade.ok(); if (mode.type === 'game') Game.char(true);
     if (mode.type === 'concert' && Music.playing) Music.hit(); else Snd.key(exp === ' ');
     if (mode.type === 'concert') {
       Fx.heat(ex.run);
@@ -2489,7 +3258,7 @@ function typeChar(c) {
     if (ex.run > 0 && ex.run % 45 === 0 && Actors.ago('ramm') > 25000) { Actors.say('ramm', rnd(LINES.rammPraise), 4000); Actors.mood('ramm', 'hop', 1000); }
     if (ex.pos >= ex.text.length) { finish(); return; }
   } else {
-    ex.wrong++; ex.stage = 0; ex.run = 0; ex.recent.push(0);
+    ex.wrong++; ex.stage = 0; ex.run = 0; ex.recent.push(0); Fade.bad(); if (mode.type === 'game') Game.char(false);
     if (!ex.errSet.has(ex.pos)) { ex.errSet.add(ex.pos); bumpKey(exp, 'e'); ex.errBy[exp] = (ex.errBy[exp] || 0) + 1; }
     flashKey(c);
     if (mode.type === 'concert' && Music.playing) Music.scratch(); else Snd.err();
@@ -2568,7 +3337,7 @@ function finish() {
     r.runs++; r.last = {cpm, acc};
     if (acc >= need) { const was = r.passes >= PASSES; r.passes = (r.passes || 0) + 1; if (!was && r.passes >= PASSES) nodeCompleted = true; }
     data.lessons[mode.idx] = r;
-  } else if (mode.type === 'concert' && mode.custom != null) {
+  } else if (mode.type === 'concert' && (mode.custom != null || mode.special)) {
     stars = acc === 100 ? 3 : acc >= Math.max(need, 98) ? 2 : acc >= need ? 1 : 0;
     const c = data.myConcerts[mode.custom]; if (c) c.stars = Math.max(c.stars || 0, stars);
     if (stars) Music.finale();
@@ -2583,16 +3352,30 @@ function finish() {
     const r = data.catLv[mode.idx] || {};
     if (acc >= need && !r.done) { r.done = true; nodeCompleted = true; }
     data.catLv[mode.idx] = r; data.catsFound = true;
+  } else if (mode.type === 'game') {
+    Game.stop();
+    if (mode.idx != null) {
+      const r = data.gameLv[mode.idx] || {};
+      if (acc >= need && !r.done) { r.done = true; nodeCompleted = true; }
+      data.gameLv[mode.idx] = r;
+    }
   }
   if (!d.goal && d.xp >= data.settings.goal) { d.goal = true; reward = pickSong(); why = fill(rnd(LINES.rammReward), {n: nameBit()}); }
   else if (nodeCompleted) { reward = pickSong(); why = rnd(LINES.rammNodeReward); }
   if (reward) data.rewards.unshift({t: reward[0], d: today()});
   const rankAfter = rankOf(data.xp);
   let catOffer = false;
-  if (mode.type !== 'cats' && data.settings.mascots && data.sinceCats >= 7 && Math.random() < .6) { catOffer = true; data.sinceCats = 0; data.catsFound = true; }
+  if (mode.type !== 'cats' && mode.type !== 'game' && data.settings.mascots && data.sinceCats >= 7 && Math.random() < .6) { catOffer = true; data.sinceCats = 0; data.catsFound = true; }
+  if (mode.type === 'cats') data.stats.pisk = (data.stats.pisk || 0) + ex.fedA;
+  const gres = mode.type === 'game' ? Game.result() : null;
+  if (gres && gres.kind === 'pisk') data.stats.pisk = (data.stats.pisk || 0) + gres.eaten;
+  if (mode.type === 'article') data.stats.articles = (data.stats.articles || 0) + 1;
+  Fade.stop(); Breaks.add(ms);
   save();
   setTimeout(() => Music.stop(), stars ? 1500 : 0);
-  showResult({cpm, acc, need, ms, xp, reward, why, nodeCompleted, stars, rankUp: rankAfter.i > rankBefore ? rankAfter.name : null, catOffer});
+  setTimeout(() => Badges.check({type: mode.type, special: !!mode.special, stars, cpm, acc, wrong: ex ? ex.wrong : 1, len: lastExText.length, game: gres}), 1200);
+  Breaks.check();
+  showResult({cpm, acc, need, ms, xp, reward, why, nodeCompleted, stars, rankUp: rankAfter.i > rankBefore ? rankAfter.name : null, catOffer, game: gres});
 }
 function pickSong() {
   const recent = data.rewards.slice(0, 6).map(r => r.t);
@@ -2607,6 +3390,11 @@ function showResult(r) {
   if (t === 'cats') {
     title = 'Nakrmeno!';
     msg = `Axel snědla ${ex.fedA} piškotů a Casper ${ex.fedC} porcí granulí.` + (mode.idx != null && !pass ? ` Na splnění zastávky je potřeba přesnost aspoň ${r.need} %.` : ' Oba teď spokojeně předou.');
+  } else if (t === 'game' && r.game) {
+    const G = r.game, fail = mode.idx != null && !pass ? ` Na splnění zastávky je potřeba přesnost aspoň ${r.need} %.` : '';
+    if (G.kind === 'pisk') { title = G.saved >= G.eaten ? 'Piškoty zachráněny!' : 'Axel byla rychlejší'; msg = `V dóze máš ${G.saved} piškotů, Axel jich snědla ${G.eaten}.` + fail; }
+    else if (G.kind === 'tug') { title = G.wins > G.losses ? 'Arrow přetažen!' : G.wins === G.losses ? 'Nerozhodně' : 'Arrow vyhrál'; msg = `Přetahovaná skončila ${G.wins} : ${G.losses}. Arrow by klidně hrál dál.` + fail; }
+    else { title = G.found ? 'Casper nalezen!' : 'Casper vyhrál schovávanou'; msg = `Caspera jsi našla ${G.found}×.` + fail; }
   } else if (t === 'concert') {
     title = pass ? 'Koncert odehrán!' : 'Publikum chce víc';
     msg = pass ? (r.nodeCompleted ? 'Další zastávka turné je odemčená.' : 'Skvělá show. Zkus získat tři hvězdy – stačí psát bez chyby.') : `Na úspěšný koncert je potřeba přesnost aspoň ${r.need} %. Zkus to znovu, rytmus přijde.`;
@@ -2647,12 +3435,16 @@ function showResult(r) {
     document.body.classList.remove('catmode');
     Actors.show();
     setTimeout(() => Cats.scene(rnd(['nap', 'ball'])), 600);
+  } else if (t === 'game') {
+    document.body.classList.remove('gamemode');
+    Actors.show();
+    setTimeout(() => Cats.scene(r.game && r.game.kind === 'tug' ? 'arrowLie' : r.game && r.game.kind === 'duvet' ? 'ball' : 'nap'), 600);
   } else if (r.catOffer) setTimeout(() => Cats.scene('hungry'), 1800);
   else if (r.rankUp) { Actors.say('ramm', fill(LINES.rammRank[0], {r: r.rankUp}), 7000); Actors.mood('ramm', 'bang', 2200); Actors.mood('ramm', 'hot', 4000); Snd.win(); }
   else if (r.reward) { Actors.say('ramm', r.why + ' Dnes hraje: ' + r.reward[0] + '.', 8000); Actors.mood('ramm', 'bang', 2200); Actors.mood('ramm', 'hot', 3500); Snd.win(); }
   else if (pass) { Actors.say('ramm', fill(rnd(r.acc >= 98 ? LINES.rammDone : LINES.rammOk), {acc: r.acc}), 6000); Actors.mood('ramm', r.acc >= 98 ? 'bang' : 'hop', 2000); Snd.win(); }
   else Actors.steinIn(fill(rnd(LINES.steinBad), {acc: r.acc, need: r.need}), 5500);
-  if (t !== 'cats' && !r.catOffer && Math.random() < .08) setTimeout(() => Cats.scene(), 7000);
+  if (t !== 'cats' && t !== 'game' && !r.catOffer && Math.random() < .08) setTimeout(() => Cats.scene(), 7000);
   focusTrap();
 }
 function nextExercise() {
@@ -2670,23 +3462,24 @@ $('#rBack').onclick = goHome;
 $('#backBtn').onclick = goHome;
 $('#overlay').onclick = focusTrap;
 function goHome() {
+  Fade.stop();
   if (ex && !ex.finished && ex.active) { dayRec(today()).ms += ex.active; save(); }
   ex = null; Music.stop();
-  document.body.classList.remove('concert', 'catmode');
+  document.body.classList.remove('concert', 'catmode', 'gamemode'); Game.stop();
   $('#practice').hidden = true; $('#home').hidden = false;
   trap.blur(); fit(); renderHome(); homeChatter();
 }
 function goHomeQuiet() {
   if (ex && !ex.finished && ex.active) { dayRec(today()).ms += ex.active; save(); }
   ex = null; Music.stop();
-  document.body.classList.remove('concert', 'catmode');
+  document.body.classList.remove('concert', 'catmode', 'gamemode'); Game.stop();
   $('#practice').hidden = true; $('#home').hidden = false;
   trap.blur(); fit(); renderHome();
 }
 function homeChatter() {
   if (!data.settings.mascots || Cats.active) return;
   const st = streak();
-  if (!practiced(today()) && st > 0) {
+  if (!practiced(today()) && st > 0 && !isWeekend(new Date())) {
     setTimeout(() => Actors.steinIn(fill(rnd(LINES.steinRisk), {s: `${st} ${dny(st)}`, n: nameBit()}), 7000), 900);
     setTimeout(() => Actors.say('ramm', rnd(LINES.rammRisk), 6000), 9500);
   } else if (Math.random() < .2) setTimeout(() => Actors.steinIn(rnd(LINES.steinIdle), 5000), 4000);
@@ -2700,8 +3493,10 @@ applyTheme();
 renderHome();
 fit();
 syncIdb();
-showSplash();
+if (/[?&]demo\b/.test(location.search)) { history.replaceState(null, '', location.pathname); startDemo(); }
+else showSplash();
 loadNews();
+Weather.apply(); Weather.fetchNow(); renderMute();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').then(() => { if (data.settings.notify) registerPeriodic(); }).catch(() => {});
 }

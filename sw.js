@@ -1,4 +1,4 @@
-const CACHE = 'psani-v5';
+const CACHE = 'psani-v6';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon.svg', 'favicon.ico'];
 
 self.addEventListener('install', e => {
@@ -42,7 +42,7 @@ async function remind() {
   const s = await readState();
   if (!s || !s.notify) return;
   const now = new Date(), k = dayKey(now);
-  if (s.practicedDay === k || s.notifiedDay === k || now.getHours() < s.hour) return;
+  if (s.practicedDay === k || s.notifiedDay === k || now.getHours() < s.hour || now.getDay() === 0 || now.getDay() === 6) return;
   const n = s.name ? ', ' + s.name : '';
   const lines = s.streak
     ? [`Série ${s.streak} dní visí na vlásku. Klidně si ji sním${n}.`, `Dneska ještě nic? Tvoje série ${s.streak} dní bude brzy moje.`]
