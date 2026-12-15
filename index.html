@@ -383,6 +383,7 @@ body.concert .ptitle{font:400 1.7rem var(--metal);letter-spacing:.07em;text-tran
 .kibble{position:fixed;left:0;top:0;width:12px;height:10px;border-radius:45%;background:#8b5a2b;box-shadow:inset -2px -2px 0 rgba(0,0,0,.28);z-index:60;pointer-events:none}
 .kibble.pis{width:28px;height:10px;border-radius:5px;background:#f0c062;box-shadow:inset 0 -2px 0 #cf9638,inset 0 2px 0 #fff0c4}
 body.catmode .actor,body.gamemode .actor,body.concert .actor{display:none}
+body.concert #hint,body.gamemode #hint{visibility:hidden;height:0;margin:0;overflow:hidden}
 body.doom .textbox{box-shadow:0 0 0 2px rgba(255,40,10,.5),0 10px 60px rgba(200,0,0,.45)}
 body.doom .ch.cur{background:#b80000}
 body.doom .ptitle{color:#ff3b1f!important;text-shadow:0 0 14px rgba(255,0,0,.55)}
@@ -1580,7 +1581,25 @@ const GENRES = {metal: 'Metal', rock: 'Rock', industrial: 'Industrial', punk: 'P
 const Tracks = {
   list: [],
   async load() {
-    try { const r = await fetch('music/tracks.json', {cache: 'no-cache'}); if (r.ok) { const j = await r.json(); this.list = (j.tracks || []).filter(t => t.file && t.genre); } } catch (e) {}
+    let list = [];
+    try { const r = await fetch('music/tracks.json', {cache: 'no-cache'}); if (r.ok) { const j = await r.json(); list = (j.tracks || []).filter(t => t.file && t.genre); } } catch (e) {}
+    /* skladby stačí nahrát do složek music/<žánr>/ na GitHubu – aplikace si je najde sama */
+    let files = null;
+    try { const c = JSON.parse(lsGet('psani-hudba') || 'null'); if (c && Date.now() - c.t < 3 * 3600e3) files = c.files; } catch (e) {}
+    if (!files && /github\.io$/.test(location.hostname)) {
+      try {
+        const owner = location.hostname.split('.')[0], repo = location.pathname.split('/')[1];
+        const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/main?recursive=1`);
+        if (r.ok) { const j = await r.json(); files = j.tree.map(x => x.path).filter(x => /^music\/[a-z]+\/[^/]+\.(mp3|ogg|m4a|wav)$/i.test(x)); lsSet('psani-hudba', JSON.stringify({t: Date.now(), files})); }
+      } catch (e) {}
+    }
+    for (const f of files || []) {
+      if (list.some(t => t.file === f)) continue;
+      const [, genre, name] = f.match(/^music\/([a-z]+)\/(.+)\.[a-z0-9]+$/i);
+      const parts = name.split('--'), nice = x => x.replace(/[-_]+/g, ' ').replace(/\s+\d{4,}$/, '').trim().replace(/^./, c => c.toUpperCase());
+      list.push({file: f, genre: genre.toLowerCase(), title: nice(parts.length > 1 ? parts.slice(1).join(' ') : name), author: parts.length > 1 ? nice(parts[0]) : ''});
+    }
+    this.list = list;
     if (typeof renderMusicSrc === 'function') renderMusicSrc();
   },
   genres() { return [...new Set(this.list.map(t => t.genre))]; },
@@ -1644,12 +1663,29 @@ function analyzeBeats(b) {
   for (let o = 0; o < 4; o++) { let sc = 0; for (let i = o; i < strong.length; i += 4) sc += strong[i]; if (sc > dBest) { dBest = sc; down = o; } }
   const bars = [];
   for (let i = down; i < beats.length; i += 4) bars.push(energy.slice(i, i + 4).reduce((x, z) => x + z, 0) / 4);
-  const bMed = [...bars].sort((x, z) => x - z)[Math.floor(bars.length * .5)] || 0;
-  const loud = bars.map(e => e > bMed + .35);
+  const srt = [...bars].sort((x, z) => x - z), bMed = srt[Math.floor(bars.length * .5)] || 0, bHi = srt[Math.floor(bars.length * .62)] || 0;
+  const loud = bars.map(e => e >= bHi && e > bMed + .05);
   return {bpm: Math.round(bpm), beats, strong: strong.map(v => v > sMed * .8), down, loud, dur: b.duration};
 }
 const Track = (() => {
   const cache = new Map();
+  let ana = null, fbuf = null, raf = 0, avg = {}, last = {lo: 0, hi: 0, mid: 0};
+  /* údery se hledají přímo v tom, co právě hraje – pódium tak sedí s nahrávkou, i když se tempo nepovede určit */
+  function listen() {
+    raf = requestAnimationFrame(listen);
+    if (!ana || !onEvt) return;
+    ana.getFloatFrequencyData(fbuf);
+    const hz = Snd.ctx.sampleRate / ana.fftSize;
+    const band = (lo, hi) => { let s = 0; for (let i = Math.floor(lo / hz); i <= Math.ceil(hi / hz) && i < fbuf.length; i++) s += Math.pow(10, fbuf[i] / 10); return 10 * Math.log10(s + 1e-12); };
+    const now = performance.now(), sec = Track.section;
+    const lv = {lo: band(35, 140), mid: band(180, 450), hi: band(2500, 7000)};
+    const gap = {lo: 170, mid: 230, hi: 120}, K = {lo: 4.5, mid: 5, hi: 4}, ev = {lo: 'kick', mid: 'snare', hi: 'hat'};
+    for (const b of ['lo', 'mid', 'hi']) {
+      if (avg[b] == null) { avg[b] = lv[b]; continue; }
+      if (lv[b] - avg[b] > K[b] && now - last[b] > gap[b]) { last[b] = now; onEvt(ev[b], sec); }
+      avg[b] = avg[b] * .92 + lv[b] * .08;
+    }
+  }
   let src = null, lp = null, g = null, an = null, t0 = 0, timer = 0, onEvt = null, active = false, combo = 0, nextBeat = 0, loopN = 0, half = false, cur = null;
   async function get(t) {
     if (cache.has(t.file)) return cache.get(t.file);
@@ -1671,15 +1707,10 @@ const Track = (() => {
       if (nextBeat >= an.beats.length) { nextBeat = 0; loopN++; }
       const when = t0 + loopN * an.dur + an.beats[nextBeat];
       if (!half) {
-        const hb = an.beats[nextBeat + 1] != null ? (an.beats[nextBeat] + an.beats[nextBeat + 1]) / 2 : null;
         if (when > horizon) break;
         const i = nextBeat, pos = ((i - an.down) % 4 + 4) % 4, b = barOf(i);
         if (when > now - .05) {
           if (pos === 0) { emit('bar', i, when); if (an.loud[b] && (!an.loud[b - 1] || b % 4 === 0)) emit('crash', i, when); }
-          if (an.strong[i] || pos === 0 || pos === 2) emit('kick', i, when);
-          if (pos === 1 || pos === 3) emit('snare', i, when);
-          emit('hat', i, when);
-          if (hb != null) emit('hat', i, t0 + loopN * an.dur + hb);
         }
         nextBeat++;
       }
@@ -1701,6 +1732,8 @@ const Track = (() => {
       g = ctx.createGain(); g.gain.value = .9;
       src = ctx.createBufferSource(); src.buffer = r.buf; src.loop = true;
       src.connect(lp).connect(g).connect(Snd.out);
+      ana = ctx.createAnalyser(); ana.fftSize = 1024; ana.smoothingTimeConstant = 0; fbuf = new Float32Array(ana.frequencyBinCount);
+      g.connect(ana); avg = {}; cancelAnimationFrame(raf); raf = requestAnimationFrame(listen);
       t0 = ctx.currentTime + .08; src.start(t0);
       onEvt = cb; active = true; combo = 0; loopN = 0; half = false;
       nextBeat = 0;
@@ -1709,7 +1742,7 @@ const Track = (() => {
     },
     stop() {
       this._tok = null;
-      clearInterval(timer); timer = 0; onEvt = null;
+      clearInterval(timer); timer = 0; onEvt = null; cancelAnimationFrame(raf); ana = null;
       if (src) { const s0 = src, g0 = g; try { g0.gain.setTargetAtTime(0, Snd.ctx.currentTime, .15); s0.stop(Snd.ctx.currentTime + .6); } catch (e) {} }
       src = null; active = false;
     },
