@@ -1688,12 +1688,12 @@ const Tracks = {
     try { const r = await fetch('music/tracks.json', {cache: 'no-cache'}); if (r.ok) { const j = await r.json(); list = (j.tracks || []).filter(t => t.file && t.genre); } } catch (e) {}
     /* skladby stačí nahrát do složek music/<žánr>/ na GitHubu – aplikace si je najde sama */
     let files = null;
-    try { const c = JSON.parse(lsGet('psani-hudba') || 'null'); if (c && Date.now() - c.t < 3 * 3600e3) files = c.files; } catch (e) {}
+    try { const c = JSON.parse(lsGet('psani-hudba2') || 'null'); if (c && Date.now() - c.t < 1800e3) files = c.files; } catch (e) {}
     if (!files && /github\.io$/.test(location.hostname)) {
       try {
         const owner = location.hostname.split('.')[0], repo = location.pathname.split('/')[1];
         const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/main?recursive=1`);
-        if (r.ok) { const j = await r.json(); files = j.tree.map(x => x.path).filter(x => /^music\/[a-z]+\/[^/]+\.(mp3|ogg|m4a|wav)$/i.test(x)); lsSet('psani-hudba', JSON.stringify({t: Date.now(), files})); }
+        if (r.ok) { const j = await r.json(); files = j.tree.map(x => x.path).filter(x => /^music\/[a-z]+\/[^/]+\.(mp3|ogg|m4a|wav)$/i.test(x)); lsSet('psani-hudba2', JSON.stringify({t: Date.now(), files})); }
       } catch (e) {}
     }
     for (const f of files || []) {
