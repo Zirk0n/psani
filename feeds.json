@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-24T11:26:50.801793+00:00",
+ "updated": "2026-12-25T10:27:30.646193+00:00",
  "items": [
+  {
+   "sid": "21stoleti",
+   "source": "21. století",
+   "title": "Jak se živil prapředek všech složitých organismů? Čeští vědci odhalili molekulární tajemství buněčného „pradědečka“",
+   "perex": "Tým vědců z Přírodovědecké fakulty Univerzity Karlovy v centru BIOCEV ve spolupráci se zahraničními kolegy poodhalil, jak před více než miliardou let vypadal a…",
+   "link": "https://21stoleti.cz/2026/12/25/jak-se-zivil-prapredek-vsech-slozitych-organismu-cesti-vedci-odhalili-molekularni-tajemstvi-bunecneho-pradedecka/",
+   "date": "Fri, 25 Dec 2026 08:00:54 +0000"
+  },
+  {
+   "sid": "21stoleti",
+   "source": "21. století",
+   "title": "Atom po atomu. Vědci ukázali nový směr v lékařské diagnostice",
+   "perex": "Nový grafenový inkoust pro výrobu levných a citlivých tištěných senzorů vyvinuli výzkumníci z Českého institutu výzkumu a pokročilých technologií – CATRIN…",
+   "link": "https://21stoleti.cz/2026/12/24/atom-po-atomu-vedci-ukazali-novy-smer-v-lekarske-diagnostice/",
+   "date": "Thu, 24 Dec 2026 13:00:58 +0000"
+  },
   {
    "sid": "21stoleti",
    "source": "21. století",
@@ -50,52 +66,44 @@
    "date": "Mon, 21 Dec 2026 08:00:11 +0000"
   },
   {
-   "sid": "21stoleti",
-   "source": "21. století",
-   "title": "Psí oči: Vrozená schopnost, nebo naučená manipulace",
-   "perex": "Stačí mírně mírně nadzvednuté nadočnicové partie, velké oči a trochu zoufalý výraz, aby i člověku, který jinak psy nemusí, alespoň lehce cukly koutky úst.",
-   "link": "https://21stoleti.cz/2026/12/20/psi-oci-vrozena-schopnost-nebo-naucena-manipulace/",
-   "date": "Sun, 20 Dec 2026 11:35:12 +0000"
-  },
-  {
-   "sid": "21stoleti",
-   "source": "21. století",
-   "title": "Vesmír v miliardách pixelů: První snímky nového kosmického teleskopu",
-   "perex": "Americká vesmírná agentura NASA zveřejnila první snímky pořízené kosmickým dalekohledem Nancy Grace Roman.",
-   "link": "https://21stoleti.cz/2026/12/19/vesmir-v-miliardach-pixelu-prvni-snimky-noveho-kosmickeho-teleskopu/",
-   "date": "Sat, 19 Dec 2026 13:55:07 +0000"
+   "sid": "vtm",
+   "source": "VTM",
+   "title": "Právě jste rozbalili novou televizi? Pozor na těchto 10 chyb, které vám hned od začátku ničí obraz",
+   "perex": "Vybalit, zapojit do zásuvky a zapnout nestačí.",
+   "link": "https://avmania.zive.cz/nastaveni-televizoru-chyby-2026",
+   "date": "Thu, 24 Dec 2026 16:45:00 GMT"
   },
   {
    "sid": "vtm",
    "source": "VTM",
-   "title": "Poslat někomu obyčejnou SMS už nebude jen tak. Ze Zpráv Google zmizí důležitá funkce",
-   "perex": "Zprávy Google postupně ruší možnost vynutit klasické SMS pro jednotlivé kontakty Chaty RCS půjde plošně vypnout, případně spoléhat na automatické záložní SMS…",
-   "link": "https://mobilmania.zive.cz/clanky/posilat-nekomu-jen-sms-uz-nebude-tak-snadne-ze-zprav-google-zmizi-dulezita-volba-pro-jednotlive-kontakty/sc-3-a-1365945/default.aspx",
-   "date": "Wed, 23 Dec 2026 19:24:00 GMT"
+   "title": "Našli jsme nejlepší akce v povánočních výprodejích. Aktualizovaný přehled slev",
+   "perex": "Od 25. prosince zde najdete nejzajímavější zlevněné produkty. Očekávejte tipy na chytrou elektroniku, aplikace, služby nebo kancelářskou výbavu.",
+   "link": "https://www.zive.cz/clanky/povanocni-a-novorocni-vyprodeje-2026/sc-3-a-245215/default.aspx",
+   "date": "Fri, 25 Dec 2026 08:45:00 GMT"
   },
   {
    "sid": "vtm",
    "source": "VTM",
-   "title": "Jak poslat smlouvu do AI a nevyzradit ani jméno? Český projekt Patricka Zandla to vyřeší na pár kliknutí",
-   "perex": "Před nahráním smluv do AI z nich odstraňte osobní údaje. Český nástroj je najde a začerní během několika sekund.",
-   "link": "https://www.zive.cz/clanky/smlouvy-do-ai-nepatri-tento-chytry-cesky-nastroj-je-nejdriv-zacerni-jak-je-potreba/sc-3-a-245205/default.aspx",
-   "date": "Thu, 24 Dec 2026 07:45:00 GMT"
+   "title": "Jak aplikace a AI mění deskové hry. Spoluzakladatel Planety her a vydavatelství REXhry Martin Hrabálek (rozhovor)",
+   "perex": "Počítačové a deskové hry se už desítky let vzájemně inspirují, s nástupem mobilních aplikací a generativních nástrojů umělé inteligence se však hranice mezi…",
+   "link": "https://www.zive.cz/clanky/jak-aplikace-a-ai-meni-deskove-hry-spoluzakladatel-planety-her-a-vydavatelstvi-rexhry-martin-hrabalek-rozhovor/sc-3-a-244992/default.aspx",
+   "date": "Fri, 25 Dec 2026 08:45:00 GMT"
   },
   {
    "sid": "vtm",
    "source": "VTM",
-   "title": "Hackli Fio banku. Lidem se z účtů ztratilo 12 milionů korun",
-   "perex": "Hackeři napadli Fio banku a připravili klienty o peníze. Z účtů zmizelo celkem půl milionu eur. Banka poškozeným klientům vrátí všechny peníze.",
-   "link": "https://www.zive.cz/clanky/hackli-fio-banku-lidem-se-z-uctu-ztratilo-12-milionu-korun/sc-3-a-245192/default.aspx",
-   "date": "Wed, 23 Dec 2026 09:45:00 GMT"
+   "title": "Některé telefony od Samsungu straší své majitele. Samy si pouštějí hudbu a nikdo netuší proč",
+   "perex": "Telefony od Samsungu trápí kuriózní chyba Některé si samy pouští hudbu a nezastaví ji ani zavření všech aplikací Samsung sbírá chybové logy a zatím nikdo…",
+   "link": "https://mobilmania.zive.cz/clanky/nektere-telefony-od-samsungu-strasi-sve-majitele-samy-si-pousteji-hudbu-a-nikdo-netusi-proc/sc-3-a-1365942/default.aspx",
+   "date": "Fri, 25 Dec 2026 07:45:00 GMT"
   },
   {
    "sid": "vtm",
    "source": "VTM",
-   "title": "Tahle zpěvačka má vlastní manuál, API i MCP server. Stačí připojit Claude a zazpívá i slovensky",
-   "perex": "Virtuální zpěvačka Claudia je jednou z hlavních tváří nového hudebního žánru slopcore Má přesně definovaný vzhled, osobnost i způsob vystupování A především má…",
-   "link": "https://www.zive.cz/clanky/tahle-zpevacka-ma-vlastni-manual-api-i-mcp-server-staci-pripojit-claude-a-zazpiva-i-slovensky/sc-3-a-245164/default.aspx",
-   "date": "Wed, 23 Dec 2026 16:45:00 GMT"
+   "title": "Microsoft vydal nové tapety pro Windows. Mají poznat, k čemu počítač používáte",
+   "perex": "Microsoft zveřejnil nové tapety pro Windows a Surface. Najdete je ve Storu jako motivy. Každý obrázek vyjadřuje způsob použití počítače.",
+   "link": "https://www.zive.cz/clanky/microsoft-vydal-nove-tapety-pro-windows-maji-poznat-k-cemu-pocitac-pouzivate/sc-3-a-245020/default.aspx",
+   "date": "Thu, 24 Dec 2026 13:45:00 GMT"
   },
   {
    "sid": "vtm",
@@ -108,26 +116,26 @@
   {
    "sid": "vtm",
    "source": "VTM",
-   "title": "Blouzní Macron o vítězství v AI a vedou EU poloidioti? Evropa má nadějné technologie pro AI, i díky Čechům",
-   "perex": "Francouzský prezident tvrdí, že Evropa může závod v umělé inteligenci vyhrát, šéf Palantiru ji naopak označuje za katastrofu.",
-   "link": "https://www.zive.cz/clanky/blouzni-macron-o-vitezstvi-v-ai-a-vedou-eu-poloidioti-evropa-ma-nadejne-technologie-pro-ai-i-diky-cechum/sc-3-a-245195/default.aspx",
-   "date": "Thu, 24 Dec 2026 08:45:00 GMT"
+   "title": "Poslat někomu obyčejnou SMS už nebude jen tak. Ze Zpráv Google zmizí důležitá funkce",
+   "perex": "Zprávy Google postupně ruší možnost vynutit klasické SMS pro jednotlivé kontakty Chaty RCS půjde plošně vypnout, případně spoléhat na automatické záložní SMS…",
+   "link": "https://mobilmania.zive.cz/clanky/posilat-nekomu-jen-sms-uz-nebude-tak-snadne-ze-zprav-google-zmizi-dulezita-volba-pro-jednotlive-kontakty/sc-3-a-1365945/default.aspx",
+   "date": "Wed, 23 Dec 2026 19:24:00 GMT"
   },
   {
    "sid": "vtm",
    "source": "VTM",
-   "title": "Applu hrozí velký průšvih. Hackeři spustili odpočet a tvrdí, že mají data z vývoje iPhonů",
-   "perex": "Skupina SafePay tvrdí, že získala přes 5 tisíc interních záznamů od Applu Týkají se vývoje a testování, nejen u iPhonů, iPadů a Apple Watch Apple únik…",
-   "link": "https://mobilmania.zive.cz/clanky/applu-hrozi-velky-prusvih-hackeri-spustili-odpocet-a-tvrdi-ze-maji-data-z-vyvoje-iphonu/sc-3-a-1365944/default.aspx",
-   "date": "Wed, 23 Dec 2026 07:52:00 GMT"
+   "title": "Co se nejvíc hrálo na PlayStationu 5 v roce 2026. Tohle jsou nejoblíbenější hry pro PS5",
+   "perex": "Co se letos nejvíc hrálo na PlayStationu 5? Vyšli jsme z oficiálních žebříčků, které Sony vydává, a našli nejoblíbenější hry pro PS5 v roce 2026.",
+   "link": "https://doupe.zive.cz/playstation-5-ps5-nejlepsi-hry-202612",
+   "date": "Thu, 24 Dec 2026 15:45:00 GMT"
   },
   {
-   "sid": "vtm",
-   "source": "VTM",
-   "title": "Zemřel Clint Eastwood. Vybrali jsme 25 nejlepších filmů legendárního herce a režiséra",
-   "perex": "Klobouk, pončo, doutníček a poněkud přimhouřené oči. Případně pořádně velký revolver.",
-   "link": "https://avmania.zive.cz/clint-eastwood-nejlepsi-filmy",
-   "date": "Wed, 23 Dec 2026 17:45:00 GMT"
+   "sid": "osel",
+   "source": "Osel.cz",
+   "title": "Laserová neonka: Vědci proměnili buňky akvarijní rybičky ve funkční laser",
+   "perex": "Populární a esteticky uchvacující neonky skrývají ve svých buňkách pozoruhodnou optickou technologii.",
+   "link": "http://www.osel.cz/15221-laserova-neonka-vedci-promenili-bunky-akvarijni-rybicky-ve-funkcni-laser.html",
+   "date": "Wed, 23 Dec 26 23:00:00 +0000"
   },
   {
    "sid": "osel",
@@ -186,12 +194,36 @@
    "date": "Sun, 20 Dec 26 23:00:00 +0000"
   },
   {
-   "sid": "osel",
-   "source": "Osel.cz",
-   "title": "K horskému chrámu Jana Teologa na Amorgu (a dál a výš)",
-   "perex": "Kostel svatého Jana Teologa byl postavený v 7. až 9. století na pohanském posvátném místě na odlehlém návrší pod strmými horami.",
-   "link": "http://www.osel.cz/15212-k-horskemu-chramu-jana-teologa-na-amorgu-a-dal-a-vys.html",
-   "date": "Sun, 20 Dec 26 23:00:00 +0000"
+   "sid": "technet",
+   "source": "Technet",
+   "title": "Možná vám unikl největší superúplněk roku. Takto vypadal po světě",
+   "perex": "Právě na Štědrý den připadl největší superúplněk roku 2026. Měsíc se dostal o desítky tisíc kilometrů blíž, než činí průměr.",
+   "link": "https://www.idnes.cz/technet/vesmir/mesic-uplnek-superuplnek-vanoce-2026-stedry-den-prizemi.A261225_071245_tec_vesmir_vse/foto#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
+   "date": "Fri, 25 Dec 2026 08:35:00 GMT"
+  },
+  {
+   "sid": "technet",
+   "source": "Technet",
+   "title": "Astronomické jevy 2027: Česko uvidí zatmění Slunce. Perseidy mohou překvapit",
+   "perex": "Rok 2027 nabídne Čechům částečné zatmění Slunce, dvanáct úplňků včetně superúplňku i bohatou meteorickou sezonu.",
+   "link": "https://www.idnes.cz/technet/vesmir/astronomicke-jevy-2027-zatmeni-slunce-perseidy-a-leonidy.A261214_154007_tec_vesmir_mahy#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
+   "date": "Fri, 25 Dec 2026 03:00:00 GMT"
+  },
+  {
+   "sid": "technet",
+   "source": "Technet",
+   "title": "Nová elektronika pod stromečkem? S těmito návody ji nainstalujete nejlépe",
+   "perex": "Vánoce bývají příležitostí k modernizaci technického vybavení domácnosti.",
+   "link": "https://www.idnes.cz/technet/audio-foto-video/navody-jak-nainstalovat-a-nastavit-novy-pocitac-televizor-sluchatka-reprosoustavy-gramofon-wi-fi-rou.A261218_103633_audio-foto-video_nyv#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
+   "date": "Thu, 24 Dec 2026 23:00:00 GMT"
+  },
+  {
+   "sid": "technet",
+   "source": "Technet",
+   "title": "Plovoucí nevěstinec kapitána Newcomba. Bizarní mise, která se nepovedla",
+   "perex": "K pohromám, kterých se po celá staletí obávaly všechny armády světa, patřily pohlavní choroby.",
+   "link": "https://www.idnes.cz/technet/vojenstvi/pohlavni-choroby-newcomb-parnik.A261204_093851_vojenstvi_alv#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
+   "date": "Thu, 24 Dec 2026 23:00:00 GMT"
   },
   {
    "sid": "technet",
@@ -224,38 +256,6 @@
    "perex": "Pokud na Štědrý den nedaleko Hořic zpozorujete nízko letící válečný dvouplošník Tiger Moth v barvách britského Královského letectva, vězte, že jde o letitou…",
    "link": "https://www.idnes.cz/technet/technika/jezisek-leta-v-letounu-tiger-moth-jeho-tempo-je-vrazedne-pomale-a-krasne.A261220_233031_tec_technika_alv#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
    "date": "Tue, 22 Dec 2026 23:00:00 GMT"
-  },
-  {
-   "sid": "technet",
-   "source": "Technet",
-   "title": "Svatý raketový grál. SpaceX poprvé při návratu chytil obě části systému Starship",
-   "perex": "Americké společnosti SpaceX se poprvé při návratu na Zemi podařilo zachytit obě části systému Starship, tedy nosnou raketu i vesmírnou loď.",
-   "link": "https://www.idnes.cz/technet/vesmir/spacex-se-poprve-pri-navratu-podarilo-zachytit-obe-casti-systemu-starship.A261222_210142_tec_vesmir_kot#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
-   "date": "Tue, 22 Dec 2026 20:38:00 GMT"
-  },
-  {
-   "sid": "technet",
-   "source": "Technet",
-   "title": "Anthropic chce novou „ústavou“ udržet kontrolu nad sebezdokonalováním AI",
-   "perex": "Společnost Anthropic uvedla na trh nové modly Claude Opus 5.6 a Claude Sonnet 5.6 a zároveň představila nové pojistky, které mají jejím modelům umělé…",
-   "link": "https://www.idnes.cz/technet/software/umela-inteoigence-ai-anthropic-pravidla-kontrola-sebezdokonalovani.A261222_075015_software_vse#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
-   "date": "Tue, 22 Dec 2026 07:47:00 GMT"
-  },
-  {
-   "sid": "technet",
-   "source": "Technet",
-   "title": "Předvánoční masakr na letišti Fiumicino změnil leteckou dopravu navždy",
-   "perex": "V první polovině 70. let docházelo ve světě k únosům dopravních letadel, které měla na svědomí arabská teroristická komanda.",
-   "link": "https://www.idnes.cz/technet/technika/letecka-doprava-bezpecnost-fiumicino-1973.A261215_133139_tec_technika_alv#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
-   "date": "Mon, 21 Dec 2026 23:00:00 GMT"
-  },
-  {
-   "sid": "technet",
-   "source": "Technet",
-   "title": "Štědrý den rozzáří největší superúplněk roku 2026. Na Vánoce připadá jen vzácně",
-   "perex": "Letošní Štědrý den zpestří neobvyklý astronomický úkaz. Na 24. prosince totiž připadne největší a nejjasnější úplněk roku 2026.",
-   "link": "https://www.idnes.cz/technet/vesmir/stedry-den-rozzari-nejvetsi-superuplnek-roku-2026-na-vanoce-pripada-jen-vzacne.A261211_135451_tec_vesmir_hrat#utm_source=rss&utm_medium=feed&utm_campaign=technet&utm_content=main",
-   "date": "Mon, 21 Dec 2026 16:31:00 GMT"
   },
   {
    "sid": "abc",
@@ -324,6 +324,22 @@
   {
    "sid": "rozhlasveda",
    "source": "iROZHLAS Věda",
+   "title": "‚Teď už nejsem sama.‘ Milena našla po více než sedmdesáti letech sourozence díky jediné fotografii",
+   "perex": "Bylo 18. srpna 1939 kolem půl sedmé večer. Na náves v Morávce v Beskydech vyjel z údolí autobus, ze kterého vystoupila mladá štíhlá žena.",
+   "link": "https://www.irozhlas.cz/veda-technologie/historie/ted-uz-nejsem-sama-milena-nasla-po-vice-nez-sedmdesati-letech-sourozence-diky_2612251000_jho",
+   "date": "Fri, 25 Dec 2026 10:00:00 +0100"
+  },
+  {
+   "sid": "rozhlasveda",
+   "source": "iROZHLAS Věda",
+   "title": "Meteorolog Žák: Bílé Vánoce nebyly samozřejmostí ani dřív. Minulost si trochu idealizujeme",
+   "perex": "Představa bílých Vánoc je hluboce zakořeněná. Ani v minulém století ale nebyly zasněžené Vánoce v nížinách samozřejmostí.",
+   "link": "https://www.irozhlas.cz/veda-technologie/priroda/meteorolog-zak-bile-vanoce-nebyly-samozrejmosti-ani-driv-minulost-si-trochu_2612242311_vdv",
+   "date": "Thu, 24 Dec 2026 23:11:00 +0100"
+  },
+  {
+   "sid": "rozhlasveda",
+   "source": "iROZHLAS Věda",
    "title": "Jako mučedníky komunistického režimu uctila církev katolické kněze z Vysočiny Jana Bulu a Václava Drbolu",
    "perex": "Katoličtí kněží z Vysočiny Jan Bula a Václav Drbola letos vstoupili mezi blahoslavené. Církev je tak uctila jako mučedníky komunistického režimu.",
    "link": "https://www.irozhlas.cz/veda-technologie/historie/jako-mucedniky-komunistickeho-rezimu-uctila-cirkev-katolicke-kneze-z-vysociny_2612241105_mkm",
@@ -370,20 +386,20 @@
    "date": "Wed, 23 Dec 2026 09:41:00 +0100"
   },
   {
-   "sid": "rozhlasveda",
-   "source": "iROZHLAS Věda",
-   "title": "VIDEO: ‚Jsou v dobrém stavu a poletí znovu.‘ SpaceX poprvé zachytil nosnou raketu i samotnou loď",
-   "perex": "Americké společnosti SpaceX se poprvé při návratu na Zemi podařilo zachytit obě části systému Starship, tedy nosnou raketu i vesmírnou loď.",
-   "link": "https://www.irozhlas.cz/veda-technologie/vesmir/video-jsou-v-dobrem-stavu-a-poleti-znovu-spacex-poprve-zachytil-nosnou-raketu-i_2612222151_dci",
-   "date": "Tue, 22 Dec 2026 21:51:00 +0100"
+   "sid": "epocha",
+   "source": "Epocha",
+   "title": "Šest vánočních pověr: Žádné praní a pozor na dopisy!",
+   "perex": "Ke tradičním svátkům se váže celá řada pořekadel, zvyků i pověr. Podívejte se s námi na ty vánoční.",
+   "link": "https://epochaplus.cz/6-vanocnich-pover-zadne-prani-a-pozor-na-dopisy/",
+   "date": "Fri, 25 Dec 2026 09:00:22 +0000"
   },
   {
-   "sid": "rozhlasveda",
-   "source": "iROZHLAS Věda",
-   "title": "‚Za 40 vteřin už nebylo co hasit.‘ Ke zmírnění požáru vánočního stromku stačí i pravidelné zalévání",
-   "perex": "Odborníci z požární laboratoře Českého vysokého učení technického (ČVUT) díky názorným pokusům dokázali, že od jedné svíčky může vánoční stromeček shořet za…",
-   "link": "https://www.irozhlas.cz/veda-technologie/veda/za-40-vterin-uz-nebylo-co-hasit-ke-zmirneni-pozaru-vanocniho-stromku-staci-i_2612221600_dns",
-   "date": "Tue, 22 Dec 2026 16:00:00 +0100"
+   "sid": "epocha",
+   "source": "Epocha",
+   "title": "Jule: Tajemství severských Vánoc",
+   "perex": "Když se v prosinci dny zkrátí na minimum a severní Evropu sevře neprostupný mráz, začíná v dávných časech jedno z nejdůležitějších a nejočekávanějších období v…",
+   "link": "https://epochaplus.cz/jule-tajemstvi-severskych-vanoc/",
+   "date": "Thu, 24 Dec 2026 12:00:14 +0000"
   },
   {
    "sid": "epocha",
@@ -432,22 +448,6 @@
    "perex": "Dnes si pod vánočním polenem představíme především sladký dort ozdobený čokoládovou polevou. Jeho předchůdce má ale mnohem dramatičtější historii.",
    "link": "https://epochaplus.cz/vanocni-poleno-melo-magickou-moc-jeho-popel-chranil-dum-pred-bleskem-i-certem/",
    "date": "Tue, 22 Dec 2026 07:00:53 +0000"
-  },
-  {
-   "sid": "epocha",
-   "source": "Epocha",
-   "title": "Jak pečovat o bezpečnost svých peněz na internetu?",
-   "perex": "Stále více finančních záležitostí, které dříve vyžadovaly alespoň návštěvu pobočky konkrétní společnosti, lze dnes vyřídit bez nutnosti opustit domov.",
-   "link": "https://epochaplus.cz/jak-pecovat-o-bezpecnost-svych-penez-na-internetu/",
-   "date": "Mon, 21 Dec 2026 14:00:52 +0000"
-  },
-  {
-   "sid": "epocha",
-   "source": "Epocha",
-   "title": "Vánoční stromek jako časovaná bomba: Jedna svíčka stačí a z obýváku je peklo",
-   "perex": "Vánoční stromek kdysi nezdobily elektrické žárovky, ale desítky skutečných plamínků.",
-   "link": "https://epochaplus.cz/vanocni-stromek-jako-casovana-bomba-jedna-svicka-staci-a-z-obyvaku-je-peklo/",
-   "date": "Mon, 21 Dec 2026 07:00:39 +0000"
   },
   {
    "sid": "priroda",
@@ -580,6 +580,46 @@
   {
    "sid": "apetit",
    "source": "Apetit",
+   "title": "Pečená drůbež na 20 způsobů: Pomůže správná teplota i suchý povrch. Zbylé maso využijte třeba do pomazánky či rizota",
+   "perex": "Pečená drůbež je umění, které si zaslouží své místo v každé kuchyni.",
+   "link": "https://www.apetitonline.cz/menu/pecena-drubez-20-receptu-kure-kachna-kruta",
+   "date": "Fri, 25 Dec 2026 10:30:03 +0100"
+  },
+  {
+   "sid": "apetit",
+   "source": "Apetit",
+   "title": "Chlebíčkový král prozradil 9 tipů, jak připravit chlebíčky, které skutečně ohromí. Nejde jen o to, co dáte na veku",
+   "perex": "Ať se v Česku slaví prakticky cokoli, jedno je jisté: na stole nechybí tác s chlebíčky. Jejich podoba se může výrazně lišit, ale k oslavám zkrátka patří.",
+   "link": "https://www.apetitonline.cz/zajimavosti/jak-pripravit-ozdobit-chlebicky-vojtech-kletecka",
+   "date": "Fri, 25 Dec 2026 09:30:04 +0100"
+  },
+  {
+   "sid": "apetit",
+   "source": "Apetit",
+   "title": "Jak dnes vypadají hrdinky Lásky nebeské? Emmě táhne na 70, Keira nesnáší posilovny a Natalie se drží pravidla 80/20",
+   "perex": "Od premiéry Lásky nebeské uplynulo už 23 let a dnes si bez této romantické komedie mnozí z nás neumějí představit Vánoce.",
+   "link": "https://www.apetitonline.cz/lide-jidlo/herecky-laska-nebeska-dnes-keira-knightley-emma-thompson-martine-mccutcheon",
+   "date": "Fri, 25 Dec 2026 08:40:03 +0100"
+  },
+  {
+   "sid": "apetit",
+   "source": "Apetit",
+   "title": "Boží hod jako nejlepší výmluva k odpočinku. Některé zákazy našich předků bychom dnes dodržovali s radostí",
+   "perex": "Pokud máte na Boží hod vánoční v plánu uklidit kuchyň po štědrovečerní večeři, převléknout postele, vyprat ubrus a pustit se do přípravy dalšího slavnostního…",
+   "link": "https://www.apetitonline.cz/zajimavosti/bozi-hod-vanocni-vyznam-co-se-nesmi-25-prosince",
+   "date": "Fri, 25 Dec 2026 07:40:03 +0100"
+  },
+  {
+   "sid": "apetit",
+   "source": "Apetit",
+   "title": "Pomoc, mám kost v krku! Hlavně nepanikařte a nesahejte po chlebu. Dobře míněné rady babiček mohou situaci zhoršit",
+   "perex": "Kapr je jedna z tradičních vánočních pochoutek. Připravit jej lze na několik způsobů, s bramborovým salátem tvoří prima slavnostní dvojku.",
+   "link": "https://www.apetitonline.cz/zajimavosti/rybi-kost-v-krku-co-delat-prvni-pomoc",
+   "date": "Thu, 24 Dec 2026 13:20:04 +0100"
+  },
+  {
+   "sid": "apetit",
+   "source": "Apetit",
    "title": "U nás patří k Vánocům reklama na Kofolu. V Japonsku jediná reklamní kampaň ovlivňuje vánoční menu už přes 50 let",
    "perex": "Reklamy mají moc ovlivnit i to, jak prožíváme Vánoce.",
    "link": "https://www.apetitonline.cz/zajimavosti/co-se-ji-na-vanoce-v-japonsku-kfc",
@@ -600,46 +640,6 @@
    "perex": "Vánoce bez pohádek si v Česku umí představit málokdo.",
    "link": "https://www.apetitonline.cz/kvizy/tradicni-ceske-pohadky-jidlo",
    "date": "Thu, 24 Dec 2026 10:15:03 +0100"
-  },
-  {
-   "sid": "apetit",
-   "source": "Apetit",
-   "title": "Klasika v ohrožení. 10 receptů na jednohubky, které letos sesadí česnekovou pomazánku z trůnu",
-   "perex": "Jednohubky mají jednu velkou výhodu: nemusíte kvůli nim odkládat skleničku, hledat příbor ani si sedat ke stolu.",
-   "link": "https://www.apetitonline.cz/menu/napady-na-jednohubky-recepty",
-   "date": "Thu, 24 Dec 2026 08:05:03 +0100"
-  },
-  {
-   "sid": "apetit",
-   "source": "Apetit",
-   "title": "Kapří šupina v peněžence, rozkrojené jablko či lití olova. Vánoční věštění slibuje štěstí i zdraví v novém roce",
-   "perex": "Štědrý večer u nás představuje kouzlo slavnostní večeře, rodinného setkání a drobných rituálů, které se snaží poodhalit, co nám přinese nadcházející rok.",
-   "link": "https://www.apetitonline.cz/zajimavosti/vanocni-zvyky-stedry-vecer-vesteni-tradice",
-   "date": "Thu, 24 Dec 2026 07:20:04 +0100"
-  },
-  {
-   "sid": "apetit",
-   "source": "Apetit",
-   "title": "Rybí polévka může chutnat i zarytým odpůrcům: Rozhoduje správná příprava vývaru, vhodně přidané bylinky a maso",
-   "perex": "Rybí polévka patří k Vánocům stejně samozřejmě jako kapr a bramborový salát, přesto se u ní rodiny často dělí na dva tábory.",
-   "link": "https://www.apetitonline.cz/jak-na/Rybi-polevka-tipy-na-pripravu-na-dochuceni-servirovani",
-   "date": "Thu, 24 Dec 2026 06:10:03 +0100"
-  },
-  {
-   "sid": "apetit",
-   "source": "Apetit",
-   "title": "Domácí vaječný koňak zvládnete za pár minut. O jeho hustotě a výsledné chuti rozhoduje i to, kdy a jak přilijete rum",
-   "perex": "Vaječný koňak k svátkům prostě patří. Je krémový, sladký a krásně voní po vanilce. Jeho příprava vám navíc nezabere víc než pár minut.",
-   "link": "https://www.apetitonline.cz/jak-na/domaci-vajecny-konak-bez-vareni",
-   "date": "Wed, 23 Dec 2026 15:30:03 +0100"
-  },
-  {
-   "sid": "apetit",
-   "source": "Apetit",
-   "title": "Už žádný rybí zápach: Stačí jedna obyčejná surovina a kapr bude chutnat i jeho odpůrcům. Hlídejte teplotu a vlhkost",
-   "perex": "Kapr nemusí být jen povinnou tradicí, kterou doprovází specifický rybí zápach a těžký, olejem nasáklý trojobal, který nám podráždí žaludek.",
-   "link": "https://www.apetitonline.cz/jak-na/uz-zadny-rybi-zapach-staci-jedna-obycejna-surovina-kapr-bude-chutnat-i-jeho-odpurcum",
-   "date": "Wed, 23 Dec 2026 14:25:04 +0100"
   },
   {
    "sid": "kitchenette",
@@ -708,6 +708,30 @@
   {
    "sid": "hobby",
    "source": "Hobby iDNES",
+   "title": "Za vánočními stromy na náměstích a charitou stojí příběh promrzlého pacholátka",
+   "perex": "Téměř každé náměstí v republice se pyšní vánočním stromem. Zdaleka ne všichni ale vědí, že za touto tradicí stojí příběh promrzlého pacholátka.",
+   "link": "https://www.idnes.cz/hobby/domov/vanocni-strom-republiky-1924-tesnohlidek-pribeh.A261216_231603_hobby-mazlicci_mce#utm_source=rss&utm_medium=feed&utm_campaign=hobby&utm_content=main",
+   "date": "Thu, 24 Dec 2026 23:00:00 GMT"
+  },
+  {
+   "sid": "hobby",
+   "source": "Hobby iDNES",
+   "title": "Štědrý den býval postní, bez hostiny. Kapr se prosadil až po válce, říká Roman Vaněk",
+   "perex": "Patří k nejvýraznějším osobnostem české gastronomické scény. Věnuje se popularizaci vaření, autorsky je podepsán pod více než dvěma desítkami titulů.",
+   "link": "https://www.idnes.cz/hobby/domov/stedry-den-byval-postni-bez-hostiny-kapr-se-prosadil-az-po-valce-rika-roman-vanek.A261125_987089_hobby-domov_bury#utm_source=rss&utm_medium=feed&utm_campaign=hobby&utm_content=main",
+   "date": "Thu, 24 Dec 2026 19:00:00 GMT"
+  },
+  {
+   "sid": "hobby",
+   "source": "Hobby iDNES",
+   "title": "Na Vánoce to musí být třetinka s uchem, říká král pivního skla Václav Topinka",
+   "perex": "Začalo to jedním nevráceným půllitrem. Po 35 letech jich Václav Topinka nastřádal doma kolem pěti tisíc. České pivní sklenice se staly jeho vášní.",
+   "link": "https://www.idnes.cz/hobby/domov/sberatel-vaclav-topinka-pivni-sklo-pivo-pivovar.A260616_942763_xman-styl_jans#utm_source=rss&utm_medium=feed&utm_campaign=hobby&utm_content=main",
+   "date": "Thu, 24 Dec 2026 15:00:00 GMT"
+  },
+  {
+   "sid": "hobby",
+   "source": "Hobby iDNES",
    "title": "Videa roku: Koukněte na milá mláďata, sněhové koule i ledové osvěžení v zoo",
    "perex": "České zoologické zahrady zažily rok plný výjimečných mláďat i nečekaných zvířecích kousků, jako byly přírůstky gepardů a lachtanů či řádění goril a medvědů v…",
    "link": "https://www.idnes.cz/hobby/mazlicci/zoo-mlade-zlin-praha-jaguar-gepard-lachtan-ledni-medved-gorila-mobi.A261221_164737_hobby-mazlicci_cham#utm_source=rss&utm_medium=feed&utm_campaign=hobby&utm_content=main",
@@ -746,34 +770,50 @@
    "date": "Tue, 22 Dec 2026 23:00:00 GMT"
   },
   {
-   "sid": "hobby",
-   "source": "Hobby iDNES",
-   "title": "Vánoce jsou odolné. Historik nejen o tom, proč se v Česku neuchytil Děda Mráz",
-   "perex": "Za posledních sto padesát let se v českých zemích proměnilo takřka všechno. Představa správných Vánoc ale podle historika Vojtěcha Kesslera překvapivě odolává.",
-   "link": "https://www.idnes.cz/hobby/domov/vanoce-historie-sterdovecerni-vecere-strom-jezisek-vojtech-kessler.A261211_991360_hobby-domov_jans#utm_source=rss&utm_medium=feed&utm_campaign=hobby&utm_content=main",
-   "date": "Tue, 22 Dec 2026 23:00:00 GMT"
-  },
-  {
-   "sid": "hobby",
-   "source": "Hobby iDNES",
-   "title": "Jak chutná štědrovečerní menu Evropy. 10 oblíbených jídel, historie a recepty",
-   "perex": "Evropská štědrovečerní tabule je fascinující mozaikou tradic.",
-   "link": "https://www.idnes.cz/hobby/domov/stedrovecerni-pokrmy-evropa-historie-recepty.A261210_111433_hobby-domov_bma#utm_source=rss&utm_medium=feed&utm_campaign=hobby&utm_content=main",
-   "date": "Tue, 22 Dec 2026 23:00:00 GMT"
-  },
-  {
-   "sid": "hobby",
-   "source": "Hobby iDNES",
-   "title": "Chutě Vánoc s finalistkou Peče celá země: klasika, ale i dračí úlky a malinová srdíčka",
-   "perex": "Kdo říká, že vánoční cukroví musí chutnat jako od babičky? Alena Šrámková z Kuřimi vedle vanilkových rohlíčků připravuje i dračí úlky nebo malinová srdíčka.",
-   "link": "https://www.idnes.cz/brno/zpravy/alena-sramkova-pece-cela-zeme-vanocni-cukrovi-draci-ulky-kurim-cukrarka.A261222_996095_brno-zpravy_icer#utm_source=rss&utm_medium=feed&utm_campaign=hobby&utm_content=main",
-   "date": "Tue, 22 Dec 2026 13:10:38 GMT"
+   "sid": "ct24",
+   "source": "ČT24",
+   "title": "Na Štědrý den bylo nejméně požárů za tři roky",
+   "perex": "Na Štědrý den bylo letos v Česku 47 požárů, nejméně za tři roky. Zranilo se při nich 12 lidí. Některé požáry přímo souvisely s Vánocemi.",
+   "link": "https://ct24.ceskatelevize.cz/clanek/domaci/na-stedry-den-bylo-nejmene-pozaru-za-tri-roky-380743",
+   "date": "Fri, 25 Dec 2026 07:52:35 GMT"
   },
   {
    "sid": "ct24",
    "source": "ČT24",
-   "title": "USA podle Kyjeva dohlížejí na příměří, Zelenskyj navrhl jeho prodloužení",
-   "perex": "Spojené státy spustily mechanismus pro dohled nad vánočním příměřím mezi Ukrajinou a Ruskem, uvedl ukrajinský vyjednavač Davyd Arachamija.",
+   "title": "Ukrajina a Rusko se vzájemně obviňují z porušování příměří. Situace je ale během něj klidnější",
+   "perex": "První ze svátečních příměří na Ukrajině vstoupilo do své druhé poloviny.",
+   "link": "https://ct24.ceskatelevize.cz/clanek/svet/prvni-svatecni-primeri-na-ukrajine-vstoupilo-do-druhe-poloviny-urady-v-zaporozi-hlasi-zranene-380741",
+   "date": "Fri, 25 Dec 2026 06:43:40 GMT"
+  },
+  {
+   "sid": "ct24",
+   "source": "ČT24",
+   "title": "Washington rozhodne o zásahu na Kubě v příštích týdnech, řekl Trump",
+   "perex": "O možném vojenském zásahu na Kubě rozhodne americká vláda v příštích týdnech, řekl ve čtvrtek prezident USA Donald Trump v rozhovoru, který poskytl stanici NBC…",
+   "link": "https://ct24.ceskatelevize.cz/clanek/svet/washington-rozhodne-o-zasahu-na-kube-v-pristich-tydnech-rekl-trump-380740",
+   "date": "Fri, 25 Dec 2026 06:14:35 GMT"
+  },
+  {
+   "sid": "ct24",
+   "source": "ČT24",
+   "title": "SpaceX přiznala, že Kyjevu zpomalila Starlink",
+   "perex": "Společnost SpaceX Elona Muska poprvé přiznala, že v říjnu omezila rychlost sítě Starlink na Ukrajině.",
+   "link": "https://ct24.ceskatelevize.cz/clanek/svet/spacex-priznala-ze-kyjevu-zpomalila-starlink-380739",
+   "date": "Thu, 24 Dec 2026 14:39:34 GMT"
+  },
+  {
+   "sid": "ct24",
+   "source": "ČT24",
+   "title": "Meta musí v Nizozemsku hned přestat prodávat chytré brýle, rozhodl soud",
+   "perex": "Nizozemský soud ve středu nařídil americké technologické společnosti Meta Platforms, aby v zemi s okamžitou platností přestala prodávat své chytré brýle.",
+   "link": "https://ct24.ceskatelevize.cz/clanek/svet/meta-musi-v-nizozemsku-hned-prestat-prodavat-chytre-bryle-rozhodl-soud-380738",
+   "date": "Thu, 24 Dec 2026 13:56:13 GMT"
+  },
+  {
+   "sid": "ct24",
+   "source": "ČT24",
+   "title": "Kyjev i Moskva reportují incidenty, příměří ale obecně dodržují",
+   "perex": "Klid zbraní v rusko-ukrajinské válce je obecně dodržován, i když obě strany registrují případy jeho porušení, zní z Kyjeva i Moskvy.",
    "link": "https://ct24.ceskatelevize.cz/clanek/svet/usa-podle-kyjeva-dohlizeji-na-primeri-zelenskyj-navrhl-jeho-prodlouzeni-380735",
    "date": "Thu, 24 Dec 2026 09:41:51 GMT"
   },
@@ -794,364 +834,356 @@
    "date": "Wed, 23 Dec 2026 21:26:07 GMT"
   },
   {
-   "sid": "ct24",
-   "source": "ČT24",
-   "title": "Do Finska přes hranici s Ruskem přiletěl neznámý objekt",
-   "perex": "Finské stíhačky ve středu nad územím země sestřelily neznámý létající objekt, který podle armády přiletěl přes východní hranici z Ruska.",
-   "link": "https://ct24.ceskatelevize.cz/clanek/svet/do-finska-pres-hranici-s-ruskem-priletel-neznamy-objekt-380728",
-   "date": "Wed, 23 Dec 2026 18:28:12 GMT"
-  },
-  {
-   "sid": "ct24",
-   "source": "ČT24",
-   "title": "Konec roku v divadle. Silvestrovská představení jsou většinou vyprodaná",
-   "perex": "Kulturní zážitek, přípitek i večírek. Řada lidí volí jako program na poslední den v roce návštěvu divadla.",
-   "link": "https://ct24.ceskatelevize.cz/clanek/kultura/konec-roku-v-divadle-silvestrovska-predstaveni-jsou-vetsinou-vyprodana-380725",
-   "date": "Wed, 23 Dec 2026 17:00:00 GMT"
-  },
-  {
-   "sid": "ct24",
-   "source": "ČT24",
-   "title": "Vánoční festival zlozvyků v Brně přerostl v místo, kde lidé hledají pomoc",
-   "perex": "Zatímco na většině adventních trhů lidé shánějí poslední dárky, na brněnském Římském náměstí se mohou zbavit starostí nebo výčitek, které si nechtějí nést do…",
-   "link": "https://ct24.ceskatelevize.cz/clanek/regiony/vanocni-festival-zlozvyku-v-brne-prerostl-v-misto-kde-lide-hledaji-pomoc-380721",
-   "date": "Wed, 23 Dec 2026 15:42:38 GMT"
-  },
-  {
-   "sid": "ct24",
-   "source": "ČT24",
-   "title": "V kuřecích prsních řízcích z Penny se našla salmonela",
-   "perex": "Kuřecí prsní řízky z Polska prodávané obchodním řetězcem Penny Market obsahovaly salmonelu.",
-   "link": "https://ct24.ceskatelevize.cz/clanek/domaci/v-kurecich-prsnich-rizcich-z-penny-se-nasla-salmonela-380723",
-   "date": "Wed, 23 Dec 2026 14:35:53 GMT"
-  },
-  {
-   "sid": "ct24",
-   "source": "ČT24",
-   "title": "Haratka ve velení kybernetických sil nahradí Ivan Mahr",
-   "perex": "Velitelství informačních a kybernetických sil české armády bude mít od 1. ledna nového velitele, kterým se stane Ivan Mahr.",
-   "link": "https://ct24.ceskatelevize.cz/clanek/domaci/haratka-ve-veleni-kybernetickych-sil-nahradi-ivan-mahr-380710",
-   "date": "Wed, 23 Dec 2026 08:30:40 GMT"
+   "sid": "irozhlas",
+   "source": "iROZHLAS",
+   "title": "Do katedrály sv. Víta dorazily na půlnoční mši stovky lidí. Pro nové varhany se jednalo o vánoční premiéru",
+   "perex": "Stovky věřících dorazily na půlnoční mši do katedrály svatého Víta v Praze. Tradiční vánoční bohoslužbu sloužil arcibiskup Stanislav Přibyl.",
+   "link": "https://www.irozhlas.cz/zpravy-domov/do-katedraly-sv-vita-dorazily-na-pulnocni-msi-stovky-lidi-pro-nove-varhany-se_2612251119_vsn",
+   "date": "Fri, 25 Dec 2026 11:19:00 +0100"
   },
   {
    "sid": "irozhlas",
    "source": "iROZHLAS",
-   "title": "S figurkami v lahvích se někdy i hádá. Tvůrkyně betlémů používá šišky, makovice nebo samorosty",
-   "perex": "V době pandemie covidu vyrobila Jana Pulcová rouškový betlém. Scénu narození Ježíše Krista zvládne sestavit i ve skleněné láhvi.",
-   "link": "https://www.irozhlas.cz/zpravy-domov/s-figurkami-v-lahvich-se-nekdy-i-hada-tvurkyne-betlemu-pouziva-sisky-makovice_2612242108_mkm",
-   "date": "Thu, 24 Dec 2026 12:05:00 +0100"
+   "title": "Spojené státy plánují zpřísnit pravidla vývozu čipů. Podnikneme odvetné kroky, varuje Čína",
+   "perex": "Čína podnikne odvetné kroky, pokud americký prezident Donald Trump podepíše návrh zákona, který zpřísňuje pravidla pro vývoz amerických čipů.",
+   "link": "https://www.irozhlas.cz/zpravy-svet/spojene-staty-planuji-zprisnit-pravidla-vyvozu-cipu-podnikneme-odvetne-kroky_2612251108_tez",
+   "date": "Fri, 25 Dec 2026 11:08:00 +0100"
   },
   {
    "sid": "irozhlas",
    "source": "iROZHLAS",
-   "title": "‚Naše věštící tradice jsou bezpečnější.‘ Přípravu k získání občanství nahradila ukázka českých Vánoc",
-   "perex": "Začlenit se do společnosti v cizí zemi není samo o sobě jednoduchý úkol. Jen v Česku se o to pokoušejí tisíce cizinců.",
-   "link": "https://www.irozhlas.cz/zivotni-styl/spolecnost/nase-vestici-tradice-jsou-bezpecnejsi-pripravu-k-ziskani-obcanstvi-nahradila_2612241200_kvr",
-   "date": "Thu, 24 Dec 2026 12:00:00 +0100"
+   "title": "Basketbalista Satoranský končí v Hapoelu Tel Aviv. ‚Je to rozhodnutí jeho rodiny,‘ zní z klubu",
+   "perex": "Basketbalista Tomáš Satoranský končí z rodinných důvodů v Hapoelu Tel Aviv, kam přišel v létě po angažmá v Barceloně.",
+   "link": "https://www.irozhlas.cz/sport/ostatni-sporty/basketbalista-satoransky-konci-v-hapoelu-tel-aviv-je-rozhodnuti-jeho-rodiny-zni_2612251103_mst",
+   "date": "Fri, 25 Dec 2026 11:03:00 +0100"
   },
   {
    "sid": "irozhlas",
    "source": "iROZHLAS",
-   "title": "Vánoční program oživí zoo v Hluboké nad Vltavou. Děti se dočkají rozsvícení stromu i dárků",
-   "perex": "Čekání na Ježíška si ve čtvrtek můžou děti i dospělí zkrátit v ZOO Hluboká na Českobudějovicku.",
-   "link": "https://www.irozhlas.cz/zivotni-styl/spolecnost/vanocni-program-ozivi-zoo-v-hluboke-nad-vltavou-deti-se-dockaji-rozsviceni_2612241158_ntu",
-   "date": "Thu, 24 Dec 2026 11:58:00 +0100"
+   "title": "Spotřeba léků na obezitu v Česku roste. Lidé si je kupují na vlastní náklady a používají je na hubnutí",
+   "perex": "V České republice přibývá lidí, kteří si na vlastní náklady kupují léky na obezitu. Jedná se o stejné léky, které užívají diabetici.",
+   "link": "https://www.irozhlas.cz/zivotni-styl/zdravi/spotreba-leku-na-obezitu-v-cesku-roste-lide-si-je-kupuji-na-vlastni-naklady-a_2612251040_tez",
+   "date": "Fri, 25 Dec 2026 10:40:00 +0100"
   },
   {
    "sid": "irozhlas",
    "source": "iROZHLAS",
-   "title": "Sváteční melodie a drony nad hlavami. Čeští dobrovolníci zavítali před Vánoci za lidmi do Oděsy",
-   "perex": "Mezi Ruskem a Ukrajinou má o svátcích platit Vánoční a Novoroční příměří.",
-   "link": "https://www.irozhlas.cz/zpravy-svet/svatecni-melodie-a-drony-nad-hlavami-cesti-dobrovolnici-zavitali-pred-vanoci-za_2612241154_ntu",
-   "date": "Thu, 24 Dec 2026 11:54:00 +0100"
+   "title": "Letošní Štědrý den byl podle hasičů klidnější. Celkem měli 393 výjezdů, o 127 méně než před rokem",
+   "perex": "Na Štědrý den bylo letos v Česku 47 požárů, nejméně za tři roky. Zranilo se při nich 12 lidí. Některé požáry přímo souvisely s Vánocemi.",
+   "link": "https://www.irozhlas.cz/zpravy-domov/letosni-stedry-den-byl-podle-hasicu-klidnejsi-celkem-meli-393-vyjezdu-o-127-mene_2612251017_tez",
+   "date": "Fri, 25 Dec 2026 10:17:00 +0100"
   },
   {
    "sid": "irozhlas",
    "source": "iROZHLAS",
-   "title": "Jako mučedníky komunistického režimu uctila církev katolické kněze z Vysočiny Jana Bulu a Václava Drbolu",
-   "perex": "Katoličtí kněží z Vysočiny Jan Bula a Václav Drbola letos vstoupili mezi blahoslavené. Církev je tak uctila jako mučedníky komunistického režimu.",
-   "link": "https://www.irozhlas.cz/veda-technologie/historie/jako-mucedniky-komunistickeho-rezimu-uctila-cirkev-katolicke-kneze-z-vysociny_2612241105_mkm",
-   "date": "Thu, 24 Dec 2026 11:05:00 +0100"
+   "title": "‚Teď už nejsem sama.‘ Milena našla po více než sedmdesáti letech sourozence díky jediné fotografii",
+   "perex": "Bylo 18. srpna 1939 kolem půl sedmé večer. Na náves v Morávce v Beskydech vyjel z údolí autobus, ze kterého vystoupila mladá štíhlá žena.",
+   "link": "https://www.irozhlas.cz/veda-technologie/historie/ted-uz-nejsem-sama-milena-nasla-po-vice-nez-sedmdesati-letech-sourozence-diky_2612251000_jho",
+   "date": "Fri, 25 Dec 2026 10:00:00 +0100"
   },
   {
    "sid": "irozhlas",
    "source": "iROZHLAS",
-   "title": "Hvězdicová vločka potřebuje teplotu kolem minus 15 stupňů. U zrodu stojí většinou třeba zrnko prachu",
-   "perex": "Klasická bohatě větvená sněhová vločka ve tvaru hvězdice pro svůj vznik potřebuje kombinaci teploty kolem minus 15 stupňů Celsia a vzduchu hodně naplněného…",
-   "link": "https://www.irozhlas.cz/veda-technologie/priroda/hvezdicova-vlocka-potrebuje-teplotu-kolem-minus-15-stupnu-u-zrodu-stoji-vetsinou_2612241053_vdv",
-   "date": "Thu, 24 Dec 2026 10:53:00 +0100"
+   "title": "‚Nesmí žádný ničeho dělati.‘ Boží hod vánoční je dnem hodování, odpočinku a setkávání se",
+   "perex": "Na 25. prosince připadá Boží hod vánoční.",
+   "link": "https://www.irozhlas.cz/zivotni-styl/spolecnost/nesmi-zadny-niceho-delati-bozi-hod-vanocni-je-dnem-hodovani-odpocinku-a_2612250838_vdv",
+   "date": "Fri, 25 Dec 2026 08:38:00 +0100"
   },
   {
    "sid": "irozhlas",
    "source": "iROZHLAS",
-   "title": "Neonové Mariánky. Slavnou kolonádu a park zdobí vánoční malůvky od dětí z mateřských škol",
-   "perex": "Centrum Mariánských Lázní na Chebsku zdobí světelná výzdoba vytvořená podle kreseb dětí z místních mateřských škol.",
-   "link": "https://www.irozhlas.cz/zpravy-domov/neonove-marianky-slavnou-kolonadu-a-park-zdobi-vanocni-maluvky-od-deti-z_2612241033_mkm",
-   "date": "Thu, 24 Dec 2026 10:33:00 +0100"
-  },
-  {
-   "sid": "irozhlas",
-   "source": "iROZHLAS",
-   "title": "‚Chutná to v podstatě jako šunka.‘ Brněnští vědci připravují sladkovodní ryby ve speciální zrací komoře",
-   "perex": "Kapr nemusí končit jen na štědrovečerním menu a pstruh nemusí být pouze pečený nebo uzený.",
-   "link": "https://www.irozhlas.cz/veda-technologie/technologie/chutna-v-podstate-jako-sunka-brnensti-vedci-pripravuji-sladkovodni-ryby-ve_2612241000_kvr",
-   "date": "Thu, 24 Dec 2026 10:00:00 +0100"
+   "title": "‚Nehrajeme si na historické slohy.‘ V Ostravě pokrývají stěnu kaple katedrály Božského spasitele",
+   "perex": "Plátky zlata jemné tak, že by se mezi prsty rozpadly, pokryjí do jara stěnu nové kaple katedrály Božského spasitele v centru Ostravy.",
+   "link": "https://www.irozhlas.cz/zpravy-domov/nehrajeme-si-na-historicke-slohy-v-ostrave-pokryvaji-stenu-kaple-katedraly_2612250830_vsn",
+   "date": "Fri, 25 Dec 2026 08:30:00 +0100"
   },
   {
    "sid": "novinky",
    "source": "Novinky",
-   "title": "Namalovala dětství i Vánoce mnoha generací",
-   "perex": "Obrázky malířky Marie Fischerové-Kvěchové provázely dětstvím několik generací.",
-   "link": "https://www.novinky.cz/clanek/lifestyle-osobnosti-namalovala-detstvi-i-vanoce-mnoha-generaci-40614836",
-   "date": "Thu, 24 Dec 2026 12:15:00 +0100"
+   "title": "Vánoční zázrak v ostravské zoo. Narodilo se mládě vzácného šimpanze",
+   "perex": "V ostravské zoo se v noci z 23. na 24. prosince narodilo mládě kriticky ohroženého šimpanze hornoguinejského.",
+   "link": "https://www.novinky.cz/clanek/koktejl-vanocni-zazrak-v-ostravske-zoo-narodilo-se-mlade-vzacneho-simpanze-40615441",
+   "date": "Fri, 25 Dec 2026 11:12:39 +0100"
   },
   {
    "sid": "novinky",
    "source": "Novinky",
-   "title": "Na Lysé hoře i Pustevnách v Beskydech hustě sněží",
-   "perex": "Husté sněžení zasáhlo na Štědrý den střední a vyšší polohy Beskyd na východě České republiky. Nejvíce patrné je sněžení na Lysé hoře a na Pustevnách.",
-   "link": "https://www.novinky.cz/clanek/pocasi-na-lyse-hore-i-pustevnach-v-beskydech-huste-snezi-40615407",
-   "date": "Thu, 24 Dec 2026 12:09:22 +0100"
+   "title": "Rusko obviňuje Ukrajinu z porušování příměří, samo ho prý přísně dodržuje",
+   "perex": "Ukrajina za posledních 24 hodin porušila vánoční příměří 3210krát, zatímco ruské síly ho přísně dodržovaly.",
+   "link": "https://www.novinky.cz/clanek/valka-na-ukrajine-ukrajina-za-poslednich-24-hodin-porusila-vanocni-primeri-3210krat-tvrdi-rusko-40615440",
+   "date": "Fri, 25 Dec 2026 10:27:51 +0100"
   },
   {
    "sid": "novinky",
    "source": "Novinky",
-   "title": "Čekání na Ježíška v atomovém krytu. Tajný bunkr u Olomouce láká na vánoční prohlídky",
-   "perex": "I na Štědrý den a poté o štěpánském víkendu vítá návštěvníky bývalý armádní spojařský bunkr v Přáslavicích u Olomouce.",
-   "link": "https://www.novinky.cz/clanek/koktejl-cekani-na-jeziska-v-atomovem-krytu-tajny-bunkr-u-olomouce-laka-na-vanocni-prohlidky-40615405",
-   "date": "Thu, 24 Dec 2026 11:12:51 +0100"
+   "title": "Herec Deep Roy: Svých 165 Umpa-lumpů jsem si užil",
+   "perex": "Otec z něj chtěl mít účetního. Viděl v tom možnost, jak drobného chlapce v dospělosti zabezpečit. Jenže on měl jiné plány: chtěl být hercem.",
+   "link": "https://www.novinky.cz/clanek/kultura-filmy-serialy-herec-deep-roy-svych-165-umpa-lumpu-jsem-si-uzil-40613839",
+   "date": "Fri, 25 Dec 2026 10:56:00 +0100"
   },
   {
    "sid": "novinky",
    "source": "Novinky",
-   "title": "Brněnská vánoční sbírka Daruj Kelímek vynesla rekordních 5,3 milionu korun",
-   "perex": "Rekordních 5,3 milionu korun vynesla v Brně vánoční charitativní sbírka Daruj Kelímek.",
-   "link": "https://www.novinky.cz/clanek/domaci-brnenska-vanocni-sbirka-daruj-kelimek-vynesla-rekordnich-53-milionu-korun-40615400",
-   "date": "Thu, 24 Dec 2026 10:54:40 +0100"
+   "title": "Nejsledovanějším pořadem Štědrého dne byla nová pohádka",
+   "perex": "Novou štědrovečerní pohádku Krakonoš a básník, kterou uvedla Česká televize, sledovalo 2,9 milionu diváků starších čtyř let.",
+   "link": "https://www.novinky.cz/clanek/kultura-tv-streaming-nejsledovanejsim-poradem-stedreho-dne-byla-nova-pohadka-40615439",
+   "date": "Fri, 25 Dec 2026 10:55:15 +0100"
   },
   {
    "sid": "novinky",
    "source": "Novinky",
-   "title": "Muž na pařížském předměstí vyhodil z okna ve třetím patře tříměsíční dvojčata. Jedna holčička zemřela, druhá bojuje o život",
-   "perex": "Otřesný zločin zažilo ve středu odpoledne, den před Štědrým večerem, pařížské předměstí Pantin.",
-   "link": "https://www.novinky.cz/clanek/zahranicni-muz-na-parizskem-predmesti-vyhodil-z-okna-ve-tretim-patre-trimesicni-dvojcata-holcicky-bojuji-o-zivot-40615395",
-   "date": "Thu, 24 Dec 2026 07:21:30 +0100"
+   "title": "Místo nadílky hasili stromeček. Rodině v Budějovicích zkazila Vánoce prskavka",
+   "perex": "Nepovedený Štědrý den zažila rodina se třemi dětmi v domě v Českých Budějovicích. Místo nadílky hasila stromeček a volala hasiče.",
+   "link": "https://www.novinky.cz/clanek/krimi-misto-nadilky-hasili-stromecek-rodine-v-budejovicich-zkazila-vanoce-prskavka-40615437",
+   "date": "Fri, 25 Dec 2026 10:18:26 +0100"
   },
   {
    "sid": "novinky",
    "source": "Novinky",
-   "title": "Rekordní návštěvnost Českobudějovického adventu spočítaly kamery s AI",
-   "perex": "Českobudějovické adventní trhy zaznamenaly podle pořadatelů ještě před Štědrým dnem rekordních půl milionu návštěv.",
-   "link": "https://www.novinky.cz/clanek/domaci-rekordni-navstevnost-ceskobudejovickeho-adventu-spocitaly-kamery-s-ai-40615396",
-   "date": "Thu, 24 Dec 2026 10:52:42 +0100"
+   "title": "Lady Gaga, šílený král a návrat Geralta. Zaklínač 4 je nejočekávanější hrou současnosti",
+   "perex": "GTA VI konečně spatřilo světlo světa, a tak štafetu nejočekávanější hry přebírá Zaklínač 4.",
+   "link": "https://www.novinky.cz/clanek/internet-a-pc-hry-a-herni-systemy-lady-gaga-sileny-kral-a-navrat-geralta-zaklinac-4-je-nejocekavanejsi-hrou-soucasnosti-40613548",
+   "date": "Fri, 25 Dec 2026 10:18:00 +0100"
   },
   {
    "sid": "novinky",
    "source": "Novinky",
-   "title": "Ukrajinci narušují příměří, tvrdí Moskva",
-   "perex": "Ruské ministerstvo obrany uvedlo, že zaznamenalo 346 případů porušení příměří ze strany Ukrajiny. Ruské síly podle něj klid zbraní dodržují.",
-   "link": "https://www.novinky.cz/clanek/valka-na-ukrajine-ukrajinci-narusuji-primeri-tvrdi-moskva-40615402",
-   "date": "Thu, 24 Dec 2026 10:24:10 +0100"
+   "title": "S BMW skončil ve vypuštěném rybníce u Prahy. Ven mu hasiči pomohli po žebříku",
+   "perex": "Řidič BMW sjel na Boží hod ráno ve Slušticích u Prahy do vypuštěného rybníka. Kvůli bahnu nemohl z auta sám vystoupit, ven mu po žebříku pomohli hasiči.",
+   "link": "https://www.novinky.cz/clanek/krimi-s-bmw-skoncil-ve-vypustenem-rybnice-u-prahy-ven-mu-hasici-pomohli-po-zebriku-40615438",
+   "date": "Fri, 25 Dec 2026 10:17:16 +0100"
   },
   {
    "sid": "novinky",
    "source": "Novinky",
-   "title": "Muskova SpaceX přiznala, že omezila Starlink Ukrajině",
-   "perex": "Americká společnost SpaceX miliardáře Elona Muska oficiálně potvrdila, že v říjnu záměrně omezila využívání svých satelitních služeb na Ukrajině.",
-   "link": "https://www.novinky.cz/clanek/zahranicni-muskova-spacex-priznala-ze-omezila-starlink-ukrajine-40615404",
-   "date": "Thu, 24 Dec 2026 10:40:56 +0100"
+   "title": "Tchajwanskou nemocnici zdobí „stromeček“ ze žlučových kamenů",
+   "perex": "Nemocnice na jihu Tchaj-wanu se chlubí skutečně neobvyklou vánoční výzdobou.",
+   "link": "https://www.novinky.cz/clanek/koktejl-tchajwanskou-nemocnici-zdobi-stromecek-ze-zlucovych-kamenu-40615175",
+   "date": "Fri, 25 Dec 2026 09:42:10 +0100"
   },
   {
    "sid": "idnes",
    "source": "iDNES",
-   "title": "Příběh, co se vymyká. Mladý starosta zvoní v kostele, k politice ho přivedl domácí úkol",
-   "perex": "Kdo ví. Nebýt domácího úkolu, který mu zadal profesor gymnázia, možná by svůj celý profesní život zasvětil kantořině. Osud mu však rozdal jiné karty.",
-   "link": "https://www.idnes.cz/praha/zpravy/pribeh-co-se-vymyka-mlady-starosta-zvoni-v-kostele-k-politice-ho-privedl-domaci-ukol.A261209_991423_praha-zpravy_bur#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
-   "date": "Thu, 24 Dec 2026 11:10:00 GMT"
+   "title": "Auta místo kolejí. Rusko obnovilo na Krymském mostě silniční provoz",
+   "perex": "Rusko oznámilo, že v pátek ráno v dočasném režimu obnovilo automobilový provoz po Krymském mostě, který v uplynulých dnech poškodila série ukrajinských útoků.",
+   "link": "https://www.idnes.cz/zpravy/zahranicni/rusko-automobilovy-provoz-krymsky-most-valka-ukrajina-krym.A261225_081156_zahranicni_jhr#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
+   "date": "Fri, 25 Dec 2026 10:23:00 GMT"
   },
   {
    "sid": "idnes",
    "source": "iDNES",
-   "title": "Dva příběhy s dobrým koncem díky seriálu Staňte se Ježíškem. Třetí sbírka stále běží",
-   "perex": "Tři příběhy, tři rodiny a lidé, kteří se ocitli v situaci, kdy si sami pomoci nedokážou.",
-   "link": "https://www.idnes.cz/zpravy/domaci/dva-pribehy-s-dobrym-koncem-diky-serialu-stante-se-jeziskem-treti-sbirka-stale-bezi.A261223_105921_domaci_kkos#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
-   "date": "Thu, 24 Dec 2026 11:05:00 GMT"
+   "title": "Štědrý den ovládl Krakonoš. Nová pohádka přilákala téměř tři miliony diváků",
+   "perex": "Vánoční televizní souboj má jasného vítěze.",
+   "link": "https://www.idnes.cz/kultura/film-televize/stedry-den-ovladl-krakonos-nova-pohadka-prilakala-temer-tri-miliony-divaku.A261225_104206_filmvideo_nh#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
+   "date": "Fri, 25 Dec 2026 10:04:00 GMT"
   },
   {
    "sid": "idnes",
    "source": "iDNES",
-   "title": "Masakr na pohřbu v Pákistánu. Bomba zabila 27 lidí",
-   "perex": "Počet obětí čtvrtečního útoku sebevražedného atentátníka na pohřbu na severozápadě Pákistánu vzrostl na 27, uvedly úřady. Zraněných je 20.",
-   "link": "https://www.idnes.cz/zpravy/zahranicni/pakistan-bomba-utok.A261224_091003_zahranicni_jhr#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
-   "date": "Thu, 24 Dec 2026 10:52:00 GMT"
+   "title": "Vítězství na Ukrajině je jasné, řekl Putin podnikatelům. Odhalil plány pro Rusko",
+   "perex": "Ruský prezident Vladimir Putin si je jist vítězstvím ve válce na Ukrajině. Řekl to podle účastníků svého pravidelného setkání s ruskými podnikateli.",
+   "link": "https://www.idnes.cz/zpravy/zahranicni/putin-rusko-valka-ukrajina-podnikatele.A261225_100302_zahranicni_jhr#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
+   "date": "Fri, 25 Dec 2026 10:02:00 GMT"
   },
   {
    "sid": "idnes",
    "source": "iDNES",
-   "title": "Trump věří v dodržování vánočního příměří. Moskva Ukrajinu obviňuje z porušování",
-   "perex": "Americký prezident Donald Trump očekává, že Rusko i Ukrajina budou plně dodržovat příměří, které začalo ve středu večer.",
-   "link": "https://www.idnes.cz/zpravy/zahranicni/trump-rusko-i-ukrajina-primeri-vanoce.A261224_081355_zahranicni_jhr#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
-   "date": "Thu, 24 Dec 2026 10:44:00 GMT"
+   "title": "V jablonecké přehradě našli mrtvého muže, policisté zjišťují jeho totožnost",
+   "perex": "Nález nehybného těla v přehradě Mšeno rozrušil na Štědrý den Jablonečany. Totožnost zemřelého muže i příčinu úmrtí zjišťuje policie.",
+   "link": "https://www.idnes.cz/liberec/zpravy/mrtvy-muz-telo-jablonecke-more-prehrada-smrt-policie.A261225_094258_liberec-zpravy_lav#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
+   "date": "Fri, 25 Dec 2026 09:27:00 GMT"
   },
   {
    "sid": "idnes",
    "source": "iDNES",
-   "title": "Návod na chemické zbraně i sexuální hry. Amazon stáhl z prodeje AI hračky",
-   "perex": "Společnost Amazon stáhla před Vánoci z prodeje v Austrálii hračky s umělou inteligencí (AI) poté, co stanice ABC zjistila, že produkty inzerované jako vhodné…",
-   "link": "https://www.idnes.cz/ekonomika/zahranicni/amazon-ai-hracky-abc-sexualni-hry-chemicke-zbrane-deti.A261224_110540_eko-zahranicni_jhr#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
-   "date": "Thu, 24 Dec 2026 10:40:00 GMT"
+   "title": "V Mořině na Berounsku hořel rodinný dům, hasiči našli mrtvého člověka",
+   "perex": "'V Mořině na Berounsku hořel dnes nad ránem rodinný dům, hasiči našli mrtvého člověka. Podle policie jde zřejmě o muže, který v domě bydlel.",
+   "link": "https://www.idnes.cz/praha/zpravy/v-morine-na-berounsku-horel-rodinny-dum-hasici-nasli-mrtveho-cloveka.A261225_085759_praha-zpravy_remy#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
+   "date": "Fri, 25 Dec 2026 09:24:00 GMT"
   },
   {
    "sid": "idnes",
    "source": "iDNES",
-   "title": "Ministr Plaga se na Vánoce divoce roztančil. Jako ve filmu Láska nebeská",
-   "perex": "Ministr školství Robert Plaga na sociální síti k Vánocům zveřejnil video, ve kterém ztvárnil slavnou scénu, kdy zatančil ze schodů stejně jako Hugh Grant ve…",
-   "link": "https://www.idnes.cz/zpravy/domaci/plaga-na-vanoce-zatancil-stejne-jako-hugh-grant-ve-filmu-laska-nebeska.A261224_105458_domaci_vank#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
-   "date": "Thu, 24 Dec 2026 10:12:00 GMT"
+   "title": "Ostravská zoo se raduje. Na Štědrý den se narodil šimpanz, orlosupi snesli vejce",
+   "perex": "Štědrý den přinesl do ostravské zoologické zahrady dvě významné události.",
+   "link": "https://www.idnes.cz/ostrava/zpravy/zoo-ostrava-stedry-den-mlade-simpanz-orlosup-vejce.A261225_090107_ostrava-zpravy_hock#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
+   "date": "Fri, 25 Dec 2026 08:37:00 GMT"
   },
   {
    "sid": "idnes",
    "source": "iDNES",
-   "title": "Francouz vyhodil z okna tříměsíční dvojčata expartnerky, svědci ho zmlátili",
-   "perex": "Jedno z tříměsíčních dvojčat, která ve středu na předměstí Paříže vyhodil z okna bývalý partner jejich matky, večer v nemocnici zemřelo.",
-   "link": "https://www.idnes.cz/zpravy/zahranicni/francie-dvojcata-miminka-policie.A261224_083110_zahranicni_jhr#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
-   "date": "Thu, 24 Dec 2026 10:03:00 GMT"
+   "title": "Hořely věnce, stromky i jídlo na plotně. I tak byl Štědrý den nejklidnější za tři roky",
+   "perex": "Hasiči 24. prosince zasahovali u necelé padesátky požárů v celém Česku, což je nejméně za poslední tři roky. Zranilo se při nich 12 lidí.",
+   "link": "https://www.idnes.cz/zpravy/domaci/v-cesku-bylo-letos-na-stedry-den-47-pozaru-nejmene-za-tri-roky.A261225_084751_domaci_kkos#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
+   "date": "Fri, 25 Dec 2026 08:34:00 GMT"
   },
   {
    "sid": "idnes",
    "source": "iDNES",
-   "title": "Spotřeba alkoholu na hlavu v Česku klesá, přibylo ale lidí pijících denně či obden",
-   "perex": "Spotřeba alkoholu na hlavu v ČR sice mírně klesá, přibylo ale lidí pijících denně či obden.",
-   "link": "https://www.idnes.cz/zpravy/domaci/spotreba-alkoholu-na-hlavu-v-cesku-klesa-pribylo-ale-lidi-pijicich-denne-ci-obden.A261224_093032_domaci_vank#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
-   "date": "Thu, 24 Dec 2026 10:01:00 GMT"
+   "title": "Rozbředlý sníh a opětovné namrzání: Na kterých silnicích to komplikuje provoz",
+   "perex": "Na některých silnicích nižších tříd na Vsetínsku ve Zlínském kraji zůstával v pátek ráno rozbředlý sníh.",
+   "link": "https://www.idnes.cz/zpravy/domaci/na-nekterych-silnicich-na-vsetinsku-zustava-rozbredly-snih-v-krkonosich-mrzlo.A261225_081209_domaci_kkos#utm_source=rss&utm_medium=feed&utm_campaign=zpravodaj&utm_content=main",
+   "date": "Fri, 25 Dec 2026 07:37:00 GMT"
   },
   {
    "sid": "seznam",
    "source": "Seznam Zprávy",
-   "title": "SpaceX přiznala omezení Starlinku na Ukrajině. Tvrdí, že Kyjev porušil smlouvu",
-   "perex": "Říjnové omezení satelitní sítě Starlink narušilo ukrajinské vojenské operace. Podle společnosti SpaceX ji Kyjev neoprávněně využíval k dronovým útokům.",
-   "link": "https://www.seznamzpravy.cz/clanek/zahranicni-spacex-priznala-omezeni-starlinku-na-ukrajine-tvrdi-ze-kyjev-porusil-smlouvu-323693",
-   "date": "Thu, 24 Dec 2026 12:10:08 +0100"
+   "title": "Včely pod postelí, řasy v kanceláři. Tohle jsou české vynálezy roku",
+   "perex": "Laser, který dobíjí drony za letu, mikrořasy čistící kancelářský vzduch nebo umělá inteligence, která pomáhá lékařům odhalit rakovinu.",
+   "link": "https://www.seznamzpravy.cz/clanek/ekonomika-vcely-pod-posteli-rasy-v-kancelari-tohle-jsou-ceske-vynalezy-roku-322930",
+   "date": "Fri, 25 Dec 2026 11:18:15 +0100"
   },
   {
    "sid": "seznam",
    "source": "Seznam Zprávy",
-   "title": "Nacisté jim zabili rodiče. O Vánocích dostaly panenky z hadrů a cukroví od cizích",
-   "perex": "Desítky dětí odbojářů zatčených za heydrichiády prožily troje Vánoce v nacistické internaci.",
-   "link": "https://www.seznamzpravy.cz/clanek/magazin-historie-naciste-jim-zabili-rodice-o-vanocich-dostaly-panenky-z-hadru-a-cukrovi-od-cizich-322344",
-   "date": "Thu, 24 Dec 2026 12:05:48 +0100"
+   "title": "Moskva oznámila obnovení automobilového provozu na Krymském mostě",
+   "perex": "Po sérii ukrajinských útoků obnovilo Rusko provizorní automobilový provoz na Krymském mostě. Řidiči poškozený úsek objíždějí po kolejích.",
+   "link": "https://www.seznamzpravy.cz/clanek/zahranicni-moskva-oznamila-obnoveni-automobiloveho-provozu-na-krymskem-moste-323718",
+   "date": "Fri, 25 Dec 2026 11:11:28 +0100"
   },
   {
    "sid": "seznam",
    "source": "Seznam Zprávy",
-   "title": "Výbuch bomby na pohřbu na severozápadě Pákistánu zabil 27 lidí",
-   "perex": "Podle informací zpravodajské agentury Reuters šlo o sebevražedný atentát.",
-   "link": "https://www.seznamzpravy.cz/clanek/zahranicni-vybuch-bomby-na-pohrbu-na-severozapade-pakistanu-zabil-27-lidi-323688",
-   "date": "Thu, 24 Dec 2026 12:01:26 +0100"
+   "title": "Větrníky omezily provoz. Lidem ale doma pořád vibrují skleničky a utíkají pryč",
+   "perex": "Tři větrné elektrárny u Maletína v noci překračovaly hlukové limity. Provozovatel sice upravil jejich režim, ale pro část obyvatel je to nedostačující.",
+   "link": "https://www.seznamzpravy.cz/clanek/porady-ve-stinu-vetrniky-omezily-provoz-lidem-ale-doma-porad-vibruji-sklenicky-a-utikaji-pryc-322834",
+   "date": "Fri, 25 Dec 2026 10:42:23 +0100"
   },
   {
    "sid": "seznam",
    "source": "Seznam Zprávy",
-   "title": "USA podle Kyjeva dohlížejí na příměří. Moskva obvinila Ukrajinu z jeho porušení",
-   "perex": "Američané budou podle ukrajinského vyjednavače Davyda Arachamiji dohlížet na dodržování příměří a několikrát denně vypracovávat zprávy o aktuálním stavu.",
-   "link": "https://www.seznamzpravy.cz/clanek/zahranicni-usa-podle-kyjeva-dohlizeji-na-primeri-zelenskyj-navrhoval-jeho-prodlouzeni-323690",
-   "date": "Thu, 24 Dec 2026 10:07:43 +0100"
+   "title": "Motoristka se usmířila s lidovcem. U kávy vtipkovali a probrali, jak na hejtry",
+   "perex": "Ačkoliv se Sněmovna v posledním roce jeví jako rozhádaná, najdou se i chvíle, kdy „znepřátelené tábory“ najdou společnou řeč.",
+   "link": "https://www.seznamzpravy.cz/clanek/domaci-politika-smir-motoristky-s-lidovcem-probrali-jak-na-hejtry-i-rozhadanou-snemovnu-323487",
+   "date": "Fri, 25 Dec 2026 09:11:21 +0100"
   },
   {
    "sid": "seznam",
    "source": "Seznam Zprávy",
-   "title": "Jsem optimista. Zkusil bych usmířit Babiše a Rakušana, říká známý mediátor",
-   "perex": "Před Vánoci přibývá lidí a firem, kteří chtějí vyřešit své spory dohodou.",
-   "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-jsem-optimista-zkusil-bych-usmirit-babise-a-rakusana-rika-znamy-mediator-323504",
-   "date": "Thu, 24 Dec 2026 11:16:26 +0100"
+   "title": "Čína hrozí odvetou, pokud Trump podepíše zákon o vývozu čipů",
+   "perex": "Čína pohrozila odvetnými kroky, pokud americký prezident Donald Trump podepíše zákon zpřísňující vývoz výkonných čipů pro umělou inteligenci.",
+   "link": "https://www.seznamzpravy.cz/clanek/zahranicni-cina-hrozi-odvetou-pokud-trump-podepise-zakon-o-vyvozu-cipu-323715",
+   "date": "Fri, 25 Dec 2026 10:35:55 +0100"
   },
   {
    "sid": "seznam",
    "source": "Seznam Zprávy",
-   "title": "Amazon stáhl AI hračky, které nabízely návod na chemickou zbraň i sexuální hry",
-   "perex": "Jedná se o hračky mluvícího králíčka a robota, které díky technologii převodu řeči na text mohly děti komunikovat s umělou inteligencí.",
-   "link": "https://www.seznamzpravy.cz/clanek/ekonomika-amazon-stahl-ai-hracky-ktere-nabizely-navod-na-chemickou-zbran-i-sexualni-hry-323691",
-   "date": "Thu, 24 Dec 2026 11:10:50 +0100"
+   "title": "Americký úřad zaskočil odborníky, schválil studii o léčbě rakoviny bělidlem",
+   "perex": "Americký Úřad pro kontrolu potravin a léčiv povolil čínskému výzkumníkovi testovat experimentální léčbu nádorů pomocí bělidla.",
+   "link": "https://www.seznamzpravy.cz/clanek/zahranicni-americky-urad-zaskocil-odborniky-schvalil-studii-o-lecbe-rakoviny-belidlem-323710",
+   "date": "Fri, 25 Dec 2026 10:17:29 +0100"
   },
   {
    "sid": "seznam",
    "source": "Seznam Zprávy",
-   "title": "Nečekaný burzovní vítěz. Bulharské akcie vynesly přes sto procent",
-   "perex": "Nejvyšší výnos z pohledu českého investora přinesla sofijská burza a africké kapitálové trhy.",
-   "link": "https://www.seznamzpravy.cz/clanek/ekonomika-finance-akcie-fondy-necekany-burzovni-vitez-bulharske-akcie-vynesly-pres-sto-procent-323145",
-   "date": "Thu, 24 Dec 2026 10:55:56 +0100"
+   "title": "Ve školách přibývá žáků se speciálními potřebami. Už je jich skoro pětina",
+   "perex": "Devatenáct procent žáků na základních školách potřebuje podle školní inspekce speciální péči. Je to o tři procenta více než minulý rok.",
+   "link": "https://www.seznamzpravy.cz/clanek/domaci-ve-skolach-pribyva-zaku-se-specialnimi-potrebami-uz-je-jich-skoro-petina-323713",
+   "date": "Fri, 25 Dec 2026 10:16:58 +0100"
   },
   {
    "sid": "seznam",
    "source": "Seznam Zprávy",
-   "title": "Vánoční Praha zaujala miliony lidí po celém světě. Podívejte se, proč",
-   "perex": "Praha umí na sociálních sítích nadchnout obrovské množství lidí nejen malebnou vánoční kulisou historického centra, ale i nápady, které se jinde moc nevidí.",
-   "link": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-vanocni-praha-zaujala-miliony-lidi-po-celem-svete-podivejte-se-proc-323680",
-   "date": "Thu, 24 Dec 2026 10:02:54 +0100"
+   "title": "„Český kluk, který vyřadil Kanadu.“ Tvář škodolibého vtípku září mezi juniory",
+   "perex": "Sází góly i údery. Má výbornou kondici. A hlavně aktuální formu. Na útočníka Tomáše Poletína je spoleh, teď se ujme pozice jednoho z lídrů české dvacítky.",
+   "link": "https://www.seznamzpravy.cz/clanek/sport-hokej-cesky-kluk-ktery-vyradil-kanadu-tvar-skodolibeho-vtipku-zari-mezi-juniory-323103",
+   "date": "Fri, 25 Dec 2026 09:42:34 +0100"
   },
   {
    "sid": "aktualne",
    "source": "Aktuálně",
-   "title": "Český paradox: Vyspělá demokracie, přesto do politiky pronikly konspirace",
-   "perex": "Česká republika se v mezinárodních žebříčcích řadí mezi plnohodnotné demokracie s velkou svobodou tisku.",
-   "link": "https://zpravy.aktualne.cz/domaci/cesky-paradox-vyspela-demokracie-presto-do-politiky-pronikly-konspirace/r~aaa29fa55db99fa8a21ecdadbc9b6d25/",
-   "date": "Thu, 24 Dec 2026 12:17:00 +0100"
+   "title": "Rusko a Ukrajina se vzájemně obvinily z porušování příměří. Ukrajina hlásí čtyři zraněné",
+   "perex": "Ruské útoky na Záporoží zranily za posledních 24 hodin, kdy platilo příměří, čtyři lidi.",
+   "link": "https://zpravy.aktualne.cz/zahranici/prezident-pavel-i-premier-babis-uz-jsou-v-ankare-na-veceri-pujdou-oba/r~aaa2955328822cb90e067f9f9feafb83/",
+   "date": "Tue, 07 Jul 2026 13:54:00 +0200"
   },
   {
    "sid": "aktualne",
    "source": "Aktuálně",
-   "title": "Kapr ve vaně budí rozpaky i za hranicemi. Živou rybu si domů nosí menšina Čechů",
-   "perex": "Zatímco pro nás jsou kádě na náměstích a kapr ve vaně součástí sváteční idyly, západní svět se na to dívá jako na nepochopitelný pravěk.",
-   "link": "https://magazin.aktualne.cz/kapr-ve-vane-budi-rozpaky-i-za-hranicemi-zivou-rybu-si-domu-nosi-mensina-cechu/r~aaa2924a823f57550d853775a82895dd/",
-   "date": "Thu, 24 Dec 2026 11:59:00 +0100"
+   "title": "Velké české dědictví. Začíná přesun bilionů korun, promění byznys i trh s bydlením",
+   "perex": "Po pádu komunistického režimu prošlo Česko jednou z největších majetkových proměn ve své moderní historii.",
+   "link": "https://zpravy.aktualne.cz/ekonomika/velke-ceske-dedictvi-zacina-presun-bilionu-korun-promeni-byznys-i-trh-s-bydlenim/r~aaa29e8e9d84b90592d8675841f50f12/",
+   "date": "Fri, 25 Dec 2026 10:23:00 +0100"
   },
   {
    "sid": "aktualne",
    "source": "Aktuálně",
-   "title": "Hrůzostrašná generálka. Snad je to facka, která bude poslední, zoufá si kouč dvacítky",
-   "perex": "Česká hokejová dvacítka podlehla v generálce na mistrovství světa Spojeným státům americkým vysoko 1:7.",
-   "link": "https://sport.aktualne.cz/hruzostrasna-generalka-snad-je-to-facka-ktera-bude-posledni-rika-kouc-dvacitky/r~aaa2924826d44195988950f8fe198eaa/",
-   "date": "Thu, 24 Dec 2026 10:35:00 +0100"
+   "title": "V centru Plzně se bude v lednu točit zahraniční seriál podle románu Dana Browna",
+   "perex": "Historické centrum Plzně bude od 16. do 23. ledna jednou z filmových lokací připravované seriálové adaptace románu Dana Browna Tajemství všech tajemství.",
+   "link": "https://zpravy.aktualne.cz/domaci/v-centru-plzne-se-bude-v-lednu-tocit-zahranicni-serial-podle-romanu-dana-browna/r~aaa29c2132bdae663cfc9b7f26d58a8f/",
+   "date": "Fri, 25 Dec 2026 10:12:00 +0100"
   },
   {
    "sid": "aktualne",
    "source": "Aktuálně",
-   "title": "Rusko obvinilo Ukrajinu z porušování vánočního příměří",
-   "perex": "Ruské ministerstvo obrany tvrdí, že zaznamenalo 346 případů porušení současného vánočního příměří ze strany Ukrajiny. Ruské síly podle něj klid zbraní dodržují.",
-   "link": "https://zpravy.aktualne.cz/zahranici/zacalo-primeri-mezi-ruskem-a-ukrajinou-moskva-tvrdi-ze-ho-dodrzuje/r~aaa29f194a5668347cf7bcdd265750c0/",
-   "date": "Thu, 24 Dec 2026 07:14:00 +0100"
+   "title": "Čína hrozí odvetou kvůli novým americkým pravidlům pro vývoz čipů",
+   "perex": "Čína podnikne odvetné kroky, pokud americký prezident Donald Trump podepíše návrh zákona, který zpřísňuje pravidla pro vývoz amerických čipů.",
+   "link": "https://zpravy.aktualne.cz/zahranici/cina-hrozi-odvetou-kvuli-novym-americkym-pravidlum-pro-vyvoz-cipu/r~aaa294c8cd7a118d40f832569c7c593d/",
+   "date": "Fri, 25 Dec 2026 10:05:00 +0100"
   },
   {
    "sid": "aktualne",
    "source": "Aktuálně",
-   "title": "Vánoce v Česku budou většinou deštivé a větrné, sněžit bude jen na horách",
-   "perex": "O Vánocích bude v Česku teplo, větrno a deštivo. Sněžit bude dnes hlavně na horách, v Krušných horách a na Šumavě jen v nejvyšších polohách.",
-   "link": "https://zpravy.aktualne.cz/domaci/vanoce-v-cesku-budou-vetsinou-destive-a-vetrne-snezit-bude-jen-na-horach/r~aaa29ddebd6570fba52cfbddfa0a7755/",
-   "date": "Thu, 24 Dec 2026 09:15:00 +0100"
+   "title": "Žije ve městě Santa Clause, Vánoce ale umíme lépe my, říká Češka. V Laponsku našla nový domov",
+   "perex": "Turisté míří do finského Rovaniemi za Santa Clausem, Viviana Bordásová tam jezdí hledat poklady do second handů.",
+   "link": "https://magazin.aktualne.cz/splnila-si-sen-ktery-by-ji-leckdo-zavidel-pak-se-ho-vzdala-a-novy-zivot-nasla-za-polarnim-kruhem/r~aaa298d7c847923a2fc8150559547208/",
+   "date": "Fri, 25 Dec 2026 09:59:00 +0100"
   },
   {
    "sid": "aktualne",
    "source": "Aktuálně",
-   "title": "„Kacířská doktrína Kremlu.“ Chtěl pomáhat ukrajinským dětem, tvrdě narazil. Mnich líčí odchod z církve",
-   "perex": "Kariéru na Wall Street vyměnil za pravoslavný klášter, kde strávil téměř čtvrtstoletí.",
-   "link": "https://zpravy.aktualne.cz/zahranici/kacirska-doktrina-kremlu-chtel-pomahat-ukrajinskym-detem-tvrde-narazil-mnich-lici-odchod-z-cirkve/r~aaa29ce5648b19472499e1317a0ec385/",
-   "date": "Thu, 24 Dec 2026 08:22:00 +0100"
+   "title": "Policie zabavila 85leté seniorce sporťák. Žalobce chce, aby o něj přišla natrvalo",
+   "perex": "Během tří let ji pražští policisté přistihli hned sedmkrát za volantem. A to i přes to, že pětaosmdesátiletá řidička měla platný zákaz řízení.",
+   "link": "https://zpravy.aktualne.cz/domaci/policie-zabavila-85lete-seniorce-sportak-zalobce-chce-aby-o-nej-prisla-natrvalo/r~aaa290f46b4bb0834cc6246f7f07c066/",
+   "date": "Fri, 25 Dec 2026 09:26:00 +0100"
   },
   {
    "sid": "aktualne",
    "source": "Aktuálně",
-   "title": "Koupili horskou ruinu a šest let sbírali odvahu. Dnes v ní žijí i provozují penzion",
-   "perex": "Ráno na Turnovské chatě nezačíná jako v běžné domácnosti. Petr vstane a nejprve se pustí do odklízení sněhu.",
-   "link": "https://magazin.aktualne.cz/koupili-horskou-ruinu-a-sest-let-sbirali-odvahu-dnes-v-ni-ziji-i-provozuji-penzion/r~aaa29812d183e33478322574f6f9ffa7/",
-   "date": "Thu, 24 Dec 2026 07:59:00 +0100"
+   "title": "Ukrajina se připravuje na nejhorší zimu války, varuje expert. Hrozí hlavně výpadky vody",
+   "perex": "Ukrajinu čeká z hlediska rozsahu škod na infrastruktuře dosud nejničivější válečná zima, zároveň je na ni ale díky zkušenostem z předchozích let nejlépe…",
+   "link": "https://zpravy.aktualne.cz/zahranici/ukrajina-se-pripravuje-na-nejhorsi-zimu-valky-varuje-expert-hrozi-hlavne-vypadky-vody/r~aaa2930833d36c950851d762923170ce/",
+   "date": "Fri, 25 Dec 2026 08:30:00 +0100"
   },
   {
    "sid": "aktualne",
    "source": "Aktuálně",
-   "title": "Wladek zpod Uralu. Jílkův rival utekl ruské armádě, Poláky okouzlil velkým gestem",
-   "perex": "Olympijský šampion Metoděj Jílek nedávno nadchnul světovým rekordem a ještě více přiživil zájem Čechů o rychlobruslařské závody.",
-   "link": "https://sport.aktualne.cz/ostatni-sporty/wladek-zpod-uralu-jilkuv-rival-utekl-ruske-armade-polaky-okouzlil-velkym-gestem/r~aaa2901e9a7cb4518b781d799201a9b4/",
-   "date": "Thu, 24 Dec 2026 07:26:00 +0100"
+   "title": "Putin nemá důvod válku ukončit. Rusko je přesvědčené, že se mu daří, říká Kopečný",
+   "perex": "V současnosti neexistuje reálný prostor pro diplomatické ukončení války na Ukrajině ani pro výraznější zastavení bojů.",
+   "link": "https://zpravy.aktualne.cz/zahranici/rusko-nema-motivaci-k-ukonceni-valky-rekl-byvaly-vladni-zmocnenec-kopecny/r~aaa29e5e38f838f2eb700f792124dad3/",
+   "date": "Fri, 25 Dec 2026 08:15:00 +0100"
+  },
+  {
+   "sid": "lidovky",
+   "source": "Lidovky",
+   "title": "Hořely věnce, stromky i jídlo na plotně. I tak byl Štědrý den nejklidnější za tři roky",
+   "perex": "Hasiči 24. prosince zasahovali u necelé padesátky požárů v celém Česku, což je nejméně za poslední tři roky. Zranilo se při nich 12 lidí.",
+   "link": "https://www.lidovky.cz/domov/v-cesku-bylo-letos-na-stedry-den-47-pozaru-nejmene-za-tri-roky.A261225_093822_ln_domov_lval#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
+   "date": "Fri, 25 Dec 2026 08:38:22 GMT"
+  },
+  {
+   "sid": "lidovky",
+   "source": "Lidovky",
+   "title": "Rozbředlý sníh a opětovné namrzání: Na kterých silnicích to komplikuje provoz",
+   "perex": "Na některých silnicích nižších tříd na Vsetínsku ve Zlínském kraji zůstával v pátek ráno rozbředlý sníh.",
+   "link": "https://www.lidovky.cz/domov/na-nekterych-silnicich-na-vsetinsku-zustava-rozbredly-snih-v-krkonosich-mrzlo.A261225_083932_ln_domov_lval#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
+   "date": "Fri, 25 Dec 2026 07:39:32 GMT"
+  },
+  {
+   "sid": "lidovky",
+   "source": "Lidovky",
+   "title": "MZd vyplatilo za nezákonné sterilizace přes 400 milionů, požádaly tisíce žen",
+   "perex": "Ministerstvo zdravotnictví (MZd) zatím vyplatilo za nezákonné sterilizace především romských žen za minulého režimu 403,5 milionu korun.",
+   "link": "https://www.lidovky.cz/domov/mzd-vyplatilo-za-nezakonne-sterilizace-pres-400-milionu-pozadaly-tisice-zen.A261225_073038_ln_domov_lval#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
+   "date": "Fri, 25 Dec 2026 06:30:00 GMT"
+  },
+  {
+   "sid": "lidovky",
+   "source": "Lidovky",
+   "title": "Rozlévání rybí polévky na Staroměstském náměstí přilákalo opět stovky lidí",
+   "perex": "Tradiční rozlévání štědrodenní rybí polévky na Staroměstském náměstí v Praze dnes přilákalo opět stovky lidí.",
+   "link": "https://www.lidovky.cz/domov/rozlevani-rybi-polevky-na-staromestskem-namesti-prilakalo-opet-stovky-lidi.A261224_140902_ln_domov_lvot#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
+   "date": "Thu, 24 Dec 2026 13:09:02 GMT"
   },
   {
    "sid": "lidovky",
@@ -1184,38 +1216,6 @@
    "perex": "Neobvyklá figurka prezidenta Petra Pavla na motorce, kterou autorka letos doplnila do Poutnického betléma v pražském kostele Panny Marie Vítězné, se stala…",
    "link": "https://www.lidovky.cz/domov/petr-pavel-poutnicky-betlem-kostel-panny-marie-vitezne.A261223_205541_ln_domov_lkar#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
    "date": "Wed, 23 Dec 2026 19:55:41 GMT"
-  },
-  {
-   "sid": "lidovky",
-   "source": "Lidovky",
-   "title": "Loni přišla o milion a zase naletěla. Kyberšmejdi nedali pokoj ani před svátky",
-   "perex": "Fantazie, jak obrat důvěřivce, nezná u podvodníků mezí. A tito kyberšmejdi, jak se jim lidově přezdívá, navíc neznali oddechu ani v době předsváteční.",
-   "link": "https://www.lidovky.cz/domov/policie-smejdi-podvodnici-obrali-duverivce.A261223_190600_ln_domov_lkar#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
-   "date": "Wed, 23 Dec 2026 18:06:00 GMT"
-  },
-  {
-   "sid": "lidovky",
-   "source": "Lidovky",
-   "title": "Prezident s manželkou popřáli k Vánocům. Ocenili i ty, kteří o svátcích pracují",
-   "perex": "Prezident Petr Pavel a první dáma Eva Pavlová zveřejnili na sociálních sítích společné vánoční video z Pražského hradu.",
-   "link": "https://www.lidovky.cz/domov/petr-pavel-eva-pavlova-vanoce-prani-prvni-dama-prezident.A261223_181721_ln_domov_lkar#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
-   "date": "Wed, 23 Dec 2026 17:17:21 GMT"
-  },
-  {
-   "sid": "lidovky",
-   "source": "Lidovky",
-   "title": "Část případu z Chřibské policie odložila. Pořád se neví, kde vzal střelec zbraně",
-   "perex": "Kriminalisté ukončili jednu část prověřování lednové střelby na radnici v Chřibské na Děčínsku, při níž zemřeli dva lidé a dalších šest bylo zraněno.",
-   "link": "https://www.lidovky.cz/domov/chribska-strelba-obecni-urad-policie-odlozeni-zbrane-vrazda.A261223_145759_ln_domov_rkj#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
-   "date": "Wed, 23 Dec 2026 13:57:59 GMT"
-  },
-  {
-   "sid": "lidovky",
-   "source": "Lidovky",
-   "title": "Volné vstupy nekončí. Klempíř potvrdil muzea i zámky zdarma, prozradil termíny",
-   "perex": "Státní muzea a galerie budou v příštím roce nadále zdarma otevřené každou první neděli v měsíci.",
-   "link": "https://www.lidovky.cz/domov/volne-vstupy-statni-muzea-galerie-prvni-nedele-budou-pokracovat.A261223_135347_ln_domov_rkj#utm_source=rss&utm_medium=feed&utm_campaign=ln_domov&utm_content=main",
-   "date": "Wed, 23 Dec 2026 12:53:47 GMT"
   }
  ]
 }
