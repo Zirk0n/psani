@@ -16,3 +16,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add feeds.json
           git diff --cached --quiet || (git commit -m "Aktualizace článků" && git push)
+      # Supabase uspává neaktivní projekty, proto pár dotazů denně
+      - if: always()
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -sS --fail --retry 3 --max-time 30 -o /dev/null \
+              -H "apikey: sb_publishable_WQsjMhRDUaDZdytbwsQBFw_U74mSSLn" \
+              "https://yhjaaxtafyvjtqidhdvt.supabase.co/rest/v1/saves?select=code&limit=1"
+            sleep 5
+          done
